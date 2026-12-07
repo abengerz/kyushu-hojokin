@@ -1,0 +1,75 @@
+name: Municipal crawl
+
+# 自治体サイトの巡回（市区町村の独自制度）。
+#
+# ⚠️ 以前は deploy.yml の中の1ステップだった。だが deploy.yml は
+#    concurrency: group=pages / cancel-in-progress=true を持つため、
+#    巡回の途中で日次ビルドが始まると毎回キャンセルされていた。
+#    実際 2026-09-28〜2026-12-07 の10週間、巡回は一度も完走しておらず
+#    （毎週日曜に「1本目 cancelled → 2本目 success」が並んでいた）、
+#    data/municipal.json は9月28日から更新が止まっていた。
+#    そのため巡回は独立したワークフローに分け、専用の concurrency を持たせた。
+
+on:
+  schedule:
+    # 週1回。UTC 02:00 月曜（JST 11:00 月曜）。
+    # 日次の Build & Deploy は UTC 21:00 指定だが、GitHubの遅延で実際は
+    # UTC 01:00〜03:00 に走ることがある。巡回はそこを避けて午前側に置き、
+    # かつ concurrency を分けているので、重なってもキャンセルされない。
+    - cron: "0 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write      # 巡回後に deploy.yml を起動するため
+
+concurrency:
+  group: municipal
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330      # ジョブ上限は360分
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Crawl municipal sites
+        env:
+          MUNI_MAX_PAGES: "240"
+          MUNI_MAX_DEPTH: "3"
+          MUNI_DELAY: "0.8"
+          MUNI_WORKERS: "4"
+        run: python municipal.py
+
+      - name: Commit municipal data
+        id: commit
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/municipal.json
+          if git diff --staged --quiet; then
+            echo "変更なし"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "chore: refresh municipal data ($(date -u +%Y-%m-%d))"
+          # 日次ジョブが先に push している場合に備えて rebase してから送る
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && break
+            echo "push 失敗（$i回目）。10秒後に再試行"
+            sleep 10
+          done
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # GITHUB_TOKEN の push は他のワークフローを起動しないので、明示的に呼ぶ。
+      # 失敗しても翌日の日次ビルドが拾うので、ここで止めない。
+      - name: Trigger deploy
+        if: steps.commit.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml --ref main

@@ -19,6 +19,7 @@ import datetime, gzip, html, json, os, re, sys, threading, time
 import urllib.error, urllib.parse, urllib.request
 
 CACHE_LOCK = threading.Lock()
+CACHE_V = "2"      # muni_cache.json の形式。変えたらキャッシュは作り直される
 
 
 def save_json(path, obj, indent=None):
@@ -30,6 +31,23 @@ def save_json(path, obj, indent=None):
         else:
             json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
     os.replace(tmp, path)
+
+def join_url(base, href):
+    """壊れた href で巡回ごと止まらないようにする。
+
+    全角「＃」などを含む href は urljoin のあと urlparse が
+    ValueError（netloc contains invalid characters under NFKC
+    normalization）を投げる。1件のリンクのせいでその自治体の巡回が
+    丸ごと落ちるので、ここで握りつぶして None を返す。
+    実際、唐津市が href="＃sidebar" で全ページ取得できていなかった。
+    """
+    try:
+        u = urllib.parse.urljoin(base, href).split("#")[0]
+        urllib.parse.urlparse(u)          # ここで弾かれるものを先に検出する
+        return u
+    except ValueError:
+        return None
+
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 UA = ("Mozilla/5.0 (compatible; kyushu-hojokin-bot/1.0; "
@@ -47,13 +65,23 @@ PREF_SITES = [
  ("大分県", "大分県", "https://www.pref.oita.jp/"),
  ("宮崎県", "宮崎県", "https://www.pref.miyazaki.lg.jp/"),
  ("鹿児島県", "鹿児島県", "https://www.pref.kagoshima.jp/"),
- ("沖縄県", "沖縄県", "https://www.pref.okinawa.jp/"),
+ # pref.okinawa.jp でも開くが、中のリンクはすべて pref.okinawa.lg.jp を指す。
+ # ホスト不一致で全リンクが捨てられ 36件→10件に落ちていた（2026-12-07 修正）。
+ ("沖縄県", "沖縄県", "https://www.pref.okinawa.lg.jp/"),
 ]
 
 
-# Wikidata の登録URLが英語版サイト等で使えないもの
+# Wikidata の登録URLが英語版サイト等で使えないもの、ドメイン移転したもの
 SITE_OVERRIDE = {
     "平戸市": "https://www.city.hirado.nagasaki.jp/",
+    # 2026-12-07 点検で修正
+    # 旧 takamori.kumamoto.jp はゾーンごと NXDOMAIN。町がドメインを移した。
+    # （takamori.town は「テスト高森」という96バイトの別物なので使わない）
+    "高森町": "https://www.town.kumamoto-takamori.lg.jp/",
+    # 2026-12-08 点検で修正
+    # www.kimotsuki-town.jp は本文20バイトの壊れたページを返す（UAを変えても同じ）。
+    # www 無しが本物（57KB・リンク133本）。
+    "肝付町": "https://kimotsuki-town.jp/",
 }
 
 
@@ -279,17 +307,25 @@ TAIL_RE = re.compile(r"(?:の(?:ご案内|案内|お知らせ)|について(?:�
 def clean_title(t, muni):
     """「久留米市：〜」「福岡市 〜」のような自治体名の接頭辞・接尾辞を落とす。"""
     t = t.replace("\u3000", " ").strip()
+    kept = t                                # 接頭辞を剥がす前の形（失敗時に戻す）
     for name in (muni, muni + "役所", muni + "ホームページ"):
         t = re.sub(r"^\s*" + re.escape(name) + r"\s*[：:｜|／/、　\-–—]*\s*", "", t).strip()
         t = re.sub(r"\s*[｜|／/・]\s*" + re.escape(name) + r"\s*$", "", t).strip()
     t = re.sub(r"\s{2,}", " ", t)
+    kept = re.sub(r"\s{2,}", " ", kept)
     for _ in range(2):                      # 「〜のご案内」等の語尾は落とす
         t2 = TAIL_RE.sub("", t).strip("　 、。・")
         if t2 == t or len(t2) < 6: break
         t = t2
-    # 「大分市への企業立地…」から接頭辞を剥がすと「への企業立地…」になってしまう
-    if re.match(r"^[へにをはがのでとも、。]", t):
-        return ""
+    # 「大分市への企業立地…」から接頭辞を剥がすと「への企業立地…」になってしまう。
+    # 以前はここで捨てていたが、それでは制度ごと落ちる（「長崎県や国の産業支援制度」
+    # 「岡垣町らしい商品を作りませんか」が消えていた）。自治体名を残した形に戻す。
+    if re.match(r"^[へにをはがのでともやら、。]", t):
+        for _ in range(2):
+            k2 = TAIL_RE.sub("", kept).strip("　 、。・")
+            if k2 == kept or len(k2) < 6: break
+            kept = k2
+        return "" if re.match(r"^[へにをはがのでともやら、。]", kept) else kept
     return t
 
 
@@ -317,20 +353,27 @@ def extract(url, h):
 
 
 def harvest(pref, name, base, cache, force_whole=False):
-    host = urllib.parse.urlparse(base).netloc
-    rules = robots_disallow(base)
     try:
         start, home = fetch(base, 30)
     except Exception as e:
         print(f"  ! {name}: トップ取得失敗 {type(e).__name__}", flush=True)
         return []
+    # 転送先のホストを基準にする。
+    # ここを base から取ると、別ドメインへ転送している自治体のリンクが
+    # すべてホスト不一致で捨てられ、1ページだけ見て0件になる。
+    # 実際 伊万里市（city.imari.saga.jp → city.imari.lg.jp）が0件だった。
+    host = urllib.parse.urlparse(start).netloc
+    if host != urllib.parse.urlparse(base).netloc:
+        print(f"    {name}: 転送 {urllib.parse.urlparse(base).netloc} → {host}", flush=True)
+    rules = robots_disallow(start)
 
     def links(src_url, h):
         out = []
         for m in re.finditer(r'<a\s[^>]*href=["\']([^"\']+)["\'][^>]*>(.*?)</a>', h, re.S | re.I):
             href, txt = m.group(1), html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", m.group(2)))).strip()
-            if not href or href.startswith(("#", "javascript:", "mailto:", "tel:")): continue
-            u = urllib.parse.urljoin(src_url, href).split("#")[0]
+            if not href or href.startswith(("#", "\uff03", "javascript:", "mailto:", "tel:")): continue
+            u = join_url(src_url, href)
+            if not u: continue
             p = urllib.parse.urlparse(u)
             if p.netloc != host or p.scheme not in ("http", "https"): continue
             if SKIP_EXT.search(p.path) or blocked(p.path, rules): continue
@@ -345,8 +388,8 @@ def harvest(pref, name, base, cache, force_whole=False):
             tag = m.group(0)
             at = " ".join(re.findall(r'(?:title|alt|aria-label)=["\']([^"\']{2,30})["\']', tag, re.I))
             if at and ENTRY_RE.search(at):
-                u2 = urllib.parse.urljoin(start, m.group(1)).split("#")[0]
-                if urllib.parse.urlparse(u2).netloc == host:
+                u2 = join_url(start, m.group(1))
+                if u2 and urllib.parse.urlparse(u2).netloc == host:
                     seeds.append(u2)
     seeds = list(dict.fromkeys(seeds))
     # 入口が少ない小規模自治体は、事業者向けの区画が浅く名前も揃っていない。
@@ -401,10 +444,16 @@ def harvest(pref, name, base, cache, force_whole=False):
                        or (not HIT_RE.search(title) and HIT_RE.search(h1))):
                 title = h1
             outlinks = links(u, h)
-            # 巡回に使うリンクを保存しておく（再実行を軽くするため）
-            cache[u] = {"t": title,
-                        "l": [[nu, tx[:16]] for nu, tx in outlinks
-                              if in_scope(nu) or HIT_RE.search(tx)][:60]}
+            # 巡回に使うリンクを保存しておく（再実行を軽くするため）。
+            # ここを削りすぎると再実行のときに制度ページへ辿り着けなくなる。
+            # 旧版は 文字を16字・本数を60件 で切っていて、
+            # 「事業承継・引継ぎ支援事業費補助金」のような導線からキーワードが
+            # 消え、別府市は30件→4件まで落ちた（2026-12-08に実測）。
+            ol = [[nu, tx[:40]] for nu, tx in outlinks
+                  if in_scope(nu) or HIT_RE.search(tx)]
+            # 本数で切るときは、補助金らしいリンクを先に残す
+            ol.sort(key=lambda x: 0 if HIT_RE.search(x[1]) else 1)
+            cache[u] = {"t": title, "l": ol[:120]}
 
         if title and HIT_RE.search(title) and not NG_RE.search(title):
             if h is None:
@@ -453,6 +502,13 @@ def main():
     only = set(sys.argv[1:])
     cpath = os.path.join(ROOT, "data", "muni_cache.json")
     cache = json.load(open(cpath, encoding="utf-8")) if os.path.exists(cpath) else {}
+    # リンクの持ち方を変えたら作り直す。古い形式のまま再実行すると
+    # 巡回の導線が欠けて件数が静かに落ちる（上の harvest のコメント参照）。
+    if cache.pop("__v", None) != CACHE_V:
+        if cache:
+            print("  キャッシュが古い形式なので作り直します", flush=True)
+        cache = {}
+    cache["__v"] = CACHE_V
     opath = os.path.join(ROOT, "data", "municipal.json")
     all_recs = json.load(open(opath, encoding="utf-8")) if os.path.exists(opath) else []
     by_muni = {}

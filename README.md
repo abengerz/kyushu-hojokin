@@ -141,7 +141,18 @@ python3 municipal.py 久留米市 都城市        # 指定した自治体だけ
 MUNI_MAX_DEPTH=3 MUNI_WORKERS=5 python3 municipal.py
 ```
 
-GitHub Actions では**週1回（日曜 JST 5:00）**だけ実行する。毎日回すと自治体サーバーへの負荷が過大なため。
+GitHub Actions では**週1回（月曜 JST 11:00）**だけ実行する。毎日回すと自治体サーバーへの負荷が過大なため。
+
+> ⚠️ **巡回は `deploy.yml` ではなく専用の `.github/workflows/municipal.yml` で回す。**
+> 以前は deploy.yml の1ステップだったが、deploy.yml は `concurrency: group=pages` ＋
+> `cancel-in-progress: true` を持つため、巡回の最中に日次ビルドが始まると毎回キャンセルされていた。
+> 実際 **2026-09-28〜2026-12-07 の10週間、巡回は一度も完走していなかった**
+> （毎週「1本目 cancelled → 2本目 success」が並び、`data/municipal.json` は9月28日のまま止まっていた）。
+> 巡回のステップに到達するまでに `fetch.py` 等で20分以上かかるため、残り数分で殺されていた。
+> 現在は concurrency グループを分けてあるので、重なってもキャンセルされない。
+> 巡回後は GITHUB_TOKEN の push が他ワークフローを起動しない仕様のため、`gh workflow run deploy.yml` で明示的に再公開する。
+
+**手で回したいとき**：`gh workflow run municipal.yml` （所要1〜2時間）
 
 ### 踏んだ落とし穴（再発しやすい）
 
