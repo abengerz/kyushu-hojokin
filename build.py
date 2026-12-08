@@ -237,7 +237,7 @@ def layout(title, desc, body, path="", extra_head="", extra_js="", data_js=False
 {schema}{extra_head}
 </head><body>
 <div class="topbar"><div class="wrap">
-  <span>国のオープンデータ（jGrants）を自動収集／最終更新 {TODAY_JP}</span>
+  <span>国のオープンデータ（jGrants）と自治体公式サイトから自動収集／最終更新 {TODAY_JP}</span>
   <nav>{top_prefs}</nav>
 </div></div>
 <header class="site"><div class="wrap">
@@ -251,7 +251,7 @@ def layout(title, desc, body, path="", extra_head="", extra_js="", data_js=False
   <div class="cols">
     <div>
       <div class="fb">{SITE_NAME}</div>
-      <p style="margin:0;font-size:13px;line-height:1.95;opacity:.72">九州・沖縄8県の事業者が使える補助金・助成金を、国のオープンデータから集約。<br>掲載 {N_ALL:,} 件／受付中 {N_OPEN:,} 件（{TODAY_JP}時点）</p>
+      <p style="margin:0;font-size:13px;line-height:1.95;opacity:.72">九州・沖縄8県の事業者が使える補助金・助成金を、国のオープンデータと自治体の公式サイトから集約。<br>国・県 {N_ALL:,} 件（受付中 {N_OPEN:,} 件）／市区町村の独自制度 {N_MUNI:,} 件（{TODAY_JP}時点）</p>
       <div class="runei">
         <span class="rk">運営会社</span>
         <a class="rn" href="{CORP_URL}" target="_blank" rel="noopener">{CORP_NAME}</a>
@@ -283,7 +283,7 @@ def layout(title, desc, body, path="", extra_head="", extra_js="", data_js=False
   </div>
   <div class="cp">
     <span>© {TODAY.year} {SITE_NAME}（{CORP_NAME}）</span>
-    <span>出典：経済産業省 jGrants 補助金電子申請システム 公開API（デジタル庁）</span>
+    <span>出典：経済産業省 jGrants 補助金電子申請システム 公開API（デジタル庁）／各自治体の公式サイト</span>
   </div>
 </div></footer>
 {AI_SLOT}
@@ -1067,8 +1067,14 @@ def build_static():
 <h2>このサイトについて</h2>
 <p>{SITE_NAME}は、福岡・佐賀・長崎・熊本・大分・宮崎・鹿児島・沖縄の8県を対象とする補助金・助成金だけを集めた検索サイトです。全国版の情報サイトは掲載数こそ多いものの、九州・沖縄の事業者にとっては関係のない制度が大半を占めます。地域を絞ることで、実際に申請できる制度だけを見られるようにしました。</p>
 <h2>データの出どころ</h2>
-<p>掲載している制度情報は、デジタル庁が提供する<strong>jGrants（補助金電子申請システム）の公開API</strong>から取得しています。国・独立行政法人・都道府県が jGrants に登録した制度が対象です。取得日は各ページに表示しています（本ビルド：{TODAY_JP}）。</p>
-<div class="note">jGrantsに登録されていない市区町村独自の制度は、本サイトには掲載されない場合があります。お住まいの自治体の産業振興課・商工観光課の情報も併せてご確認ください。</div>
+<p>データは2つの系統から集めています。取得日は各ページに表示しています（本ビルド：{TODAY_JP}）。</p>
+<p><strong>① jGrants ― 国・独立行政法人・都道府県の制度</strong><br>
+デジタル庁が提供する<strong>jGrants（補助金電子申請システム）の公開API</strong>から取得しています。{N_ALL:,}件を掲載しています。</p>
+<p><strong>② 自治体の公式サイト ― 市区町村の独自制度</strong><br>
+市区町村には jGrants に制度を登録する義務がないため、独自制度はほとんど登録されていません。そこで九州・沖縄の市町村と8県の公式サイトを直接巡回し、
+<a href="{U('muni/')}">{N_MUNI_CITY}自治体から{N_MUNI:,}件</a>を集めています。
+取得するのはページのタイトル・金額・補助率・締切・担当課と、公式ページへのリンクだけです。本文の複製はしません。robots.txt を尊重し、1ホストあたり1秒に1リクエスト以下に抑えています。</p>
+<div class="note">自治体サイトの巡回は週1回です。サイトの作りは自治体ごとに違うため、取りこぼしが出ることがあります。お住まいの自治体の産業振興課・商工観光課の情報も、あわせてご確認ください。</div>
 <h2>掲載方針</h2>
 <ul>
 <li>補助率・上限額・締切は、公募回ごとに改定されます。本サイトの表示は取得時点のものです。</li>
@@ -1078,10 +1084,12 @@ def build_static():
 </ul>
 <h2>掲載状況</h2>
 <table><tr><th>項目</th><th>件数</th></tr>
-<tr><td>九州・沖縄8県が対象の制度（重複なし）</td><td>{N_ALL:,} 件</td></tr>
-<tr><td>うち受付中</td><td>{N_OPEN:,} 件</td></tr>
-<tr><td>うち九州・沖縄に地域が限定された制度</td><td>{N_LOCAL:,} 件</td></tr>
-<tr><td>県ごとに数え上げた延べ件数</td><td>{sum(len(pref_recs(n)) for _,n,_,_ in PREFS):,} 件</td></tr>
+<tr><td>① jGrants由来／九州・沖縄8県が対象の制度（重複なし）</td><td>{N_ALL:,} 件</td></tr>
+<tr><td>　うち受付中</td><td>{N_OPEN:,} 件</td></tr>
+<tr><td>　うち九州・沖縄に地域が限定された制度</td><td>{N_LOCAL:,} 件</td></tr>
+<tr><td>　県ごとに数え上げた延べ件数</td><td>{sum(len(pref_recs(n)) for _,n,_,_ in PREFS):,} 件</td></tr>
+<tr><td>② 自治体サイト由来／市区町村・県の独自制度</td><td>{N_MUNI:,} 件</td></tr>
+<tr><td>　収集できた自治体</td><td>{N_MUNI_CITY} 自治体</td></tr>
 <tr><td>最終更新</td><td>{TODAY_JP}</td></tr></table>
 
 <h2>件数の数え方について</h2>
@@ -1091,9 +1099,11 @@ def build_static():
 他サイトの表示件数と比べる際は、この数え方の違いをご確認ください。</p>
 <div class="note">本サイトの件数が他サイトより少なく見えるのは、主に次の2つが理由です。<br>
 ① 制度を重複なく数えていること。<br>
-② jGrantsに登録されない<strong>市区町村独自の制度と、個人向けの給付金</strong>を掲載していないこと。<br>
+② <strong>個人向けの給付金</strong>を掲載していないこと。本サイトは事業者向けの制度に絞っています。<br>
 なお、jGrantsからの収集自体に取りこぼしはありません。150通りのキーワードで総当たりし、
-件数がそれ以上増えないことを確認しています。</div>
+件数がそれ以上増えないことを確認しています。<br>
+市区町村の独自制度は jGrants に登録されないため、この {N_ALL:,} 件には含めず、
+<a href="{U('muni/')}">別に集計</a>しています（{N_MUNI_CITY}自治体・{N_MUNI:,}件）。</div>
 ""","運営について")
 
     page("contact","お問い合わせ",
