@@ -136,6 +136,7 @@ for _m in MUNI:
             except ValueError:
                 pass
     _m["status"] = "closed" if (_m["dl"] and _m["dl"] < TODAY) else "open"
+MUNI_RAW = MUNI
 MUNI = [m for m in MUNI if m["status"] == "open"]
 MUNI.sort(key=lambda m: (m["dl"] or datetime.date(2099, 1, 1), -(m["max"] or 0)))
 MUNI_BY_PREF = collections.defaultdict(list)
@@ -150,6 +151,11 @@ N_MUNI_CITY = len(MUNI_BY_CITY)
 # そのため N_MUNI を素で「受付中」と呼ぶと言いすぎになる。締切を実際に読み取れた
 # ものを N_MUNI_DATED として分けて持ち、トップでは但し書きと一緒に出す。
 N_MUNI_DATED = len([m for m in MUNI if m["dl"]])
+# 自治体から実際に集めた総数と、締切が過ぎていると確認できて落としたぶん。
+# N_MUNI は「締切切れを除いたあと」の数なので、この2つを出さないと
+# aboutの掲載状況が「4,362件集めたうち3,753件を載せている」ことを隠してしまう。
+N_MUNI_RAW    = len(MUNI_RAW)
+N_MUNI_CLOSED = N_MUNI_RAW - len(MUNI)
 # 検索ページ（assets/data.json・既定フィルタは受付中）で実際に出る件数に一致させる。
 # ここがトップの表示とズレていると、押した先で数字が変わって不信になる。
 N_OPEN_ALL = N_OPEN + N_MUNI
@@ -1115,7 +1121,7 @@ def build_static():
 <li>補助率・上限額・締切は、公募回ごとに改定されます。本サイトの表示は取得時点のものです。</li>
 <li>申請の可否や採択を保証するものではありません。</li>
 <li>各制度の詳細ページから、かならず公式ページへ遷移できるようにしています。</li>
-<li>受付が終了した制度も、後継制度を探す手がかりとして残しています。</li>
+<li>jGrants由来の制度は、受付が終了したものも後継制度を探す手がかりとして残しています。市区町村の独自制度は、締切が過ぎていると確認できたものは載せていません。</li>
 </ul>
 <h2>掲載状況</h2>
 <table><tr><th>項目</th><th>件数</th></tr>
@@ -1123,8 +1129,10 @@ def build_static():
 <tr><td>　うち受付中</td><td>{N_OPEN:,} 件</td></tr>
 <tr><td>　うち九州・沖縄に地域が限定された制度</td><td>{N_LOCAL:,} 件</td></tr>
 <tr><td>　県ごとに数え上げた延べ件数</td><td>{sum(len(pref_recs(n)) for _,n,_,_ in PREFS):,} 件</td></tr>
-<tr><td>② 自治体サイト由来／市区町村・県の独自制度</td><td>{N_MUNI:,} 件</td></tr>
+<tr><td>② 自治体サイト由来／市区町村・県の独自制度</td><td>{N_MUNI_RAW:,} 件</td></tr>
 <tr><td>　収集できた自治体</td><td>{N_MUNI_CITY} 自治体</td></tr>
+<tr><td>　うち締切が過ぎていると確認できたもの（非掲載）</td><td>{N_MUNI_CLOSED:,} 件</td></tr>
+<tr><td>　掲載している件数</td><td>{N_MUNI:,} 件</td></tr>
 <tr><td>最終更新</td><td>{TODAY_JP}</td></tr></table>
 
 <h2>件数の数え方について</h2>
