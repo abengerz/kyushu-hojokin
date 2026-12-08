@@ -1202,6 +1202,14 @@ def build_meta():
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+body+"</urlset>")
     write("robots.txt", f"User-agent: *\nAllow: /\n" + (f"Sitemap: {root}{U('sitemap.xml')}\n" if root else ""))
     write(".nojekyll", "")
+    # 独自ドメインを使うときは CNAME が要る。site/ は毎回作り直すので、
+    # ファイルを置いておくのではなくここから出す（消えると GitHub Pages の
+    # 独自ドメイン設定が外れて、github.io に戻ってしまう）。
+    # ホスト名は KH_BASE_URL から取るので、変数を変えればそれで追随する。
+    if BASE_URL and not BASE:
+        host = BASE_URL.split("//", 1)[-1]
+        if not host.endswith(".github.io"):
+            write("CNAME", host + "\n")
     write("site.webmanifest", json.dumps({
         "name": SITE_NAME, "short_name": SITE_NAME, "lang": "ja",
         "start_url": U(), "scope": U(), "display": "standalone",
