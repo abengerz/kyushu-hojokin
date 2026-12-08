@@ -7,6 +7,7 @@ OUT  = os.path.join(ROOT, "site")
 SITE_NAME = "九州補助金ナビ"
 SITE_DESC = "福岡・佐賀・長崎・熊本・大分・宮崎・鹿児島・沖縄の補助金／助成金を、国のオープンデータから毎回まとめて検索。"
 BASE_URL  = os.environ.get("KH_BASE_URL", "").rstrip("/")   # オリジン。例: https://abengerz.github.io
+GSC_VERIFY = "googleffe61e398d281e0d.html"   # Search Console の所有権確認ファイル名
 TODAY     = datetime.date.today()
 TODAY_JP  = f"{TODAY.year}年{TODAY.month}月{TODAY.day}日"
 
@@ -1124,6 +1125,9 @@ def build_meta():
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+body+"</urlset>")
     write("robots.txt", f"User-agent: *\nAllow: /\n" + (f"Sitemap: {root}{U('sitemap.xml')}\n" if root else ""))
     write(".nojekyll", "")
+    # Google Search Console の所有権確認ファイル。site/ は毎回作り直すので
+    # ここから出しておかないと、ビルドのたびに消えて確認が外れる。
+    write(GSC_VERIFY, f"google-site-verification: {GSC_VERIFY}\n")
 
 
 # ================================================================ アイコン
