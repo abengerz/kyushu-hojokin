@@ -55,7 +55,7 @@ def join_url(base, href):
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 UA = ("Mozilla/5.0 (compatible; kyushu-hojokin-bot/1.0; "
-      "+https://abengerz.github.io/kyushu-hojokin/)")
+      "+https://hojokin.avengerz-japan.com/)")
 DELAY = float(os.environ.get("MUNI_DELAY", "0.8"))     # 1ホストあたりの待ち時間（秒）
 MAX_PAGES = int(os.environ.get("MUNI_MAX_PAGES", "320"))  # 1自治体あたりの上限
 MAX_DEPTH = int(os.environ.get("MUNI_MAX_DEPTH", "2"))
