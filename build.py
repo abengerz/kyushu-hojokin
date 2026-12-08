@@ -525,14 +525,20 @@ def build_index():
 
 {CTA}
 """
+    # meta description と構造化データで同じ文面を使う。片方だけ「国のオープン
+    # データから」で止まっていると、自治体の独自制度を載せていないように読める。
+    home_desc = SITE_DESC + (
+        f"国・県の制度に加えて{N_MUNI_CITY}自治体の独自制度{N_MUNI:,}件を収録。"
+        f"現在{N_OPEN_ALL:,}件が受付中（{TODAY_JP}時点）。"
+        "申請支援は着手金0円・完全成果報酬5%〜。")
     schema = ('<script type="application/ld+json">' + json.dumps({
         "@context":"https://schema.org","@type":"WebSite","name":SITE_NAME,
-        "description":SITE_DESC,"inLanguage":"ja",
+        "description":home_desc,"inLanguage":"ja",
         **({"url":BASE_URL+U()} if BASE_URL else {})
     }, ensure_ascii=False) + '</script>')
     write("index.html", layout(
         f"九州・沖縄の補助金／助成金を探す【{TODAY.year}年最新・{N_OPEN_ALL:,}件受付中】｜{SITE_NAME}",
-        SITE_DESC + f"国・県の制度に加えて{N_MUNI_CITY}自治体の独自制度{N_MUNI:,}件を収録。現在{N_OPEN_ALL:,}件が受付中（{TODAY_JP}時点）。申請支援は着手金0円・完全成果報酬5%〜。",
+        home_desc,
         body, "", data_js=True, schema=schema))
 
 # ---------------------------------------------------------------- 制度ガイド
