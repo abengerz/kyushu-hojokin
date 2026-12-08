@@ -9,6 +9,15 @@ name: Municipal crawl
 #    （毎週日曜に「1本目 cancelled → 2本目 success」が並んでいた）、
 #    data/municipal.json は9月28日から更新が止まっていた。
 #    そのため巡回は独立したワークフローに分け、専用の concurrency を持たせた。
+#
+# ⚠️ それでも完走しなかった。2026-12-07 の手動実行は timeout-minutes: 330 を
+#    使い切ってキャンセルされている（282自治体を4並列で回して5時間30分では
+#    終わらない）。GitHubのジョブ上限は360分なので、数字を上げても解決しない。
+#    1自治体あたり最大240ページ × 1ページ0.8秒の間隔だけで最低3.2分かかり、
+#    282自治体 ÷ 4並列 = 最低225分。ここに実際の取得時間が乗る。
+#    間隔を詰めるのは自治体のサイトを叩くことになるので、
+#    県ごとに8ジョブへ分けて、横に広げることにした（2026-12-08）。
+#    1ジョブあたり最大61自治体（福岡県）なので、1時間強で収まる。
 
 on:
   schedule:
@@ -30,20 +39,69 @@ concurrency:
 jobs:
   crawl:
     runs-on: ubuntu-latest
-    timeout-minutes: 330      # ジョブ上限は360分
+    timeout-minutes: 150
+    strategy:
+      # 1県こけても残り7県は取り込む。巡回は毎週やるので、
+      # 落ちた県は翌週ひろい直せばいい。
+      fail-fast: false
+      matrix:
+        include:
+          - { pref: 福岡県,   key: fukuoka }
+          - { pref: 佐賀県,   key: saga }
+          - { pref: 長崎県,   key: nagasaki }
+          - { pref: 熊本県,   key: kumamoto }
+          - { pref: 大分県,   key: oita }
+          - { pref: 宮崎県,   key: miyazaki }
+          - { pref: 鹿児島県, key: kagoshima }
+          - { pref: 沖縄県,   key: okinawa }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Crawl municipal sites
+      - name: Crawl ${{ matrix.pref }}
         env:
           MUNI_MAX_PAGES: "240"
           MUNI_MAX_DEPTH: "3"
           MUNI_DELAY: "0.8"
           MUNI_WORKERS: "4"
-        run: python municipal.py
+        run: |
+          python municipal.py \
+            --pref "${{ matrix.pref }}" \
+            --out "data/shards/${{ matrix.key }}.json"
+
+      # 途中で失敗しても、そこまでの分は拾う（municipal.py は自治体ごとに
+      # 書き足していくので、落ちたときも手前までのデータは残っている）。
+      - name: Upload shard
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.key }}
+          path: data/shards/${{ matrix.key }}.json
+          if-no-files-found: warn
+          retention-days: 7
+
+  merge:
+    needs: crawl
+    # 一部の県がこけても、取れた県だけで合流させる。
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Download shards
+        uses: actions/download-artifact@v4
+        with:
+          path: shards
+          pattern: shard-*
+          merge-multiple: true
+
+      - name: Merge shards
+        run: python municipal_merge.py shards
 
       - name: Commit municipal data
         id: commit

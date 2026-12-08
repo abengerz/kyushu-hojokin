@@ -3,3 +3,4 @@ __pycache__/
 site/
 data/muni_cache.json
 data/*.tmp
+data/shards/

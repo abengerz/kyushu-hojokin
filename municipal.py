@@ -12,8 +12,12 @@ jGrants には市区町村の独自制度がほとんど登録されていない
 1秒に1リクエスト以下に抑える。取得済みURLはキャッシュするので再実行は軽い。
 
 使い方:
-    python3 municipal.py              # 全自治体
-    python3 municipal.py 久留米市 都城市   # 指定した自治体だけ
+    python3 municipal.py                 # 全自治体（data/municipal.json を更新）
+    python3 municipal.py 久留米市 都城市     # 指定した自治体だけ
+    python3 municipal.py --pref 宮崎県     # 県を指定（県庁サイトも含む）
+    python3 municipal.py --pref 宮崎県 --out data/shards/miyazaki.json
+                                         # 分割実行。担当分だけを別ファイルに出す。
+                                         # まとめるのは municipal_merge.py
 """
 import datetime, gzip, html, json, os, re, sys, threading, time
 import urllib.error, urllib.parse, urllib.request
@@ -498,8 +502,33 @@ def harvest(pref, name, base, cache, force_whole=False):
     return found
 
 
+def parse_args(argv):
+    """--pref 県名 / --out パス / それ以外は自治体名。"""
+    only, prefs, out = set(), set(), None
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a in ("--pref", "--out") and i + 1 >= len(argv):
+            sys.exit("{} には値が要ります".format(a))
+        if a == "--pref":
+            i += 1; prefs.add(argv[i])
+        elif a == "--out":
+            i += 1; out = argv[i]
+        elif a.startswith("-"):
+            sys.exit("知らないオプション: {}".format(a))
+        else:
+            only.add(a)
+        i += 1
+    return only, prefs, out
+
+
 def main():
-    only = set(sys.argv[1:])
+    only, prefs, out_path = parse_args(sys.argv[1:])
+    # --out を付けると「分割実行」になる。担当した自治体の分だけを
+    # そのファイルに書き、data/municipal.json には触らない。
+    # CI では県ごとに8本走らせ、あとから municipal_merge.py でまとめる。
+    # 282自治体を1ジョブで回すと GitHub Actions の上限6時間に収まらない。
+    shard = out_path is not None
     cpath = os.path.join(ROOT, "data", "muni_cache.json")
     cache = json.load(open(cpath, encoding="utf-8")) if os.path.exists(cpath) else {}
     # リンクの持ち方を変えたら作り直す。古い形式のまま再実行すると
@@ -509,13 +538,24 @@ def main():
             print("  キャッシュが古い形式なので作り直します", flush=True)
         cache = {}
     cache["__v"] = CACHE_V
-    opath = os.path.join(ROOT, "data", "municipal.json")
-    all_recs = json.load(open(opath, encoding="utf-8")) if os.path.exists(opath) else []
-    by_muni = {}
-    for r in all_recs:
-        by_muni.setdefault(r["muni"], []).append(r)
 
-    targets = [s for s in SITES if not only or s[1] in only]
+    if shard:
+        opath = out_path if os.path.isabs(out_path) else os.path.join(ROOT, out_path)
+        d = os.path.dirname(opath)
+        if d:
+            os.makedirs(d, exist_ok=True)
+        by_muni = {}          # 担当分だけを出す。既存データは読まない
+    else:
+        opath = os.path.join(ROOT, "data", "municipal.json")
+        all_recs = json.load(open(opath, encoding="utf-8")) if os.path.exists(opath) else []
+        by_muni = {}
+        for r in all_recs:
+            by_muni.setdefault(r["muni"], []).append(r)
+
+    targets = [s for s in SITES
+               if (not only or s[1] in only) and (not prefs or s[0] in prefs)]
+    if not targets:
+        sys.exit("対象の自治体がありません（--pref / 自治体名を見直してください）")
     workers = int(os.environ.get("MUNI_WORKERS", "4"))
     print(f"対象 {len(targets)} 自治体（{workers}並列 / 1サイトあたり{DELAY}秒間隔）", flush=True)
     import concurrent.futures as cf
@@ -536,13 +576,16 @@ def main():
                 out = [r for v in by_muni.values() for r in v]
                 try:
                     save_json(opath, out, indent=1)
-                    with CACHE_LOCK:
-                        snapshot = dict(cache)
-                    save_json(cpath, snapshot)
+                    # キャッシュは130MB超になる。分割実行は使い捨てのCIなので
+                    # 書いても誰も読まない。8本が同時に書くと時間の無駄になる。
+                    if not shard:
+                        with CACHE_LOCK:
+                            snapshot = dict(cache)
+                        save_json(cpath, snapshot)
                 except Exception as e:
                     print(f"  ! 保存に失敗: {type(e).__name__} {e}", flush=True)
     out = [r for v in by_muni.values() for r in v]
-    print(f"\n合計 {len(out)}件 / {len(by_muni)}自治体 → data/municipal.json")
+    print(f"\n合計 {len(out)}件 / {len(by_muni)}自治体 → {os.path.relpath(opath, ROOT)}")
 
 
 if __name__ == "__main__":
