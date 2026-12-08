@@ -512,3 +512,42 @@ footer.site .cp{padding-top:24px;font-size:11.5px;color:rgba(255,255,255,.38);di
   .hero-offer .ho-r{padding:16px;flex-direction:row;gap:10px;min-width:0}
   .hero-offer .ho-r small{margin-top:0}
 }
+
+/* ---------- ヒーローの検索（主導線） ---------- */
+.hero-search{display:grid;grid-template-columns:1fr 180px auto;gap:12px;align-items:end;
+  background:var(--paper-2);border:1px solid var(--rule-2);border-radius:var(--r-l);
+  padding:18px;box-shadow:var(--sh-up);max-width:38em;margin:0 0 14px}
+.hero-search label{display:block;font-size:10.5px;letter-spacing:.12em;font-weight:700;
+  color:var(--ink-40);margin-bottom:8px}
+.hero-search input,.hero-search select{width:100%;font-family:var(--sans);font-size:15px;
+  padding:12px 14px;border:1px solid var(--rule);border-radius:var(--r-s);
+  background:var(--paper);color:var(--ink)}
+.hero-search input:focus,.hero-search select:focus{outline:2px solid var(--ai);outline-offset:-2px}
+.hero-search .btn{padding:13px 24px;white-space:nowrap}
+.hero-fine{font-size:12.5px;color:var(--ink-40);margin:0 0 20px;line-height:1.7}
+
+/* 成果報酬は1行の帯に格下げ。検索より目立たせない */
+.hero-offerline{display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:var(--paper-2);border:1px solid var(--rule-2);border-radius:999px;
+  padding:9px 9px 9px 20px;box-shadow:var(--sh);transition:.2s var(--ease)}
+.hero-offerline:hover{box-shadow:var(--sh-up);transform:translateY(-1px)}
+.hero-offerline .ol-k{font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--ai)}
+.hero-offerline .ol-t{font-size:14px;font-weight:700;color:var(--ink-70)}
+.hero-offerline .ol-t b{color:var(--ink)}
+.hero-offerline .ol-a{font-size:12px;font-weight:700;color:#fff;background:var(--ink);
+  border-radius:999px;padding:8px 16px;white-space:nowrap}
+.hero-offerline:hover .ol-a{background:var(--ai)}
+
+/* いま申し込める件数だけ反転させて主役にする */
+.ledger .wrap > div.lead-n{background:var(--ink);border-color:var(--ink)}
+.ledger .lead-n .n{color:#fff}
+.ledger .lead-n .n em{color:rgba(255,255,255,.52)}
+.ledger .lead-n .k{color:rgba(255,255,255,.70)}
+
+@media(max-width:620px){
+  .hero-search{grid-template-columns:1fr;padding:16px}
+  .hero-search .btn{width:100%;justify-content:center}
+  .hero-offerline{display:flex;width:100%;justify-content:space-between;align-items:center;
+    border-radius:var(--r-l);padding:14px 14px 14px 18px;gap:10px}
+  .hero-offerline .ol-k{flex:0 0 100%}
+}

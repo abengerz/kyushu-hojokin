@@ -226,7 +226,7 @@ def layout(title, desc, body, path="", extra_head="", extra_js="", data_js=False
 <header class="site"><div class="wrap">
   <a class="brand" href="{U()}">{MARK}<span><b>{SITE_NAME}</b><small>KYUSHU &amp; OKINAWA GRANTS</small></span></a>
   <nav class="main">{nav}</nav>
-  <a class="btn sm" href="{U('search/')}">制度を検索する</a>
+  <a class="btn sm ghost" href="{U('search/')}">制度を検索する</a>
   <button class="burger" aria-label="メニュー">MENU</button>
 </div></header>
 {body}
@@ -377,6 +377,8 @@ def build_index():
     sd_purpose = "".join(f'<button data-v="{esc(p)}">{esc(p.replace("したい","").replace("を行いたい","").replace("がほしい",""))}</button>' for p in PURPOSE_LIST[:8])
     sd_size = "".join(f'<button data-v="{e}">{e}</button>' for e in ["5名以下","20名以下","50名以下","100名以下","300名以下"])
 
+    hs_prefs = "".join(f'<option value="{n}">{n}</option>' for _, n, _, _ in PREFS)
+
     guides_html = "".join(
         f'<a href="{U("guide/"+g["slug"]+"/")}"><article>{guide_eye(i, i)}<div class="gb">'
         f'<div class="gk">{g["kicker"]}</div>'
@@ -390,33 +392,36 @@ def build_index():
     <h1 class="hero-t">補助金は、探すより<br><span style="white-space:nowrap"><span class="u">通す</span>ほうが難しい。</span></h1>
     <p class="hero-sub">九州・沖縄8県の制度を集めました。見つけたあとの
     <span style="white-space:nowrap">「通すところ」</span>まで、まるごと引き受けます。</p>
-    <div class="hero-answer">
-      <div class="hero-offer">
-        <div class="ho-l"><span>申請支援は</span><b>着手金0円・完全成果報酬</b></div>
-        <div class="ho-r"><em>5<i>%〜</i></em><small>最低10万円〜</small></div>
+    <form class="hero-search" action="{U('search/')}" method="get">
+      <div class="hs-kw">
+        <label for="hs-q">キーワード</label>
+        <input id="hs-q" name="q" type="search" placeholder="例：設備、観光、DX、人材" autocomplete="off">
       </div>
-      <div class="hero-chips">
-        <span><i></i>相談・制度選びは無料</span>
-        <span><i></i>不採択なら費用0円</span>
-        <span><i></i>制度選びから実績報告まで</span>
+      <div class="hs-pref">
+        <label for="hs-pref">県</label>
+        <select id="hs-pref" name="pref">
+          <option value="">8県すべて</option>
+          {hs_prefs}
+        </select>
       </div>
-    </div>
-    <div class="hero-cta">
-      <a class="btn" href="{U('search/')}">{N_OPEN}件の受付中制度を見る</a>
-      <a class="btn ghost" href="{U('experts/')}">申請支援の詳細を見る</a>
-    </div>
+      <button class="btn" type="submit">受付中{N_OPEN}件から探す</button>
+    </form>
+    <p class="hero-fine">会員登録もメールアドレスも不要です。掲載{N_ALL:,}件から絞り込めます。</p>
+    <a class="hero-offerline" href="{U('experts/')}">
+      <span class="ol-k">申請支援</span>
+      <span class="ol-t">着手金0円・完全成果報酬 <b>5%〜</b></span>
+      <span class="ol-a">詳しく</span>
+    </a>
   </div>
   <div>{kmap()}</div>
 </div></div>
 
 <div class="ledger"><div class="wrap">
-  <div><div class="n">{N_ALL:,}<em>件</em></div><div class="k">九州・沖縄が対象の制度</div></div>
-  <div><div class="n">{N_OPEN:,}<em>件</em></div><div class="k">いま受付中</div></div>
-  <div><div class="n">{N_LOCAL:,}<em>件</em></div><div class="k">九州・沖縄に限定された制度</div></div>
+  <div class="lead-n"><div class="n">{N_OPEN:,}<em>件</em></div><div class="k">いま申し込める制度</div></div>
   <div><div class="n">{yen(max([r['max'] for r in OPEN] or [0]))}</div><div class="k">受付中の最大補助額</div></div>
+  <div><div class="n">{N_LOCAL:,}<em>件</em></div><div class="k">九州・沖縄に限定された制度</div></div>
+  <div><div class="n">{N_ALL:,}<em>件</em></div><div class="k">掲載している制度（終了分を含む）</div></div>
 </div></div>
-
-{SEIKA}
 
 <section id="shindan" class="shindan"><div class="wrap">
   {sec_h("30 SECONDS","3つ選ぶだけ。自社が使える制度を絞り込む","県・目的・従業員規模を選ぶと、受付中の制度のなかから条件に合うものだけを表示します。メールアドレスの登録は不要です。")}
@@ -425,6 +430,10 @@ def build_index():
   <div class="q"><label>3 / 従業員規模</label><div class="opts" data-key="size">{sd_size}</div></div>
   <div id="sd-out"></div>
 </div></section>
+
+{SEIKA}
+
+
 
 <section><div class="wrap">
   <div class="sec-h"><div><span class="en">JUST ADDED</span>
