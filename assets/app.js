@@ -68,13 +68,13 @@
         var h = '<div id="sd-count">受付中の該当制度 ' + hits.length + ' 件' +
           (hits.length > 8 ? '<span style="font-weight:400;font-size:12px;opacity:.6"> / 上位8件を表示</span>' : '') + '</div>';
         if (!hits.length) {
-          h += '<p style="font-size:13.5px;opacity:.75;margin:14px 0 0">条件に合う受付中の制度が見つかりませんでした。条件をゆるめるか、<a href="' + B + '/search/" style="color:#8FC2E8;text-decoration:underline">全制度検索</a>から終了分を含めてお探しください。</p>';
+          h += '<p style="font-size:13.5px;opacity:.75;margin:14px 0 0">条件に合う受付中の制度が見つかりませんでした。条件をゆるめるか、<a href="' + B + '/search/" style="color:#28939A;text-decoration:underline">全制度検索</a>から終了分を含めてお探しください。</p>';
         } else {
           hits.slice(0, 8).forEach(function (r) {
             h += '<a class="hit" href="' + B + '/subsidy/' + r.i + '/"><b>' + esc(r.t) + '</b><span>' +
               r.p.join('・') + '　上限 ' + yen(r.m) + (r.d ? '　締切 ' + jday(r.d) : '') + '</span></a>';
           });
-          h += '<div style="margin-top:22px"><a class="btn" style="background:#fff;border-color:#fff;color:#14476E" href="' + B + '/search/">条件を細かく指定して探す</a></div>';
+          h += '<div style="margin-top:22px"><a class="btn" style="background:#23272F;border-color:#23272F;color:#fff" href="' + B + '/search/">条件を細かく指定して探す</a></div>';
         }
         out.innerHTML = h;
       });

@@ -182,14 +182,14 @@ def U(p=""):
     return (BASE + "/" + p) if p else (BASE + "/")
 
 MARK = ('<svg class="mark" viewBox="0 0 32 32" aria-hidden="true">'
-        '<rect x="12" y="1" width="9" height="7" fill="#1A6DB5"/>'
-        '<rect x="3" y="9.5" width="9" height="7" fill="#1A6DB5" opacity=".78"/>'
-        '<rect x="13" y="9.5" width="9" height="7" fill="#0E9BC4"/>'
-        '<rect x="23" y="9.5" width="7" height="7" fill="#1A6DB5" opacity=".55"/>'
-        '<rect x="8" y="18" width="9" height="7" fill="#1A6DB5" opacity=".78"/>'
-        '<rect x="18" y="18" width="7" height="7" fill="#1A6DB5" opacity=".55"/>'
-        '<rect x="1" y="26.5" width="6" height="4.5" fill="#6FBCF0"/>'
-        '<rect x="9" y="26.5" width="8" height="4.5" fill="#1A6DB5" opacity=".4"/></svg>')
+        '<rect x="12" y="1" width="9" height="7" rx="1.6" fill="#23272F"/>'
+        '<rect x="3" y="9.5" width="9" height="7" rx="1.6" fill="#23272F" opacity=".55"/>'
+        '<rect x="13" y="9.5" width="9" height="7" rx="1.6" fill="#30A8B0"/>'
+        '<rect x="23" y="9.5" width="7" height="7" rx="1.6" fill="#30A8B0" opacity=".45"/>'
+        '<rect x="8" y="18" width="9" height="7" rx="1.6" fill="#23272F" opacity=".72"/>'
+        '<rect x="18" y="18" width="7" height="7" rx="1.6" fill="#30A8B0" opacity=".62"/>'
+        '<rect x="1" y="26.5" width="6" height="4.5" rx="1.4" fill="#30A8B0" opacity=".8"/>'
+        '<rect x="9" y="26.5" width="8" height="4.5" rx="1.4" fill="#23272F" opacity=".3"/></svg>')
 
 # ヘッダーは6項目まで。残り（目的別・対象者別・許認可）はフッターと各ページから辿れる
 NAV = [("補助金を探す","search/"),("市区町村","muni/"),("制度ガイド","guide/"),
@@ -214,9 +214,9 @@ def layout(title, desc, body, path="", extra_head="", extra_js="", data_js=False
 <meta property="og:image" content="{(BASE_URL or '') + U('assets/og.png')}">
 <meta name="twitter:image" content="{(BASE_URL or '') + U('assets/og.png')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{U('assets/style.css')}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231A6DB5'/%3E%3Crect x='13' y='11' width='8' height='7' fill='%230E9BC4'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2323272F'/%3E%3Crect x='13' y='11' width='8' height='7' fill='%2330A8B0'/%3E%3C/svg%3E">
 {schema}{extra_head}
 </head><body>
 <div class="topbar"><div class="wrap">
@@ -307,14 +307,14 @@ def rows(rs, start=1):
     return '<div class="rows">' + "".join(row(r,i) for i,r in enumerate(rs,start)) + '</div>'
 
 def sec_h(en, h2, p="", more=None):
-    m = f'<a class="more" href="{more[1]}">{more[0]} →</a>' if more else ""
+    m = f'<a class="more" href="{more[1]}">{more[0]}</a>' if more else ""
     return (f'<div class="sec-h"><div><span class="en">{en}</span><h2>{h2}</h2>'
             f'{f"<p>{p}</p>" if p else ""}</div>{m}</div>')
 
 SEIKA = f"""<section class="seika"><div class="wrap">
   <div class="badge-row">
     <span class="bg1"><i></i>着手金・相談料 0円</span>
-    <span class="bg1" style="background:rgba(255,255,255,.16);color:#fff">成功報酬 5%〜</span>
+    <span class="bg1" style="background:transparent;color:var(--ink);border:1px solid var(--rule)">成功報酬 5%〜</span>
     <span class="bg2">SUCCESS FEE ONLY</span>
   </div>
   <h2>採択されなければ、<br><em>1円もいただきません。</em></h2>
@@ -341,7 +341,7 @@ SEIKA = f"""<section class="seika"><div class="wrap">
 
 CTA = f"""<div class="cta"><div class="wrap narrow">
 <h2>制度は見つかった。次は「通る申請書」をつくる番。</h2>
-<p>要件の確認から事業計画書の作成、採択後の実績報告まで支援します。<strong style="color:#fff">着手金0円・完全成果報酬5%〜</strong>なので、まずは無料の相談枠から。</p>
+<p>要件の確認から事業計画書の作成、採択後の実績報告まで支援します。<strong style="color:var(--ink)">着手金0円・完全成果報酬5%〜</strong>なので、まずは無料の相談枠から。</p>
 <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
 <a class="btn" href="{U('contact/')}">無料で相談する</a>
 <a class="btn ghost" href="{U('experts/')}">完全成果報酬の中身を見る</a>
@@ -432,7 +432,7 @@ def build_index():
     <p>公募が始まったばかりの制度です。締切までの期間が長いうちに準備を始めるほど、通る確率は上がります。</p></div>
     {car_nav()}</div>
   {carousel(newest(14))}
-  <div style="padding-top:14px"><a class="more" href="{U('alerts/')}">新着をカレンダー・RSSで受け取る →</a></div>
+  <div style="padding-top:14px"><a class="more" href="{U('alerts/')}">新着をカレンダー・RSSで受け取る</a></div>
 </div></section>
 
 <section class="alt"><div class="wrap">
@@ -796,7 +796,7 @@ def build_prefs():
  <div class="sec-h"><div><span class="en">JUST ADDED</span><h2>{n}の新着</h2>
    <p>公募が始まったばかりの制度です。</p></div>{car_nav()}</div>
  {carousel([r for r in newest(200) if n in r["prefs"]][:12], "car-"+s)}
- <div style="padding-top:12px"><a class="more" href="{U('alerts/')}">{n}の締切カレンダーを購読する →</a></div>
+ <div style="padding-top:12px"><a class="more" href="{U('alerts/')}">{n}の締切カレンダーを購読する</a></div>
 </div></section>
 
 <section><div class="wrap">
@@ -807,7 +807,7 @@ def build_prefs():
 <section><div class="wrap">
  {sec_h("NATIONWIDE","{}の事業者も使える、全国公募の制度".format(n), "ものづくり補助金・持続化補助金など、全国どこからでも申請できる制度です。")}
  {rows(natl[:15])}
- <div style="padding-top:30px"><a class="more" href="{U('search/')}?pref={n}">{n}の全{len(rs):,}件を検索で見る →</a></div>
+ <div style="padding-top:30px"><a class="more" href="{U('search/')}?pref={n}">{n}の全{len(rs):,}件を検索で見る</a></div>
 </div></section>
 
 {muni_block}
@@ -950,7 +950,7 @@ def build_static():
          f"""
 <div class="seika" style="margin:0 -9999px 40px;padding:44px 9999px 42px">
   <div class="badge-row"><span class="bg1"><i></i>着手金・相談料 0円</span>
-  <span class="bg1" style="background:rgba(255,255,255,.16);color:#fff">成功報酬 5%〜</span>
+  <span class="bg1" style="background:transparent;color:var(--ink);border:1px solid var(--rule)">成功報酬 5%〜</span>
   <span class="bg2">SUCCESS FEE ONLY</span></div>
   <h2 style="font-size:clamp(24px,4vw,40px)">採択されなければ、<em>1円もいただきません。</em></h2>
   <p class="lead" style="margin-bottom:0">制度選びから事業計画の作成、採択後の実績報告まで。
@@ -1206,8 +1206,8 @@ KMAP = json.load(open(os.path.join(ROOT, "data", "kyushu_map.json"), encoding="u
 
 LABEL_ADJ = {"fukuoka": (12, -10), "saga": (-14, 2), "nagasaki": (-16, 18),
              "kumamoto": (-2, -6), "oita": (2, -2), "miyazaki": (4, 2), "kagoshima": (-4, -6)}
-PREF_FILL = {"fukuoka": "#BFE1FB", "saga": "#9ED3F6", "nagasaki": "#D8EDFD", "kumamoto": "#AFDAF8",
-             "oita": "#E2F2FE", "miyazaki": "#C9E7FC", "kagoshima": "#A6D6F7", "okinawa": "#BBDFFA"}
+PREF_FILL = {"fukuoka": "#BCE2E4", "saga": "#9AD3D7", "nagasaki": "#D9ECED", "kumamoto": "#ACDADD",
+             "oita": "#E6F2F3", "miyazaki": "#C8E7E9", "kagoshima": "#A2D6DA", "okinawa": "#B8E0E2"}
 
 def kmap(active=None):
     shapes, labels = [], []
@@ -1246,7 +1246,7 @@ def pref_thumb(slug):
 HERO_ART = ('<div class="hero-art" aria-hidden="true"><svg viewBox="0 0 600 600" '
             'xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">'
             '<defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">'
-            '<stop offset="0" stop-color="#7CC2F3"/><stop offset="1" stop-color="#E3F1FD"/>'
+            '<stop offset="0" stop-color="#30A8B0"/><stop offset="1" stop-color="#EEF1F4"/>'
             '</linearGradient></defs>'
             + "".join(
                 f'<circle cx="430" cy="210" r="{r}" fill="none" stroke="url(#hg)" '
@@ -1254,12 +1254,12 @@ HERO_ART = ('<div class="hero-art" aria-hidden="true"><svg viewBox="0 0 600 600"
                 for i, r in enumerate(range(40, 460, 26)))
             + "".join(
                 f'<path d="M-40 {y} C 120 {y-34}, 260 {y+30}, 420 {y-12} S 660 {y+22}, 700 {y-6}" '
-                f'fill="none" stroke="#6FB8EE" stroke-width="1" opacity="{0.34 - i*0.030:.2f}"/>'
+                f'fill="none" stroke="#8ED6DA" stroke-width="1" opacity="{0.34 - i*0.030:.2f}"/>'
                 for i, y in enumerate(range(430, 620, 22)))
             + '</svg></div>')
 
-_EYE_PAL = [("#1A6DB5", "#8FD0F7"), ("#0E9BC4", "#9DE6F2"), ("#2A7FC4", "#B6DFFA"),
-            ("#103F6E", "#79C0F2"), ("#1487B5", "#A5DCF6"), ("#2573B8", "#94CFF6")]
+_EYE_PAL = [("#30A8B0", "#A7DEE1"), ("#0A72EF", "#A9C9F6"), ("#7B3FF2", "#CBB6FA"),
+            ("#23272F", "#A7DEE1"), ("#F4C542", "#FAE4A6"), ("#E2563B", "#F4B9AC")]
 def guide_eye(i, motif=0):
     a, b = _EYE_PAL[i % len(_EYE_PAL)]
     m = motif % 4
@@ -1509,11 +1509,11 @@ def build_cross():
                             f"うち受付中 {len(op)} 件、{n}など地域が限定されたものが {len(loc)} 件です（{TODAY_JP}時点）。")
                     + rows(op[:25] or rs[:15])
                     + f'<div style="padding-top:30px"><a class="more" href="{U("search/")}?pref={n}&purpose={p}">'
-                      f'この条件で検索画面を開く →</a></div>'
+                      f'この条件で検索画面を開く</a></div>'
                     + '</div></section>'
                     f'<section class="alt"><div class="wrap">' + sec_h("OTHER PREFECTURES", "ほかの県で同じ目的を見る")
                     + sib + f'<div style="margin-top:22px"><a class="more" href="{U("pref/"+s+"/")}">'
-                      f'{n}の補助金をすべて見る →</a></div></div></section>' + CTA)
+                      f'{n}の補助金をすべて見る</a></div></div></section>' + CTA)
             write(f"purpose/{P_SLUG[p]}/{s}/index.html", layout(
                 f"{n}で{p}ときの補助金・助成金【受付中{len(op)}件】｜{SITE_NAME}",
                 f"{n}の事業者が「{p}」目的で使える補助金・助成金を{len(rs)}件掲載。受付中{len(op)}件。",
@@ -1536,7 +1536,7 @@ def build_cross():
                             f"うち受付中 {len(op)} 件です（{TODAY_JP}時点）。")
                     + rows(op[:25] or rs[:15])
                     + f'<div style="padding-top:30px"><a class="more" href="{U("search/")}?pref={n}&industry={p}">'
-                      f'この条件で検索画面を開く →</a></div>'
+                      f'この条件で検索画面を開く</a></div>'
                     + '</div></section>'
                     f'<section class="alt"><div class="wrap">' + sec_h("OTHER PREFECTURES", "ほかの県で同じ業種を見る")
                     + sib + '</div></section>' + CTA)
@@ -1894,7 +1894,7 @@ def build_municipal():
                 + ('<section><div class="wrap">' if jg else '<section class="alt"><div class="wrap">')
                 + sec_h("NEARBY", f"{pref}のほかの自治体") + (others or "—")
                 + f'<div style="margin-top:22px"><a class="more" href="{U("pref/" + pslug + "/")}">'
-                  f'{pref}の補助金をすべて見る →</a></div></div></section>' + CTA)
+                  f'{pref}の補助金をすべて見る</a></div></div></section>' + CTA)
         write(f"muni/{slug}/index.html", layout(
             f"{name}の補助金・助成金【独自制度{len(ms)}件】｜{SITE_NAME}",
             f"{name}が単独で実施している事業者向けの補助金・助成金を{len(ms)}件掲載。"
@@ -1943,7 +1943,7 @@ def build_og():
             try: font = f; break
             except Exception: pass
     W, H = 1200, 630
-    img = Image.new("RGB", (W, H), "#103F6E")
+    img = Image.new("RGB", (W, H), "#23272F")
     dr = ImageDraw.Draw(img)
     for i in range(H):                       # 上から下への淡いグラデーション
         t = i / H
@@ -1953,20 +1953,20 @@ def build_og():
     for slug in KMAP["main"]:
         if slug == "viewBox": continue
         for poly in _parse_path(KMAP["main"][slug], sc, ox, oy):
-            dr.polygon(poly, fill="#4F9BD8")
+            dr.polygon(poly, fill="#30A8B0")
     for poly in _parse_path(KMAP["okinawa"]["path"], sc*.8, 790, 500):
-        dr.polygon(poly, fill="#4F9BD8")
-    dr.rectangle([70, 96, 76, 534], fill="#8FD0F7")
+        dr.polygon(poly, fill="#30A8B0")
+    dr.rectangle([70, 96, 76, 534], fill="#8ED6DA")
     if font:
         try:
             f1 = ImageFont.truetype(font, 62); f2 = ImageFont.truetype(font, 30)
             f3 = ImageFont.truetype(font, 25); f4 = ImageFont.truetype(font, 21)
             dr.text((112, 128), "九州補助金ナビ", font=f1, fill="#FFFFFF")
-            dr.text((114, 214), "KYUSHU & OKINAWA GRANTS", font=f4, fill="#A8D8F8")
-            dr.text((112, 290), "九州・沖縄8県の事業者が使える", font=f2, fill="#E6F3FD")
-            dr.text((112, 336), "補助金・助成金だけを集めました", font=f2, fill="#E6F3FD")
-            dr.text((112, 432), f"掲載 {N_ALL:,} 件 ／ 受付中 {N_OPEN:,} 件", font=f3, fill="#8FD0F7")
-            dr.text((112, 476), f"出典：デジタル庁 jGrants 公開API（{TODAY_JP}時点）", font=f4, fill="#8FB9DC")
+            dr.text((114, 214), "KYUSHU & OKINAWA GRANTS", font=f4, fill="#8ED6DA")
+            dr.text((112, 290), "九州・沖縄8県の事業者が使える", font=f2, fill="#F2F4F5")
+            dr.text((112, 336), "補助金・助成金だけを集めました", font=f2, fill="#F2F4F5")
+            dr.text((112, 432), f"掲載 {N_ALL:,} 件 ／ 受付中 {N_OPEN:,} 件", font=f3, fill="#8ED6DA")
+            dr.text((112, 476), f"出典：デジタル庁 jGrants 公開API（{TODAY_JP}時点）", font=f4, fill="#9AA3AC")
         except Exception as e:
             print("[warn] OGP 文字描画に失敗:", e)
     else:
