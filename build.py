@@ -811,6 +811,14 @@ def build_prefs():
         others = "".join(f'<a class="tag pref" style="margin:0 6px 6px 0;padding:8px 14px;font-size:13px" href="{U("pref/"+s2+"/")}">{n2}</a>'
                          for s2,n2,_,_ in PREFS if s2!=s)
         mlist = MUNI_BY_PREF.get(n, [])
+        # 県ページの数字も、トップ・地図と同じ「国・県＋市区町村」で揃える。
+        # ここだけ jGrants 由来だけを数えていると、同じ画面の地図が
+        # 「宮崎 受付中250件」なのにリード文が「うち6件が受付中」になる。
+        _mc      = len([1 for k in MUNI_BY_CITY if k[0] == n])
+        _mn      = len(mlist)
+        p_open   = len(op) + _mn
+        p_total  = len(rs) + _mn
+        p_dated  = len(op) + len([m for m in mlist if m["dl"]])
         muni_block = ("" if not mlist else
             '<section><div class="wrap">'
             + sec_h("MUNICIPAL", n + "内の自治体が独自に行っている支援",
@@ -826,19 +834,21 @@ def build_prefs():
 </div>
 <div class="hero">{HERO_ART}<div class="wrap">
  <div>
-  <p class="eyebrow">{en} / {len(rs)} PROGRAMS</p>
+  <p class="eyebrow">{en} / {p_total} PROGRAMS</p>
   <h1 class="hero-t">{n}の<br><span class="u">補助金・助成金</span>一覧</h1>
-  <p class="lead">{d}<br>{n}の事業者が対象になる制度を、国のオープンデータから{len(rs):,}件収集しました。うち{len(op)}件が現在受付中です（{TODAY_JP}時点）。</p>
+  <p class="lead">{d}<br>{n}の事業者が対象になる制度を、国・県の分を{len(rs):,}件{f"、{_mc}市区町村の独自制度を{_mn:,}件、あわせて{p_total:,}件" if _mn else ""}収集しました。うち{p_open:,}件が現在受付中です（{TODAY_JP}時点）。</p>
   <div class="hero-cta"><a class="btn" href="{U('search/')}?pref={n}">{n}の制度を検索する</a></div>
  </div>
  <div>{kmap(s)}</div>
 </div></div>
 <div class="ledger"><div class="wrap">
- <div><div class="n">{len(rs):,}<em>件</em></div><div class="k">{n}が対象の制度</div></div>
- <div><div class="n">{len(op):,}<em>件</em></div><div class="k">いま受付中</div></div>
- <div><div class="n">{len(pref_local(n)):,}<em>件</em></div><div class="k">{n}を含む地域限定の制度</div></div>
- <div><div class="n">{yen(max([r['max'] for r in op] or [0]))}</div><div class="k">受付中の最大補助額</div></div>
-</div></div>
+ <div class="lead-n"><div class="n">{p_open:,}<em>件</em></div><div class="k">いま申し込める制度</div></div>
+ <div><div class="n">{_mc}<em>自治体</em></div><div class="k">独自制度を集めた市区町村</div></div>
+ <div><div class="n">{yen(max([r['max'] for r in op] or [0]))}</div><div class="k">受付中の最大補助額（国・県）</div></div>
+ <div><div class="n">{p_total:,}<em>件</em></div><div class="k">掲載している制度（終了分を含む）</div></div>
+</div>
+<p class="ledger-note">「いま申し込める制度」は、受付の終了が確認できたものを除いた件数です。市区町村のページは締切が書かれていないことが多く、{n}で締切まで確認できているのは{p_dated:,}件です。{n}を含む地域限定の制度（国・県）は{len(pref_local(n)):,}件あります。申請の前にかならず公式ページでご確認ください。</p>
+</div>
 
 <section><div class="wrap">
  {sec_h("LOCAL","{}に限定された、受付中の制度".format(n), "全国公募ではなく、地域が限定されている制度です。競争相手が少なく、通りやすい傾向があります。")}
