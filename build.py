@@ -243,7 +243,10 @@ def layout(title, desc, body, path="", extra_head="", extra_js="", data_js=False
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{U('assets/style.css')}?v={CSS_V}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2323272F'/%3E%3Crect x='13' y='11' width='8' height='7' fill='%2330A8B0'/%3E%3C/svg%3E">
+<link rel="icon" href="{U('favicon.ico')}" sizes="32x32">
+<link rel="icon" type="image/png" href="{U('icon-192.png')}" sizes="192x192">
+<link rel="apple-touch-icon" href="{U('apple-touch-icon.png')}">
+<link rel="manifest" href="{U('site.webmanifest')}">
 {schema}{extra_head}
 </head><body>
 <div class="topbar"><div class="wrap">
@@ -1199,6 +1202,14 @@ def build_meta():
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+body+"</urlset>")
     write("robots.txt", f"User-agent: *\nAllow: /\n" + (f"Sitemap: {root}{U('sitemap.xml')}\n" if root else ""))
     write(".nojekyll", "")
+    write("site.webmanifest", json.dumps({
+        "name": SITE_NAME, "short_name": SITE_NAME, "lang": "ja",
+        "start_url": U(), "scope": U(), "display": "standalone",
+        "background_color": "#FAFAFA", "theme_color": "#23272F",
+        "icons": [{"src": U("icon-192.png"), "sizes": "192x192", "type": "image/png"},
+                  {"src": U("icon-512.png"), "sizes": "512x512", "type": "image/png",
+                   "purpose": "any maskable"}],
+    }, ensure_ascii=False, indent=1))
     # Google Search Console の所有権確認ファイル。site/ は毎回作り直すので
     # ここから出しておかないと、ビルドのたびに消えて確認が外れる。
     write(GSC_VERIFY, f"google-site-verification: {GSC_VERIFY}\n")
@@ -2060,6 +2071,39 @@ def build_og():
     img.save(os.path.join(OUT, "assets", "og.png"), "PNG", optimize=True)
     print("og.png written")
 
+
+# ---------------------------------------------------------------- ファビコン
+# Google は data: URI のファビコンを取りに来ない。SVGをdata URIで埋めていたため、
+# 検索結果に地球儀の代替アイコンが出ていた（2026-12-08）。実ファイルを置く。
+# サイズは48の倍数が要件。ico に 16/32/48 を束ね、PNGも別に出す。
+def build_icons():
+    try:
+        from PIL import Image, ImageDraw
+    except Exception:
+        print("[warn] Pillow が無いためファビコンはスキップします"); return
+    S = 512                                   # この大きさで描いて縮める
+    img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(img)
+    u = S / 32.0                              # MARK と同じ32分割の座標系
+    def box(x, y, w, h, fill, r=2.6):
+        dr.rounded_rectangle([x*u, y*u, (x+w)*u, (y+h)*u], radius=r*u, fill=fill)
+    box(0, 0, 32, 32, "#23272F", r=7.0)       # 地の角丸タイル
+    # 16pxまで潰れないよう、ロゴの積み木を3つに絞って大きく置く
+    box(5.5, 6.5, 14, 6.5, "#30A8B0")
+    box(11.5, 15.0, 15, 6.5, "#8ED6DA")
+    box(5.5, 23.5, 9, 5.0, "#FFFFFF")
+    os.makedirs(OUT, exist_ok=True)
+    for n in (192, 512):
+        img.resize((n, n), Image.LANCZOS).save(os.path.join(OUT, f"icon-{n}.png"),
+                                               "PNG", optimize=True)
+    # Appleは透過を黒く塗るので、地の色で敷いてから保存する
+    at = Image.new("RGB", (S, S), "#23272F"); at.paste(img, (0, 0), img)
+    at.resize((180, 180), Image.LANCZOS).save(os.path.join(OUT, "apple-touch-icon.png"),
+                                              "PNG", optimize=True)
+    img.save(os.path.join(OUT, "favicon.ico"), "ICO",
+             sizes=[(16, 16), (32, 32), (48, 48)])
+    print("favicon written (ico 16/32/48, png 192/512, apple 180)")
+
 # ---------------------------------------------------------------- main
 if __name__ == "__main__":
     if os.path.isdir(OUT): shutil.rmtree(OUT)
@@ -2068,7 +2112,7 @@ if __name__ == "__main__":
     build_index(); build_prefs(); build_taxonomy(); build_search()
     build_guides(); build_audience(); build_permits(); build_ai()
     build_static(); build_subsidies(); build_cross()
-    build_municipal(); build_alerts(); build_feeds(); build_data(); build_og(); build_meta()
+    build_municipal(); build_alerts(); build_feeds(); build_data(); build_og(); build_icons(); build_meta()
     n = sum(len(f) for _, _, f in os.walk(OUT))
     print(f"built {n} files -> {OUT}")
     print(f"records={N_ALL} open={N_OPEN} local={N_LOCAL} purposes={len(PURPOSE_LIST)} "
