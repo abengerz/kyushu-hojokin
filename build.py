@@ -195,6 +195,9 @@ def _asset_v(name):
 CSS_V = _asset_v("style.css")
 JS_V  = _asset_v("app.js")
 
+CORP_NAME = "株式会社アベンジャーズ"
+CORP_URL  = "https://avengerz-japan.com/"
+
 MARK = ('<svg class="mark" viewBox="0 0 32 32" aria-hidden="true">'
         '<rect x="12" y="1" width="9" height="7" rx="1.6" fill="#23272F"/>'
         '<rect x="3" y="9.5" width="9" height="7" rx="1.6" fill="#23272F" opacity=".55"/>'
@@ -249,6 +252,11 @@ def layout(title, desc, body, path="", extra_head="", extra_js="", data_js=False
     <div>
       <div class="fb">{SITE_NAME}</div>
       <p style="margin:0;font-size:13px;line-height:1.95;opacity:.72">九州・沖縄8県の事業者が使える補助金・助成金を、国のオープンデータから集約。<br>掲載 {N_ALL:,} 件／受付中 {N_OPEN:,} 件（{TODAY_JP}時点）</p>
+      <div class="runei">
+        <span class="rk">運営会社</span>
+        <a class="rn" href="{CORP_URL}" target="_blank" rel="noopener">{CORP_NAME}</a>
+        <span class="ra">沖縄県那覇市松尾2-10-23<br>宮崎県都城市立野町7-4-101</span>
+      </div>
     </div>
     <div><h4>探す</h4><ul>
       <li><a href="{U('search/')}">全制度を検索</a></li>
@@ -267,13 +275,14 @@ def layout(title, desc, body, path="", extra_head="", extra_js="", data_js=False
       <li><a href="{U('permit/')}">許認可・届出ガイド</a></li>
       <li><a href="{U('experts/')}">申請支援（完全成果報酬）</a></li>
       <li><a href="{U('about/')}">運営について</a></li>
+      <li><a href="{CORP_URL}" target="_blank" rel="noopener">運営会社（{CORP_NAME}）</a></li>
       <li><a href="{U('contact/')}">お問い合わせ</a></li>
       <li><a href="{U('privacy/')}">プライバシーポリシー</a></li>
       <li><a href="{U('terms/')}">利用規約</a></li>
     </ul></div>
   </div>
   <div class="cp">
-    <span>© {TODAY.year} {SITE_NAME}</span>
+    <span>© {TODAY.year} {SITE_NAME}（{CORP_NAME}）</span>
     <span>出典：経済産業省 jGrants 補助金電子申請システム 公開API（デジタル庁）</span>
   </div>
 </div></footer>
@@ -1039,6 +1048,22 @@ def build_static():
     page("about","運営について",
          "九州補助金ナビの運営方針とデータの出どころについて。",
          f"""
+<h2>運営会社</h2>
+<p>{SITE_NAME}は、<strong>{CORP_NAME}</strong>が運営しています。沖縄と宮崎を拠点に、
+中小企業のバックオフィス支援（経理・記帳代行／給与・労務／総務）、財務支援、クラウドツールの導入支援を行っている会社です。
+補助金の申請支援も、この実務の延長線上でお引き受けしています。</p>
+<table>
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>会社名</td><td>{CORP_NAME}</td></tr>
+<tr><td>設立</td><td>2022年7月</td></tr>
+<tr><td>資本金</td><td>1,000,000円</td></tr>
+<tr><td>代表者</td><td>代表取締役CEO 宮國 久</td></tr>
+<tr><td>本社</td><td>〒900-0014 沖縄県那覇市松尾2-10-23</td></tr>
+<tr><td>宮崎オフィス</td><td>〒885-0035 宮崎県都城市立野町7-4-101</td></tr>
+<tr><td>事業内容</td><td>バックオフィス支援（経理・記帳代行／給与・労務／総務）<br>財務支援<br>クラウドツール導入支援・業務アプリ開発</td></tr>
+<tr><td>コーポレートサイト</td><td><a href="{CORP_URL}" target="_blank" rel="noopener">{CORP_URL}</a></td></tr>
+</table>
+
 <h2>このサイトについて</h2>
 <p>{SITE_NAME}は、福岡・佐賀・長崎・熊本・大分・宮崎・鹿児島・沖縄の8県を対象とする補助金・助成金だけを集めた検索サイトです。全国版の情報サイトは掲載数こそ多いものの、九州・沖縄の事業者にとっては関係のない制度が大半を占めます。地域を絞ることで、実際に申請できる制度だけを見られるようにしました。</p>
 <h2>データの出どころ</h2>

@@ -551,3 +551,19 @@ footer.site .cp{padding-top:24px;font-size:11.5px;color:rgba(255,255,255,.38);di
     border-radius:var(--r-l);padding:14px 14px 14px 18px;gap:10px}
   .hero-offerline .ol-k{flex:0 0 100%}
 }
+
+/* フッターの運営会社 */
+.runei{margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.10)}
+.runei .rk{display:block;font-size:10.5px;letter-spacing:.18em;font-weight:700;color:var(--sky);margin-bottom:8px}
+.runei .rn{display:inline-block;font-family:var(--serif);font-size:15px;font-weight:800;color:#fff;
+  letter-spacing:.01em;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:2px}
+.runei .rn:hover{border-bottom-color:#fff}
+.runei .ra{display:block;font-size:12px;line-height:1.85;color:rgba(255,255,255,.52);margin-top:9px}
+
+/* AI相談のボタンが最下段の文字に重なるので、フッターの下に逃げを作る */
+@media(max-width:700px){
+  footer.site{padding-bottom:92px}
+}
+
+/* 本文の先頭が h2 のとき、見出しの上が間のびしていた */
+.prose > h2:first-child{margin-top:.3em}
