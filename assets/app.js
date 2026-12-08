@@ -277,10 +277,10 @@
     ['20名', 20], ['30人', 50], ['50人', 50], ['100人', 100], ['300人', 300]];
 
   function analyze(q) {
-    var f = { pref: '', ind: '', pur: '', size: 0, soon: false, big: false, text: q };
+    var f = { pref: '', ind: '', pur: '', indKw: '', purKw: '', size: 0, soon: false, big: false, text: q };
     PREFS.forEach(function (p) { if (q.indexOf(p.slice(0, -1)) >= 0) f.pref = p; });
-    for (var i = 0; i < IND_KW.length; i++) if (q.indexOf(IND_KW[i][0]) >= 0) { f.ind = IND_KW[i][1]; break; }
-    for (var j = 0; j < PUR_KW.length; j++) if (q.indexOf(PUR_KW[j][0]) >= 0) { f.pur = PUR_KW[j][1]; break; }
+    for (var i = 0; i < IND_KW.length; i++) if (q.indexOf(IND_KW[i][0]) >= 0) { f.ind = IND_KW[i][1]; f.indKw = IND_KW[i][0]; break; }
+    for (var j = 0; j < PUR_KW.length; j++) if (q.indexOf(PUR_KW[j][0]) >= 0) { f.pur = PUR_KW[j][1]; f.purKw = PUR_KW[j][0]; break; }
     for (var k = 0; k < SIZE_KW.length; k++) if (q.indexOf(SIZE_KW[k][0]) >= 0) { f.size = SIZE_KW[k][1]; break; }
     if (/締切|急ぎ|近い|今月|すぐ/.test(q)) f.soon = true;
     if (/大きい|高額|多い|上限|たくさん/.test(q)) f.big = true;
@@ -292,8 +292,23 @@
     return D.filter(function (r) {
       if (r.st === 'closed') return false;
       if (f.pref && r.p.indexOf(f.pref) < 0) return false;
-      if (f.ind && (r.g || '').indexOf(f.ind) < 0) return false;
-      if (f.pur && (r.u || '').indexOf(f.pur) < 0) return false;
+      // 市区町村の独自制度は目的・業種を持たない。自治体サイトから取れるのは
+      // タイトル・金額・締切・担当課だけで、jGrantsのような分類が付かないため。
+      // メタデータだけで判定すると、目的か業種を含む質問（サイトの例文
+      // 「熊本の製造業で設備を入れたい」がまさにそれ）で3,753件が丸ごと落ちる。
+      // 分類が無いものはタイトルの文字列で拾う。手がかりがタイトルしか無いので、
+      // 業種と目的の両方ではなく、どちらかに当たれば残す。
+      if (!r.u && !r.g) {
+        if (f.ind || f.pur) {
+          var t = r.t || '';
+          var ok = (f.indKw && t.indexOf(f.indKw) >= 0) || (f.ind && t.indexOf(f.ind) >= 0) ||
+                   (f.purKw && t.indexOf(f.purKw) >= 0) || (f.pur && t.indexOf(f.pur) >= 0);
+          if (!ok) return false;
+        }
+      } else {
+        if (f.ind && (r.g || '').indexOf(f.ind) < 0) return false;
+        if (f.pur && (r.u || '').indexOf(f.pur) < 0) return false;
+      }
       if (f.size && r.e && r.e.indexOf('制約なし') < 0) {
         var m = /(\d+)名以下/.exec(r.e);
         if (m && +m[1] < f.size) return false;
