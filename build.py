@@ -181,6 +181,20 @@ def U(p=""):
     p = p.lstrip("/")
     return (BASE + "/" + p) if p else (BASE + "/")
 
+# assets の中身が変わったら URL も変わるようにしておく。
+# GitHub Pages は 10 分キャッシュするので、付けないと
+# 新しい HTML と古い CSS が混ざって表示が崩れる。
+def _asset_v(name):
+    import hashlib, os
+    fp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", name)
+    try:
+        return hashlib.sha1(open(fp, "rb").read()).hexdigest()[:8]
+    except OSError:
+        return ""
+
+CSS_V = _asset_v("style.css")
+JS_V  = _asset_v("app.js")
+
 MARK = ('<svg class="mark" viewBox="0 0 32 32" aria-hidden="true">'
         '<rect x="12" y="1" width="9" height="7" rx="1.6" fill="#23272F"/>'
         '<rect x="3" y="9.5" width="9" height="7" rx="1.6" fill="#23272F" opacity=".55"/>'
@@ -215,7 +229,7 @@ def layout(title, desc, body, path="", extra_head="", extra_js="", data_js=False
 <meta name="twitter:image" content="{(BASE_URL or '') + U('assets/og.png')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{U('assets/style.css')}">
+<link rel="stylesheet" href="{U('assets/style.css')}?v={CSS_V}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2323272F'/%3E%3Crect x='13' y='11' width='8' height='7' fill='%2330A8B0'/%3E%3C/svg%3E">
 {schema}{extra_head}
 </head><body>
@@ -266,7 +280,7 @@ def layout(title, desc, body, path="", extra_head="", extra_js="", data_js=False
 {AI_SLOT}
 <script>window.KH_BASE="{BASE}";window.KH_DATA_URL="{U('assets/data.json')}";</script>
 {dj}
-<script src="{U('assets/app.js')}"></script>{extra_js}
+<script src="{U('assets/app.js')}?v={JS_V}"></script>{extra_js}
 </body></html>"""
 
 def write(path, content):
