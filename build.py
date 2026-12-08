@@ -1113,7 +1113,7 @@ def build_static():
 デジタル庁が提供する<strong>jGrants（補助金電子申請システム）の公開API</strong>から取得しています。{N_ALL:,}件を掲載しています。</p>
 <p><strong>② 自治体の公式サイト ― 市区町村の独自制度</strong><br>
 市区町村には jGrants に制度を登録する義務がないため、独自制度はほとんど登録されていません。そこで九州・沖縄の市町村と8県の公式サイトを直接巡回し、
-<a href="{U('muni/')}">{N_MUNI_CITY}自治体から{N_MUNI:,}件</a>を集めています。
+<a href="{U('muni/')}">{N_MUNI_CITY}自治体から{N_MUNI_RAW:,}件</a>を集め、うち締切が過ぎていると確認できた{N_MUNI_CLOSED:,}件を除いた{N_MUNI:,}件を掲載しています。
 取得するのはページのタイトル・金額・補助率・締切・担当課と、公式ページへのリンクだけです。本文の複製はしません。robots.txt を尊重し、1ホストあたり1秒に1リクエスト以下に抑えています。</p>
 <div class="note">自治体サイトの巡回は週1回です。サイトの作りは自治体ごとに違うため、取りこぼしが出ることがあります。お住まいの自治体の産業振興課・商工観光課の情報も、あわせてご確認ください。</div>
 <h2>掲載方針</h2>
@@ -1678,7 +1678,7 @@ def ai_widget():
     return (f'<button class="ai-fab" id="ai-open" aria-label="補助金AI相談をひらく">'
             f'{svg_icon("chat")}<span class="tx">補助金AI相談<span class="sub">24時間・無料</span></span></button>'
             f'<div class="ai-panel" id="ai-panel" role="dialog" aria-label="補助金AI相談">'
-            f'<div class="ai-hd"><div><b>補助金AI相談</b><small>九州・沖縄{N_ALL:,}件から探します</small></div>'
+            f'<div class="ai-hd"><div><b>補助金AI相談</b><small>受付中{N_OPEN_ALL:,}件から探します</small></div>'
             f'<button id="ai-close" aria-label="閉じる">×</button></div>'
             f'<div class="ai-log" id="ai-log"></div>'
             f'<div class="ai-chips" id="ai-chips"></div>'
@@ -1697,7 +1697,7 @@ def build_ai():
             f'<div class="detail-h"><span class="tag" style="border-color:var(--hi);color:var(--hi)">AI ASSISTANT</span>'
             f'<h1>補助金AI相談</h1>'
             f'<p style="font-size:15px;color:var(--ink-70);margin:0;line-height:1.95">'
-            f'県・業種・やりたいことを文章で入れるだけで、九州・沖縄8県の掲載 {N_ALL:,} 件のなかから'
+            f'県・業種・やりたいことを文章で入れるだけで、九州・沖縄8県で受付中の {N_OPEN_ALL:,} 件のなかから'
             f'条件に合う制度を探します。会員登録もメールアドレスも不要です。</p></div>'
             f'<h2 style="font-family:var(--serif);font-size:20px;letter-spacing:.03em">こう聞いてください</h2>'
             f'<div style="margin:18px 0 30px" id="ai-examples">{chips}</div>'
