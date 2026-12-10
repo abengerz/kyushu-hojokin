@@ -11,6 +11,9 @@ GSC_VERIFY = "googleffe61e398d281e0d.html"   # Search Console の所有権確認
 # 計測タグ。未設定なら1行も出力しない（ローカルやプレビューのビルドを汚さないため）。
 #   KH_GA4_ID      例: G-XXXXXXXXXX     Google Analytics 4 の測定ID
 #   KH_CLARITY_ID  例: abcd1234ef       Microsoft Clarity のプロジェクトID
+# 問い合わせフォームの送信先。未設定ならフォームは出さず、従来のメールリンクのままにする。
+#   KH_FORM_ENDPOINT  例: https://formspree.io/f/xxxxxxxx
+FORM_ENDPOINT = os.environ.get("KH_FORM_ENDPOINT", "").strip()
 GA4_ID     = os.environ.get("KH_GA4_ID", "").strip()
 CLARITY_ID = os.environ.get("KH_CLARITY_ID", "").strip()
 TODAY     = datetime.date.today()
@@ -274,7 +277,8 @@ def analytics_body():
   },true);
   document.addEventListener("submit",function(e){
     var f=e.target; if(!f||!f.id) return;
-    if(f.id==="ai-form")          ev("ai_submit",{place:location.pathname});
+    if(f.id==="contactform")      ev("contact_submit",{place:location.pathname});
+    else if(f.id==="ai-form")     ev("ai_submit",{place:location.pathname});
     else if(f.id==="alertform")   ev("alert_submit",{place:location.pathname});
     else if(f.classList&&f.classList.contains("hero-search")) ev("search_run",{place:location.pathname});
   },true);
@@ -1073,6 +1077,126 @@ def page(slug, title, desc, inner, crumb):
             f'<div style="height:60px"></div></div>')
     write(f"{slug}/index.html", layout(f"{title}｜{SITE_NAME}", desc, body, f"{slug}/"))
 
+# ---------------------------------------------------------------- 問い合わせフォーム
+EMPLOYEES = ["1人（個人事業主）", "2〜5人", "6〜20人", "21〜50人", "51〜100人", "101人以上"]
+WANTS = ["設備を入れたい", "人を採りたい・育てたい", "販路を広げたい", "IT・DXを進めたい",
+         "創業・新規事業を始めたい", "事業を承継したい", "店舗・工場を改装したい",
+         "省エネ・環境対応をしたい", "まだ決まっていない／相談したい"]
+BUDGETS = ["〜100万円", "100〜500万円", "500〜1,000万円", "1,000〜3,000万円", "3,000万円以上", "未定"]
+TIMING = ["すぐにでも", "3か月以内", "半年以内", "1年以内", "未定"]
+
+MAIL_FALLBACK = ('<p>以下をお知らせいただくと、回答が早くなります。</p>'
+    '<ol><li>事業所のある県・市町村</li><li>業種</li><li>従業員数</li>'
+    '<li>やりたいこと（設備を入れたい／人を採りたい／販路を広げたい　など）</li>'
+    '<li>想定している投資額と時期</li></ol>'
+    '<p style="margin-top:28px"><a class="btn" '
+    'href="mailto:info@avengerz-japan.com?subject=%E8%A3%9C%E5%8A%A9%E9%87%91%E3%81%AE%E7%9B%B8%E8%AB%87">'
+    'メールで相談する</a></p>'
+    '<div class="note">お急ぎの場合は、件名に県名と業種を入れていただけると回答が早くなります。</div>')
+
+
+def _opts(items, blank=""):
+    o = f'<option value="">{blank}</option>' if blank else ""
+    return o + "".join(f'<option value="{esc(x)}">{esc(x)}</option>' for x in items)
+
+
+def contact_form():
+    """問い合わせフォーム。KH_FORM_ENDPOINT が未設定ならメールリンクのまま返す。
+
+    送信はJSでfetchし、成功したら /contact/thanks/ へ飛ばす。JSが動かない環境
+    でも素のPOSTで送信先に飛ぶので、フォーム自体は機能する。
+    """
+    if not FORM_ENDPOINT:
+        return MAIL_FALLBACK
+    t = """
+<form class="mailform" id="contactform" method="post" action="__ENDPOINT__" accept-charset="UTF-8">
+  <input type="hidden" name="_subject" value="【九州補助金ナビ】無料相談の申し込み">
+  <div style="position:absolute;left:-9999px" aria-hidden="true">
+    <label>この欄は入力しないでください<input name="_gotcha" tabindex="-1" autocomplete="off"></label>
+  </div>
+
+  <div class="fr" style="grid-template-columns:1fr 1fr">
+    <div><label>会社名・屋号 <span class="req">必須</span></label>
+      <input name="会社名" required placeholder="株式会社◯◯"></div>
+    <div><label>お名前 <span class="req">必須</span></label>
+      <input name="お名前" required placeholder="山田 太郎"></div>
+  </div>
+
+  <div class="fr" style="grid-template-columns:1fr 1fr">
+    <div><label>メールアドレス <span class="req">必須</span></label>
+      <input type="email" name="メール" required placeholder="you@example.com"></div>
+    <div><label>電話番号</label>
+      <input type="tel" name="電話" placeholder="090-0000-0000"></div>
+  </div>
+
+  <div class="fr">
+    <div><label>事業所のある県 <span class="req">必須</span></label>
+      <select name="県" required>__PREF__</select></div>
+    <div><label>市区町村</label><input name="市区町村" placeholder="熊本市"></div>
+    <div><label>業種 <span class="req">必須</span></label>
+      <select name="業種" required>__IND__</select></div>
+  </div>
+
+  <div class="fr">
+    <div><label>従業員数</label><select name="従業員数">__EMP__</select></div>
+    <div><label>想定している投資額</label><select name="想定投資額">__BUD__</select></div>
+    <div><label>時期</label><select name="時期">__TIM__</select></div>
+  </div>
+
+  <div class="fr" style="grid-template-columns:1fr">
+    <div><label>やりたいこと <span class="req">必須</span></label>
+      <select name="やりたいこと" required>__WANT__</select></div>
+  </div>
+
+  <div class="fr" style="grid-template-columns:1fr;margin-bottom:22px">
+    <div><label>ご相談内容</label>
+      <textarea name="ご相談内容" rows="5"
+        placeholder="例：来期に加工機を1台入れたい。見積は800万円くらい。使える制度があるか知りたい。"></textarea></div>
+  </div>
+
+  <button class="btn" type="submit" id="contactsend">無料で相談する</button>
+  <p id="contacterr" class="formerr" hidden></p>
+  <p style="font-size:11.5px;color:var(--ink-40);margin:14px 0 0;line-height:1.7">
+  送信いただいた内容は、ご相談への回答と申請支援のご案内にのみ使用します。→
+  <a href="__PRIVACY__">プライバシーポリシー</a><br>
+  制度選びと要件確認までは無料です。費用が発生するのは採択が決まってからだけで、着手金はいただきません。</p>
+</form>
+<script>
+(function(){
+  var f=document.getElementById("contactform");
+  if(!f||!window.fetch) return;
+  var btn=document.getElementById("contactsend"), err=document.getElementById("contacterr");
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(!f.reportValidity()) return;
+    err.hidden=true; btn.disabled=true; btn.textContent="送信しています…";
+    fetch(f.action,{method:"POST",body:new FormData(f),headers:{Accept:"application/json"}})
+      .then(function(r){
+        if(r.ok){ location.href="__THANKS__"; return; }
+        throw new Error("status "+r.status);
+      })
+      .catch(function(){
+        btn.disabled=false; btn.textContent="無料で相談する";
+        err.hidden=false;
+        err.textContent="送信できませんでした。お手数ですが info@avengerz-japan.com までメールでご連絡ください。";
+      });
+  });
+})();
+</script>
+"""
+    lead = ('<p>下のフォームからお送りください。<strong>1〜2営業日以内にご返信します。</strong>'
+            '必須は5項目だけで、わかる範囲で構いません。</p>')
+    return lead + (t.replace("__ENDPOINT__", FORM_ENDPOINT)
+             .replace("__PREF__", _opts([n for _, n, _, _ in PREFS], "選んでください"))
+             .replace("__IND__", _opts(INDUSTRY_LIST, "選んでください"))
+             .replace("__EMP__", _opts(EMPLOYEES, "指定しない"))
+             .replace("__BUD__", _opts(BUDGETS, "指定しない"))
+             .replace("__TIM__", _opts(TIMING, "指定しない"))
+             .replace("__WANT__", _opts(WANTS, "選んでください"))
+             .replace("__PRIVACY__", U("privacy/"))
+             .replace("__THANKS__", U("contact/thanks/")))
+
+
 def build_static():
     page("experts","申請支援（着手金0円・完全成果報酬）",
          "九州・沖縄の補助金申請を着手金0円の完全成果報酬で支援します。成功報酬は採択された補助金額の5%〜（最低10万円〜）。採択されなければ費用は発生しません。",
@@ -1213,13 +1337,30 @@ def build_static():
 制度選びと要件確認までは無料で、採択されなければ費用は発生しません。
 料率は着手前に書面でご提示します。→ <a href="{U('experts/')}">支援の中身と流れ</a></div>
 <h2>補助金の無料相談</h2>
-<p>以下をお知らせいただくと、回答が早くなります。</p>
-<ol><li>事業所のある県・市町村</li><li>業種</li><li>従業員数</li><li>やりたいこと（設備を入れたい／人を採りたい／販路を広げたい　など）</li><li>想定している投資額と時期</li></ol>
-<p style="margin-top:28px"><a class="btn" href="mailto:info@avengerz-japan.com?subject=%E8%A3%9C%E5%8A%A9%E9%87%91%E3%81%AE%E7%9B%B8%E8%AB%87">メールで相談する</a></p>
-<div class="note">お急ぎの場合は、件名に県名と業種を入れていただけると回答が早くなります。</div>
+{contact_form()}
 <h2>掲載内容について</h2>
 <p>本サイトの制度情報はjGrants公開APIをもとに自動生成しています。内容に誤りを見つけられた場合、お手数ですが該当ページのURLを添えてご連絡ください。</p>
 ""","お問い合わせ")
+
+    # 送信完了ページ。検索結果に出す意味がないので noindex。サイトマップにも入れない。
+    write("contact/thanks/index.html", layout(
+        f"送信しました｜{SITE_NAME}", "お問い合わせを受け付けました。",
+        f'''<div class="wrap narrow"><div class="crumbs"><a href="{U()}">ホーム</a><span>/</span>
+<a href="{U('contact/')}">お問い合わせ</a><span>/</span>送信完了</div>
+<div class="detail-h"><h1>送信しました</h1></div>
+<div class="prose">
+<p>お問い合わせを受け付けました。<strong>1〜2営業日以内に、ご記入のメールアドレス宛にご返信します。</strong></p>
+<div class="note">3営業日たっても届かない場合、迷惑メールフォルダをご確認のうえ
+<a href="mailto:info@avengerz-japan.com">info@avengerz-japan.com</a> まで直接ご連絡ください。</div>
+<h2>返信をお待ちいただく間に</h2>
+<ul>
+<li><a href="{U('deadline/')}">締切カレンダー</a>で、いま動くべき制度を確認する</li>
+<li><a href="{U('alerts/')}">締切アラート</a>をカレンダーに追加しておく（登録不要）</li>
+<li><a href="{U('guide/')}">制度ガイド</a>で、gBizIDなど申請前に必要な準備を読む</li>
+</ul>
+<p style="margin-top:34px"><a class="btn" href="{U()}">トップに戻る</a></p>
+</div><div style="height:60px"></div></div>''',
+        "contact/thanks/", extra_head='<meta name="robots" content="noindex,follow">'))
 
     page("privacy","プライバシーポリシー","九州補助金ナビの個人情報の取扱いについて。", f"""
 <h2>1. 取得する情報</h2>

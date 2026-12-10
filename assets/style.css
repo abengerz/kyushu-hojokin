@@ -433,7 +433,14 @@ footer.site .cp{padding-top:24px;font-size:11.5px;color:rgba(255,255,255,.38);di
 .mailform label{display:block;font-size:11px;letter-spacing:.12em;font-weight:700;color:var(--ink-40);margin-bottom:8px}
 .mailform select,.mailform input{width:100%;font-family:var(--sans);font-size:14px;padding:12px 14px;
   border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:var(--r-s)}
-.mailform select:focus,.mailform input:focus{outline:2px solid var(--ai);outline-offset:-2px}
+.mailform textarea{width:100%;font-family:var(--sans);font-size:14px;padding:12px 14px;line-height:1.8;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:var(--r-s);resize:vertical}
+.mailform select:focus,.mailform input:focus,.mailform textarea:focus{outline:2px solid var(--ai);outline-offset:-2px}
+.mailform .req{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:3px;font-size:9.5px;
+  letter-spacing:.08em;background:var(--hi,#c4453a);color:#fff;vertical-align:1px}
+.mailform button[disabled]{opacity:.55;cursor:progress}
+.mailform .formerr{margin:14px 0 0;padding:12px 14px;border-radius:var(--r-s);font-size:13px;line-height:1.8;
+  background:#fdeceb;border:1px solid #f0b7b2;color:#8c2f27}
 @media(max-width:860px){
   .sub-grid{grid-template-columns:1fr}
   .feed-list{grid-template-columns:repeat(2,1fr)}
