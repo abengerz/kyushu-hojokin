@@ -8,6 +8,11 @@ SITE_NAME = "九州補助金ナビ"
 SITE_DESC = "福岡・佐賀・長崎・熊本・大分・宮崎・鹿児島・沖縄の補助金／助成金を、国のオープンデータから毎回まとめて検索。"
 BASE_URL  = os.environ.get("KH_BASE_URL", "").rstrip("/")   # オリジン。例: https://abengerz.github.io
 GSC_VERIFY = "googleffe61e398d281e0d.html"   # Search Console の所有権確認ファイル名
+# 計測タグ。未設定なら1行も出力しない（ローカルやプレビューのビルドを汚さないため）。
+#   KH_GA4_ID      例: G-XXXXXXXXXX     Google Analytics 4 の測定ID
+#   KH_CLARITY_ID  例: abcd1234ef       Microsoft Clarity のプロジェクトID
+GA4_ID     = os.environ.get("KH_GA4_ID", "").strip()
+CLARITY_ID = os.environ.get("KH_CLARITY_ID", "").strip()
 TODAY     = datetime.date.today()
 TODAY_JP  = f"{TODAY.year}年{TODAY.month}月{TODAY.day}日"
 
@@ -228,12 +233,63 @@ MARK = ('<svg class="mark" viewBox="0 0 32 32" aria-hidden="true">'
 NAV = [("補助金を探す","search/"),("市区町村","muni/"),("制度ガイド","guide/"),
        ("締切アラート","alerts/"),("AI相談","ai/"),("申請支援","experts/")]
 
+def analytics_head():
+    """GA4とClarityのタグ。IDが無ければ空文字。"""
+    out = ""
+    if GA4_ID:
+        out += (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA4_ID}"></script>'
+                '<script>window.dataLayer=window.dataLayer||[];'
+                'function gtag(){dataLayer.push(arguments)}'
+                'gtag("js",new Date());'
+                f'gtag("config","{GA4_ID}");</script>')
+    if CLARITY_ID:
+        out += ('<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};'
+                't=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;'
+                'y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);'
+                f'}})(window,document,"clarity","script","{CLARITY_ID}");</script>')
+    return out
+
+
+def analytics_body():
+    """主要な行動をGA4のイベントにする。document委譲なので読み込み順に依存しない。
+
+    拾うもの: メール相談のクリック / LINE追加 / AI相談を開く・送信 /
+              カレンダー購読 / 検索実行 / 申請支援への遷移。
+    GA4が無いときは何も出さない（イベントだけ送っても行き先が無いため）。
+    """
+    if not GA4_ID:
+        return ""
+    return """<script>
+(function(){
+  function ev(n,p){ if(typeof gtag==="function"){ gtag("event",n,p||{}); } }
+  document.addEventListener("click",function(e){
+    var a=e.target.closest&&e.target.closest("a,button"); if(!a) return;
+    var h=(a.getAttribute("href")||"");
+    if(h.indexOf("mailto:")===0)                      ev("contact_mail",{place:location.pathname});
+    else if(/line\.me|lin\.ee/.test(h))               ev("line_add",{place:location.pathname});
+    else if(/\.ics($|\?)|^webcal:/.test(h))           ev("calendar_subscribe",{place:location.pathname});
+    else if(/\/feed|\.xml($|\?)/.test(h))            ev("rss_subscribe",{place:location.pathname});
+    else if(a.id==="ai-open")                         ev("ai_open",{place:location.pathname});
+    else if(h.indexOf("/experts/")>-1)                ev("experts_view",{place:location.pathname});
+  },true);
+  document.addEventListener("submit",function(e){
+    var f=e.target; if(!f||!f.id) return;
+    if(f.id==="ai-form")          ev("ai_submit",{place:location.pathname});
+    else if(f.id==="alertform")   ev("alert_submit",{place:location.pathname});
+    else if(f.classList&&f.classList.contains("hero-search")) ev("search_run",{place:location.pathname});
+  },true);
+})();
+</script>"""
+
+
 def layout(title, desc, body, path="", extra_head="", extra_js="", data_js=False, schema="", with_ai=True):
     canon = (BASE_URL + U(path)) if BASE_URL else ""
     nav = "".join(f'<a href="{U(h) if not h.startswith("#") else (U()+h)}">{t}</a>' for t,h in NAV)
     top_prefs = "".join(f'<a href="{U("pref/"+s+"/")}">{n}</a>' for s,n,_,_ in PREFS)
     dj = '<script>window.KH_EAGER=' + ("1" if data_js else "0") + ';</script>'
     AI_SLOT = ai_widget() if with_ai else ""
+    ANALYTICS_HEAD = analytics_head()
+    ANALYTICS_BODY = analytics_body()
     return f"""<!DOCTYPE html>
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -253,7 +309,7 @@ def layout(title, desc, body, path="", extra_head="", extra_js="", data_js=False
 <link rel="icon" type="image/png" href="{U('icon-192.png')}" sizes="192x192">
 <link rel="apple-touch-icon" href="{U('apple-touch-icon.png')}">
 <link rel="manifest" href="{U('site.webmanifest')}">
-{schema}{extra_head}
+{schema}{extra_head}{ANALYTICS_HEAD}
 </head><body>
 <div class="topbar"><div class="wrap">
   <span>国のオープンデータ（jGrants）と自治体公式サイトから自動収集／最終更新 {TODAY_JP}</span>
@@ -308,7 +364,7 @@ def layout(title, desc, body, path="", extra_head="", extra_js="", data_js=False
 {AI_SLOT}
 <script>window.KH_BASE="{BASE}";window.KH_DATA_URL="{U('assets/data.json')}";</script>
 {dj}
-<script src="{U('assets/app.js')}?v={JS_V}"></script>{extra_js}
+<script src="{U('assets/app.js')}?v={JS_V}"></script>{extra_js}{ANALYTICS_BODY}
 </body></html>"""
 
 def write(path, content):

@@ -66,6 +66,9 @@ jobs:
         env:
           KH_BASE: ${{ vars.KH_BASE }}
           KH_BASE_URL: ${{ vars.KH_BASE_URL }}
+          # 計測タグ。リポジトリの Variables に入れる。未設定ならタグは出力されない。
+          KH_GA4_ID: ${{ vars.KH_GA4_ID }}
+          KH_CLARITY_ID: ${{ vars.KH_CLARITY_ID }}
         run: python build.py
 
       - uses: actions/upload-pages-artifact@v3
