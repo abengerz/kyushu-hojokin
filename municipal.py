@@ -20,6 +20,7 @@ jGrants には市区町村の独自制度がほとんど登録されていない
                                          # まとめるのは municipal_merge.py
 """
 import datetime, gzip, html, json, os, re, sys, threading, time
+import muni_filter
 import urllib.error, urllib.parse, urllib.request
 
 CACHE_LOCK = threading.Lock()
@@ -468,7 +469,10 @@ def harvest(pref, name, base, cache, force_whole=False):
             if h is not None:
                 rec = extract(u, h)
                 rec["title"] = clean_title(rec["title"], name)
-                if not is_hub(rec["title"]) and HIT_RE.search(rec["title"]) and not NG_RE.search(rec["title"]):
+                if (not is_hub(rec["title"]) and HIT_RE.search(rec["title"])
+                        and not NG_RE.search(rec["title"])
+                        # 住民・個人向けの制度は載せない（muni_filter.py を参照）
+                        and muni_filter.is_business(rec["title"])):
                     rec.update({"pref": pref, "muni": name})
                     found.append(rec)
 

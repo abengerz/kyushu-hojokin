@@ -16,6 +16,8 @@ CI では県ごとに8本に分けて走らせている。そのシャードを�
 """
 import json, os, sys
 
+import muni_filter
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "data", "municipal.json")
 
@@ -77,13 +79,19 @@ def main():
     # 並び順をそのまま県ページ・市区町村ページ・sitemap に反映するので、
     # ここで並べ替えると中身が同じでもサイトの表示順が入れ替わってしまう。
     out = [r for v in by_muni.values() for r in v]
+
+    # 住民・個人向けの制度を落とす。合流のあとに当てるのは、前回のまま据え置いた
+    # 自治体（今回0件だった県）のデータにも効かせるため。ここで当てておけば、
+    # ルールを足したときに1時間半かけて巡回し直さなくても、次の合流で掃除される。
+    out, dropped = muni_filter.split(out)
     tmp = OUT + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     os.replace(tmp, OUT)
 
     stale = sorted(set(kept) - touched)
-    print("\n合計 {}件 / {}自治体 → data/municipal.json".format(len(out), len(by_muni)))
+    print("\n住民・個人向けとして除外: {}件".format(len(dropped)))
+    print("合計 {}件 / {}自治体 → data/municipal.json".format(len(out), len(by_muni)))
     print("  今回の巡回で更新: {}自治体".format(len(touched)))
     if stale:
         print("  前回のまま据え置き: {}自治体 … {}".format(
