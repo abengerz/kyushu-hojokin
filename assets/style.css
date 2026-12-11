@@ -579,3 +579,14 @@ footer.site .cp{padding-top:24px;font-size:11.5px;color:rgba(255,255,255,.38);di
 .ledger-note{max-width:var(--max);margin:14px auto 0;padding:0 24px;
   font-size:12px;line-height:1.85;color:var(--ink-40)}
 @media(max-width:700px){.ledger-note{font-size:11.5px}}
+
+/* LINE導線。KH_LINE_URL が未設定なら出力自体が無いので、この指定も使われない。 */
+.linecta{margin:34px 0 0;padding:22px 24px;border:1px solid var(--rule);
+  border-radius:var(--r-m,10px);background:var(--paper)}
+.linecta-t{font-weight:700;font-size:15px;letter-spacing:.02em;margin-bottom:8px}
+.linecta p{margin:0 0 14px;font-size:14px;line-height:1.9}
+.linecta p:last-child{margin-bottom:0}
+.linecta-n{font-size:12px;color:var(--sub,#6b6b6b)}
+.btn-line{background:#06C755;border-color:#06C755;color:#fff}
+.btn-line:hover{background:#05b34c;border-color:#05b34c}
+.linecta-min{margin:16px 0 0;font-size:14px}

@@ -11,9 +11,36 @@ GSC_VERIFY = "googleffe61e398d281e0d.html"   # Search Console の所有権確認
 # 計測タグ。未設定なら1行も出力しない（ローカルやプレビューのビルドを汚さないため）。
 #   KH_GA4_ID      例: G-XXXXXXXXXX     Google Analytics 4 の測定ID
 #   KH_CLARITY_ID  例: abcd1234ef       Microsoft Clarity のプロジェクトID
-# 問い合わせフォームの送信先。未設定ならフォームは出さず、従来のメールリンクのままにする。
-#   KH_FORM_ENDPOINT  例: https://formspree.io/f/xxxxxxxx
-FORM_ENDPOINT = os.environ.get("KH_FORM_ENDPOINT", "").strip()
+# 問い合わせフォームの送信先。Googleフォームの formResponse に直接POSTする。
+# 画面は自前のHTMLのまま、回答はGoogleフォーム→スプレッドシートに貯まる。
+#   フォーム編集: https://docs.google.com/forms/d/1GTcIGQ6Ix-SXPYN2egs7Xr4YeqS_eRn09ZACnTlXiwQ/edit
+#   回答シート  : https://docs.google.com/spreadsheets/d/1g35kZuwnawdcD5RD5dJQDQ0uDasJ8E74MoB-Fm6YM3k/edit
+# このURLとentry番号は公開ページのHTMLに出る前提のもので、秘密ではない。
+# 送信先を差し替えるときは KH_FORM_ENDPOINT で上書きできる。
+GFORM_ENDPOINT = ("https://docs.google.com/forms/d/e/"
+                  "1FAIpQLSf50prXwQIG-6SyIUWuhsFDrz88ynzap4OCnrccrnNUta6h6A/formResponse")
+FORM_ENDPOINT = os.environ.get("KH_FORM_ENDPOINT", "").strip() or GFORM_ENDPOINT
+# 画面の項目名 → Googleフォームの entry 番号。
+# 番号はフォームの質問に紐づく。質問を作り直すと変わるので、消さずに文言だけ直すこと。
+GFORM_FIELDS = {
+    "会社名":       "entry.430180338",
+    "お名前":       "entry.1511207618",
+    "メール":       "entry.1296369608",
+    "電話":         "entry.841667301",
+    "県":           "entry.1188164056",
+    "市区町村":     "entry.790976469",
+    "業種":         "entry.750337226",
+    "従業員数":     "entry.474631954",
+    "想定投資額":   "entry.1515963602",
+    "時期":         "entry.1692219564",
+    "やりたいこと": "entry.1864532946",
+    "ご相談内容":   "entry.256868810",
+}
+# LINE公式アカウントの友だち追加URL（https://lin.ee/xxxxxxx）。
+# 未設定ならLINEの導線は1行も出さない。アカウントを作ってURLを入れた時点で、
+# 問い合わせ・申請支援・フッターの3か所に出る。
+#   KH_LINE_URL  例: https://lin.ee/xxxxxxx
+LINE_URL = os.environ.get("KH_LINE_URL", "").strip()
 GA4_ID     = os.environ.get("KH_GA4_ID", "").strip()
 CLARITY_ID = os.environ.get("KH_CLARITY_ID", "").strip()
 TODAY     = datetime.date.today()
@@ -356,6 +383,7 @@ def layout(title, desc, body, path="", extra_head="", extra_js="", data_js=False
       <li><a href="{U('about/')}">運営について</a></li>
       <li><a href="{CORP_URL}" target="_blank" rel="noopener">運営会社（{CORP_NAME}）</a></li>
       <li><a href="{U('contact/')}">お問い合わせ</a></li>
+      {f'<li><a href="{LINE_URL}" target="_blank" rel="noopener">LINEで相談</a></li>' if LINE_URL else ''}
       <li><a href="{U('privacy/')}">プライバシーポリシー</a></li>
       <li><a href="{U('terms/')}">利用規約</a></li>
     </ul></div>
@@ -1100,57 +1128,82 @@ def _opts(items, blank=""):
     return o + "".join(f'<option value="{esc(x)}">{esc(x)}</option>' for x in items)
 
 
-def contact_form():
-    """問い合わせフォーム。KH_FORM_ENDPOINT が未設定ならメールリンクのまま返す。
+def line_cta(lead="", compact=False):
+    """LINE公式アカウントへの導線。KH_LINE_URL が未設定なら空文字を返す。
 
-    送信はJSでfetchし、成功したら /contact/thanks/ へ飛ばす。JSが動かない環境
-    でも素のPOSTで送信先に飛ぶので、フォーム自体は機能する。
+    メールは「書き出しを考える」心理的な壁があるので取りこぼす。
+    LINEは追加するだけで、こちらから声をかけられる状態になる。
+    GA4の line_add イベントは href が lin.ee/line.me なら自動で拾う
+    （analytics_body の委譲リスナ）。
+    """
+    if not LINE_URL:
+        return ""
+    if compact:
+        return (f'<p class="linecta-min"><a href="{LINE_URL}" target="_blank" '
+                f'rel="noopener">LINEで相談する（友だち追加）</a></p>')
+    return f"""<div class="linecta">
+  <div class="linecta-t">LINEで相談する</div>
+  <p>{lead or "友だち追加だけで大丈夫です。メールより気軽にやり取りできます。"}</p>
+  <p><a class="btn btn-line" href="{LINE_URL}" target="_blank" rel="noopener">
+    友だち追加して相談する</a></p>
+  <p class="linecta-n">営業の連絡はしません。制度の質問だけでも構いません。</p>
+</div>"""
+
+
+def contact_form():
+    """問い合わせフォーム。送信先はGoogleフォームの formResponse。
+
+    JSが動く環境では fetch(no-cors) で送ってから /contact/thanks/ に飛ばす。
+    Googleは他ドメインからのレスポンスを読ませないので、送れたかどうかは
+    レスポンス内容では判定できない（通信自体が失敗したときだけ catch に入る）。
+    JSが動かない環境では素のPOSTになり、Google側の「回答を記録しました」が出る。
+    見た目は自前のまま、受け口だけGoogleに預けている状態。
     """
     if not FORM_ENDPOINT:
         return MAIL_FALLBACK
     t = """
 <form class="mailform" id="contactform" method="post" action="__ENDPOINT__" accept-charset="UTF-8">
-  <input type="hidden" name="_subject" value="【九州補助金ナビ】無料相談の申し込み">
+  <input type="hidden" name="fvv" value="1">
   <div style="position:absolute;left:-9999px" aria-hidden="true">
-    <label>この欄は入力しないでください<input name="_gotcha" tabindex="-1" autocomplete="off"></label>
+    <label>この欄は入力しないでください<input id="kh_hp" tabindex="-1" autocomplete="off"></label>
   </div>
 
   <div class="fr" style="grid-template-columns:1fr 1fr">
     <div><label>会社名・屋号 <span class="req">必須</span></label>
-      <input name="会社名" required placeholder="株式会社◯◯"></div>
+      <input name="entry.430180338" required placeholder="株式会社◯◯"></div>
     <div><label>お名前 <span class="req">必須</span></label>
-      <input name="お名前" required placeholder="山田 太郎"></div>
+      <input name="entry.1511207618" required placeholder="山田 太郎"></div>
   </div>
 
   <div class="fr" style="grid-template-columns:1fr 1fr">
     <div><label>メールアドレス <span class="req">必須</span></label>
-      <input type="email" name="メール" required placeholder="you@example.com"></div>
+      <input type="email" name="entry.1296369608" required placeholder="you@example.com"></div>
     <div><label>電話番号</label>
-      <input type="tel" name="電話" placeholder="090-0000-0000"></div>
+      <input type="tel" name="entry.841667301" placeholder="090-0000-0000"></div>
   </div>
 
   <div class="fr">
     <div><label>事業所のある県 <span class="req">必須</span></label>
-      <select name="県" required>__PREF__</select></div>
-    <div><label>市区町村</label><input name="市区町村" placeholder="熊本市"></div>
+      <select name="entry.1188164056" required>__PREF__</select></div>
+    <div><label>市区町村</label><input name="entry.790976469" placeholder="熊本市"></div>
     <div><label>業種 <span class="req">必須</span></label>
-      <select name="業種" required>__IND__</select></div>
+      <select name="entry.750337226" required>__IND__</select></div>
   </div>
 
   <div class="fr">
-    <div><label>従業員数</label><select name="従業員数">__EMP__</select></div>
-    <div><label>想定している投資額</label><select name="想定投資額">__BUD__</select></div>
-    <div><label>時期</label><select name="時期">__TIM__</select></div>
+    <div><label>従業員数</label><select name="entry.474631954">__EMP__</select></div>
+    <div><label>想定している投資額</label><select name="entry.1515963602">__BUD__</select></div>
+    <div><label>時期</label><select name="entry.1692219564">__TIM__</select></div>
   </div>
 
   <div class="fr" style="grid-template-columns:1fr">
     <div><label>やりたいこと <span class="req">必須</span></label>
-      <select name="やりたいこと" required>__WANT__</select></div>
+      <select name="entry.1864532946" required>__WANT__</select></div>
   </div>
 
   <div class="fr" style="grid-template-columns:1fr;margin-bottom:22px">
     <div><label>ご相談内容</label>
-      <textarea name="ご相談内容" rows="5"
+      <textarea name="entry.256868810" rows="5"
         placeholder="例：来期に加工機を1台入れたい。見積は800万円くらい。使える制度があるか知りたい。"></textarea></div>
   </div>
 
@@ -1170,11 +1223,11 @@ def contact_form():
     e.preventDefault();
     if(!f.reportValidity()) return;
     err.hidden=true; btn.disabled=true; btn.textContent="送信しています…";
-    fetch(f.action,{method:"POST",body:new FormData(f),headers:{Accept:"application/json"}})
-      .then(function(r){
-        if(r.ok){ location.href="__THANKS__"; return; }
-        throw new Error("status "+r.status);
-      })
+    var hp=document.getElementById("kh_hp");
+    if(hp&&hp.value){ location.href="__THANKS__"; return; }
+    fetch(f.action,{method:"POST",mode:"no-cors",
+                    body:new URLSearchParams(new FormData(f))})
+      .then(function(){ location.href="__THANKS__"; })
       .catch(function(){
         btn.disabled=false; btn.textContent="無料で相談する";
         err.hidden=false;
@@ -1264,6 +1317,7 @@ def build_static():
 そちらと連携する形でも構いません。</p>
 
 <p style="margin-top:34px"><a class="btn" href="{U('contact/')}">無料で相談する</a></p>
+{line_cta("まず制度が使えるかだけ知りたい、という相談で構いません。")}
 ""","申請支援・完全成果報酬")
 
     page("about","運営について",
@@ -1338,6 +1392,7 @@ def build_static():
 料率は着手前に書面でご提示します。→ <a href="{U('experts/')}">支援の中身と流れ</a></div>
 <h2>補助金の無料相談</h2>
 {contact_form()}
+{line_cta("フォームを書くのが面倒なら、LINEで一言送ってもらうだけでも構いません。")}
 <h2>掲載内容について</h2>
 <p>本サイトの制度情報はjGrants公開APIをもとに自動生成しています。内容に誤りを見つけられた場合、お手数ですが該当ページのURLを添えてご連絡ください。</p>
 ""","お問い合わせ")
@@ -1358,6 +1413,7 @@ def build_static():
 <li><a href="{U('alerts/')}">締切アラート</a>をカレンダーに追加しておく（登録不要）</li>
 <li><a href="{U('guide/')}">制度ガイド</a>で、gBizIDなど申請前に必要な準備を読む</li>
 </ul>
+{line_cta("返信を見逃さないよう、LINEでも受け取れるようにしておけます。")}
 <p style="margin-top:34px"><a class="btn" href="{U()}">トップに戻る</a></p>
 </div><div style="height:60px"></div></div>''',
         "contact/thanks/", extra_head='<meta name="robots" content="noindex,follow">'))
