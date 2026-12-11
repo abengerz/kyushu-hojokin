@@ -43,7 +43,11 @@ GFORM_FIELDS = {
 LINE_URL = os.environ.get("KH_LINE_URL", "").strip()
 GA4_ID     = os.environ.get("KH_GA4_ID", "").strip()
 CLARITY_ID = os.environ.get("KH_CLARITY_ID", "").strip()
-TODAY     = datetime.date.today()
+# GitHub Actions のランナーは UTC で動くので、date.today() をそのまま使うと
+# 日本の 00:00〜09:00 に走ったデプロイが「昨日」の日付でサイトを作ってしまう。
+# 「受付中」の判定（締切 < TODAY）も1日ぶん甘くなるので、JSTに固定する。
+JST       = datetime.timezone(datetime.timedelta(hours=9))
+TODAY     = datetime.datetime.now(JST).date()
 TODAY_JP  = f"{TODAY.year}年{TODAY.month}月{TODAY.day}日"
 
 PREFS = [
