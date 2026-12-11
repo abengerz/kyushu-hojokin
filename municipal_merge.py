@@ -4,11 +4,17 @@
 municipal.py を1本で282自治体まわすと GitHub Actions の上限6時間に収まらないため、
 CI では県ごとに8本に分けて走らせている。そのシャードを合流させるのがこれ。
 
-方針は municipal.py の単体実行と同じで、
-  ・1件でも取れた自治体は、その結果で丸ごと置き換える
+方針:
   ・0件だった自治体は、前回の結果をそのまま残す
-巡回が一時的にこけた週に、既存データを消してしまわないようにするため。
-県が丸ごと落ちた週は、その県だけ前回のデータで据え置きになる。
+  ・1件でも取れた自治体は、今回のぶんと前回のぶんを突き合わせ、
+    「直近2回のどちらかで見つかったもの」を残す
+
+後者は2026-12-12に変更した。それまでは今回のぶんで丸ごと置き換えていたが、
+巡回は1自治体240ページで打ち切るので毎回わずかに違う範囲しか見ておらず、
+実在する制度が出たり消えたりしていた。12/11の巡回では消36件・増54件で、
+消えた側に「長崎県 中小・小規模事業者賃上げ対策緊急支援事業」
+「畜産用飼料価格高騰対策費補助金」といった本物が混ざっていた。
+1回見つからなかっただけでは落とさず、2回続けて見つからなければ落とす。
 
 使い方:
     python3 municipal_merge.py data/shards          # ディレクトリ
@@ -20,6 +26,10 @@ import muni_filter
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "data", "municipal.json")
+
+# 何回続けて見つからなかったら落とすか。1なら「直近2回のどちらかで
+# 見つかったものを残す」。増やすほど、終了した制度が残り続ける。
+MAX_MISS = 1
 
 
 def load(path):
@@ -33,6 +43,35 @@ def load(path):
         print("  ! {} が配列ではありません".format(path))
         return None
     return recs
+
+
+def merge_muni(prev, fresh):
+    """同じ自治体の前回ぶんと今回ぶんを突き合わせる。
+
+    今回見つかったものは miss を消す（0扱い）。今回見つからなかったものは
+    miss を1つ増やし、MAX_MISS を超えたら落とす。自治体の中では URL が
+    一意なので、URL を同一性の手がかりにする。
+
+    ここで扱うのは「今回この自治体を巡回できた」場合だけ。0件だった自治体は
+    呼び出し側が前回のまま据え置くので、miss は増えない（巡回がこけただけの
+    自治体のデータが、回数を重ねて消えてしまわないようにするため）。
+    """
+    out, seen = [], set()
+    for r in fresh:
+        if r["url"] in seen:        # 同じページを2回拾った場合は先勝ち
+            continue
+        seen.add(r["url"])
+        r.pop("miss", None)
+        out.append(r)
+    carried = 0
+    for r in prev:
+        if r["url"] in seen:
+            continue
+        m = int(r.get("miss", 0)) + 1
+        if m <= MAX_MISS:
+            out.append(dict(r, miss=m))
+            carried += 1
+    return out, carried
 
 
 def shard_paths(args):
@@ -60,6 +99,7 @@ def main():
     kept = dict(by_muni)
 
     touched = set()
+    carried_total = 0
     for p in paths:
         recs = load(p)
         if recs is None:
@@ -69,7 +109,8 @@ def main():
             per.setdefault(r["muni"], []).append(r)
         for muni, rs in per.items():
             if rs:                      # 0件なら前回を残す
-                by_muni[muni] = rs
+                by_muni[muni], c = merge_muni(by_muni.get(muni, []), rs)
+                carried_total += c
                 touched.add(muni)
         print("  {} … {}件 / {}自治体".format(
             os.path.basename(p), len(recs), len(per)))
@@ -90,7 +131,9 @@ def main():
     os.replace(tmp, OUT)
 
     stale = sorted(set(kept) - touched)
-    print("\n住民・個人向けとして除外: {}件".format(len(dropped)))
+    print("\n今回は見つからなかったが据え置き: {}件（次も見つからなければ落とす）"
+          .format(carried_total))
+    print("住民・個人向けとして除外: {}件".format(len(dropped)))
     print("合計 {}件 / {}自治体 → data/municipal.json".format(len(out), len(by_muni)))
     print("  今回の巡回で更新: {}自治体".format(len(touched)))
     if stale:
