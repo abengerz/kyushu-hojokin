@@ -200,7 +200,36 @@ N_MUNI_CLOSED = N_MUNI_RAW - len(MUNI)
 N_OPEN_ALL = N_OPEN + N_MUNI
 N_TOTAL    = N_ALL + N_MUNI
 N_DATED    = N_OPEN + N_MUNI_DATED
-MUNI_ROMAJI = {
+# 自治体ページのURLに使うローマ字。表は data/muni_slug.json に固定してある。
+#
+# 2026-12-12まで、ローマ字は主要37自治体だけを手書きし、残り238自治体は団体コード
+# （/muni/m402044/ ＝ 直方市）にしていた。検索結果に出たときに何の町か読めないので、
+# 自治体の公式ドメインから公式のローマ字を取り出して全282件ぶん用意した
+# （www.city.nogata.fukuoka.jp → nogata）。
+#
+# 表をファイルに固定しているのは、URLを動かさないため。ドメインから毎回導くと、
+# 自治体がサイトを引っ越したときに勝手にURLが変わり、インデックスが飛ぶ。
+#
+# 接尾辞は読みではなく種別（市=shi・町=cho・村=son・県=ken）。町の読みは
+# 「まち」「ちょう」が混在するが、URLで読みを言い分ける実益がないので揃えた。
+_sf = os.path.join(ROOT, "data", "muni_slug.json")
+MUNI_ROMAJI = json.load(open(_sf, encoding="utf-8")) if os.path.exists(_sf) else {}
+
+_MCODE = {}
+_mf = os.path.join(ROOT, "data", "municipalities.json")
+if os.path.exists(_mf):
+    for _r in json.load(open(_mf, encoding="utf-8")):
+        _MCODE[(_r["pref"], _r["muni"])] = _r["code"]
+# ローマ字を用意している主要自治体はそれを、残りは団体コードを使う（URLの安定性を優先）
+def _code_slug(k):
+    return "m" + _MCODE[k] if k in _MCODE else slug(k[0] + k[1])
+
+MUNI_SLUG = {k: (MUNI_ROMAJI.get("{}/{}".format(*k)) or _code_slug(k)) for k in MUNI_BY_CITY}
+# 2026-12-12より前に公開していたURL。ローマ字へ移したので、旧URLには canonical と
+# meta refresh を置いた薄いページを残して新URLへ送る。GitHub Pages はサーバ側の
+# 301 を張れないため、これが唯一の手段。
+# 当時ローマ字だった37自治体はURLが変わらないので、転送ページも作らない。
+_LEGACY_ROMAJI = {
  "福岡県":"fukuoka-ken","福岡市":"fukuoka-shi","北九州市":"kitakyushu-shi","久留米市":"kurume-shi",
  "飯塚市":"iizuka-shi","大牟田市":"omuta-shi","糸島市":"itoshima-shi","宗像市":"munakata-shi",
  "佐賀県":"saga-ken","佐賀市":"saga-shi","唐津市":"karatsu-shi","鳥栖市":"tosu-shi",
@@ -212,14 +241,7 @@ MUNI_ROMAJI = {
  "沖縄県":"okinawa-ken","那覇市":"naha-shi","沖縄市":"okinawa-shi","うるま市":"uruma-shi",
  "浦添市":"urasoe-shi","宮古島市":"miyakojima-shi",
 }
-_MCODE = {}
-_mf = os.path.join(ROOT, "data", "municipalities.json")
-if os.path.exists(_mf):
-    for _r in json.load(open(_mf, encoding="utf-8")):
-        _MCODE[(_r["pref"], _r["muni"])] = _r["code"]
-# ローマ字を用意している主要自治体はそれを、残りは団体コードを使う（URLの安定性を優先）
-MUNI_SLUG = {k: MUNI_ROMAJI.get(k[1]) or ("m" + _MCODE[k] if k in _MCODE else slug(k[0] + k[1]))
-             for k in MUNI_BY_CITY}
+MUNI_SLUG_OLD = {k: (_LEGACY_ROMAJI.get(k[1]) or _code_slug(k)) for k in MUNI_BY_CITY}
 
 LOCAL = [r for r in RECS if not r["nationwide"]]
 N_LOCAL = len(LOCAL)
@@ -1461,6 +1483,26 @@ def build_static():
         f'<p style="color:var(--ink-55);margin-bottom:30px">公募の終了などにより、URLが変わった可能性があります。</p>'
         f'<a class="btn" href="{U("search/")}">補助金を検索する</a></div>', "404"))
 
+def redirect_stub(to, name):
+    """旧URL（団体コード）から新URL（ローマ字）へ送る薄いページ。
+
+    GitHub Pages はサーバ側の301を張れないので、canonical と meta refresh で代える。
+    noindex は付けない。付けるとGoogleがページを処理しなくなり、canonical で
+    新URLへ評価を寄せる前に旧URLごと落ちる。
+    """
+    url = U(to)
+    abs_url = (BASE_URL + url) if BASE_URL else url
+    return ('<!doctype html><html lang="ja"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<title>{n}の補助金・助成金｜{s}</title>'
+            '<link rel="canonical" href="{a}">'
+            '<meta http-equiv="refresh" content="0;url={u}">'
+            '<style>body{{font:16px/1.9 system-ui,sans-serif;margin:12vh auto;max-width:34em;'
+            'padding:0 6vw;color:#243041}}a{{color:#1a63d8}}</style></head><body>'
+            '<p>このページは <a href="{u}">{n}の補助金・助成金</a> へ移動しました。</p>'
+            '</body></html>').format(n=name, s=SITE_NAME, a=abs_url, u=url)
+
+
 # ---------------------------------------------------------------- sitemap
 def build_meta():
     urls = ["", "search/", "deadline/", "alerts/", "guide/", "purpose/", "industry/", "audience/",
@@ -2285,6 +2327,9 @@ def build_municipal():
             f"{name}が単独で実施している事業者向けの補助金・助成金を{len(ms)}件掲載。"
             f"公式ページへのリンク・担当課・締切つき。",
             body, f"muni/{slug}/"))
+        old = MUNI_SLUG_OLD[(pref, name)]
+        if old != slug:
+            write(f"muni/{old}/index.html", redirect_stub(f"muni/{slug}/", name))
 # ================================================================ 共有データ / OGP画像
 def build_data():
     payload = [{"i":r["id"],"t":r["title"],"p":r["prefs"],"m":r["max"],"r":r["rate"],
