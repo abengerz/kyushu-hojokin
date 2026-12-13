@@ -176,9 +176,14 @@ for _m in MUNI:
                 _m["dl"] = datetime.date(_y, int(_mm.group(2)), int(_mm.group(3)))
             except ValueError:
                 pass
-    _m["status"] = "closed" if (_m["dl"] and _m["dl"] < TODAY) else "open"
+    # 締切を読み取れたものだけに open / closed を名乗らせる。自治体ページは
+    # 締切の記載がないものが多く（3,267件中2,391件）、そこを open に混ぜると
+    # 「受付中」が「受付終了と確認できたもの以外」という意味になってしまう。
+    # 2026-12-13、外部から「受付中が事業実施期間になっている」と指摘を受けて分離した。
+    _m["status"] = ("closed" if (_m["dl"] and _m["dl"] < TODAY)
+                    else "open" if _m["dl"] else "undated")
 MUNI_RAW = MUNI
-MUNI = [m for m in MUNI if m["status"] == "open"]
+MUNI = [m for m in MUNI if m["status"] != "closed"]
 MUNI.sort(key=lambda m: (m["dl"] or datetime.date(2099, 1, 1), -(m["max"] or 0)))
 MUNI_BY_PREF = collections.defaultdict(list)
 MUNI_BY_CITY = collections.defaultdict(list)
@@ -187,21 +192,23 @@ for _m in MUNI:
     MUNI_BY_CITY[(_m["pref"], _m["muni"])].append(_m)
 N_MUNI = len(MUNI)
 N_MUNI_CITY = len(MUNI_BY_CITY)
-# 市区町村の制度は締切の記載がないページが多く（抽出できるのは4分の1ほど）、
-# MUNI の status は「締切が過ぎたと確認できたものだけ closed」という作りになっている。
-# そのため N_MUNI を素で「受付中」と呼ぶと言いすぎになる。締切を実際に読み取れた
-# ものを N_MUNI_DATED として分けて持ち、トップでは但し書きと一緒に出す。
-N_MUNI_DATED = len([m for m in MUNI if m["dl"]])
+# 市区町村の制度は締切の記載がないページが多く、読み取れるのは4分の1ほど。
+# 「受付中」と書いてよいのは締切を読み取れて、まだ過ぎていないものだけ。
+# 残りは「締切未確認」として、受付中とは別に数える。
+N_MUNI_OPEN    = len([m for m in MUNI if m["dl"]])
+N_MUNI_UNDATED = N_MUNI - N_MUNI_OPEN
 # 自治体から実際に集めた総数と、締切が過ぎていると確認できて落としたぶん。
 # N_MUNI は「締切切れを除いたあと」の数なので、この2つを出さないと
 # aboutの掲載状況が「4,362件集めたうち3,753件を載せている」ことを隠してしまう。
 N_MUNI_RAW    = len(MUNI_RAW)
 N_MUNI_CLOSED = N_MUNI_RAW - len(MUNI)
-# 検索ページ（assets/data.json・既定フィルタは受付中）で実際に出る件数に一致させる。
-# ここがトップの表示とズレていると、押した先で数字が変わって不信になる。
-N_OPEN_ALL = N_OPEN + N_MUNI
+# N_OPEN_ALL は「受付中」と書いてよい件数で、締切を確認できたものだけ。
+# N_LIVE は受付終了が確認できたものを除いた掲載件数で、検索ページの既定表示
+# （assets/data.json・f-status の既定）と一致する。トップの数字と押した先の
+# 数字がズレると不信になるので、画面に出す語もこの2つで使い分ける。
+N_OPEN_ALL = N_OPEN + N_MUNI_OPEN
+N_LIVE     = N_OPEN + N_MUNI
 N_TOTAL    = N_ALL + N_MUNI
-N_DATED    = N_OPEN + N_MUNI_DATED
 # 自治体ページのURLに使うローマ字。表は data/muni_slug.json に固定してある。
 #
 # 2026-12-12まで、ローマ字は主要37自治体だけを手書きし、残り238自治体は団体コード
@@ -385,7 +392,7 @@ def layout(title, desc, body, path="", extra_head="", extra_js="", data_js=False
   <div class="cols">
     <div>
       <div class="fb">{SITE_NAME}</div>
-      <p style="margin:0;font-size:13px;line-height:1.95;opacity:.72">九州・沖縄8県の事業者が使える補助金・助成金を、国のオープンデータと自治体の公式サイトから集約。<br>国・県 {N_ALL:,} 件（受付中 {N_OPEN:,} 件）／市区町村の独自制度 {N_MUNI:,} 件（{TODAY_JP}時点）</p>
+      <p style="margin:0;font-size:13px;line-height:1.95;opacity:.72">九州・沖縄8県の事業者が使える補助金・助成金を、国のオープンデータと自治体の公式サイトから集約。<br>国・県 {N_ALL:,} 件（受付中 {N_OPEN:,} 件）／市区町村の独自制度 {N_MUNI:,} 件（うち締切を確認できた受付中 {N_MUNI_OPEN:,} 件・{TODAY_JP}時点）</p>
       <div class="runei">
         <span class="rk">運営会社</span>
         <a class="rn" href="{CORP_URL}" target="_blank" rel="noopener">{CORP_NAME}</a>
@@ -516,8 +523,8 @@ def build_index():
     prefcards = "".join(
         f'<a href="{U("pref/"+s+"/")}">{pref_thumb(s)}'
         f'<div><div class="pn">{n}</div><div class="pr">{en}</div>'
-        f'<div class="pnum">受付中 {pref_open(n):,}<em>件</em>'
-        f'　/　掲載 {pref_total(n):,}<em>件</em></div></div>'
+        f'<div class="pnum">掲載 {pref_live(n):,}<em>件</em>'
+        f'　/　受付中 {pref_open(n):,}<em>件</em></div></div>'
         f'<div class="pd">{d}</div></a>'
         for s,n,en,d in PREFS)
 
@@ -562,7 +569,7 @@ def build_index():
           {hs_prefs}
         </select>
       </div>
-      <button class="btn" type="submit">受付中{N_OPEN_ALL:,}件から探す</button>
+      <button class="btn" type="submit">掲載{N_LIVE:,}件から探す</button>
     </form>
     <p class="hero-fine">国・県の制度{N_ALL:,}件と、{N_MUNI_CITY}自治体の独自制度{N_MUNI:,}件。会員登録もメールアドレスも不要です。</p>
     <a class="hero-offerline" href="{U('experts/')}">
@@ -575,12 +582,12 @@ def build_index():
 </div></div>
 
 <div class="ledger"><div class="wrap">
-  <div class="lead-n"><div class="n">{N_OPEN_ALL:,}<em>件</em></div><div class="k">いま申し込める制度</div></div>
+  <div class="lead-n"><div class="n">{N_LIVE:,}<em>件</em></div><div class="k">受付終了を除いた掲載数</div></div>
   <div><div class="n">{N_MUNI_CITY}<em>自治体</em></div><div class="k">独自制度を集めた市区町村</div></div>
   <div><div class="n">{yen(max([r['max'] for r in OPEN] or [0]))}</div><div class="k">受付中の最大補助額（国・県）</div></div>
   <div><div class="n">{N_TOTAL:,}<em>件</em></div><div class="k">掲載している制度（終了分を含む）</div></div>
 </div>
-<p class="ledger-note">「いま申し込める制度」は、受付の終了が確認できたものを除いた件数です。市区町村のページは締切が書かれていないことが多く、締切まで確認できているのは{N_DATED:,}件です。申請の前にかならず公式ページでご確認ください。</p>
+<p class="ledger-note">「受付終了を除いた掲載数」は、締切が過ぎたと確認できたものを除いた件数です。このうち締切まで読み取れていて「受付中」と言えるのは{N_OPEN_ALL:,}件、残り{N_MUNI_UNDATED:,}件は自治体のページに締切が書かれておらず、<b>締切未確認</b>として掲載しています。申請の前にかならず公式ページでご確認ください。</p>
 </div>
 
 <section id="shindan" class="shindan"><div class="wrap">
@@ -652,7 +659,7 @@ def build_index():
     # 検索結果のスニペットは120幅ほどで切れる。先頭に県名を8つ並べると、見える
     # 範囲が県名だけで終わって件数も鮮度も出ない。数字を先に、県名は後ろに回す。
     home_desc = (
-        f"九州・沖縄の事業者向け補助金・助成金が受付中{N_OPEN_ALL:,}件（{TODAY_MD}更新）。"
+        f"九州・沖縄の事業者向け補助金・助成金を{N_LIVE:,}件掲載（{TODAY_MD}更新）。"
         f"国のオープンデータに加えて{N_MUNI_CITY}自治体の独自制度{N_MUNI:,}件を収録。"
         "福岡・佐賀・長崎・熊本・大分・宮崎・鹿児島・沖縄が対象。"
         "申請支援は着手金0円・完全成果報酬5%〜。")
@@ -662,7 +669,7 @@ def build_index():
         **({"url":BASE_URL+U()} if BASE_URL else {})
     }, ensure_ascii=False) + '</script>')
     write("index.html", layout(
-        f"九州・沖縄の補助金・助成金【{TODAY_MD}更新・受付中{N_OPEN_ALL:,}件】｜{SITE_NAME}",
+        f"九州・沖縄の補助金・助成金【{TODAY_MD}更新・掲載{N_LIVE:,}件】｜{SITE_NAME}",
         home_desc,
         body, "", data_js=True, schema=schema))
 
@@ -938,12 +945,14 @@ def build_prefs():
         mlist = MUNI_BY_PREF.get(n, [])
         # 県ページの数字も、トップ・地図と同じ「国・県＋市区町村」で揃える。
         # ここだけ jGrants 由来だけを数えていると、同じ画面の地図が
-        # 「宮崎 受付中250件」なのにリード文が「うち6件が受付中」になる。
+        # 「宮崎 掲載208件」なのにリード文が「うち6件」になる。
+        # 「掲載（p_live）」と「受付中（p_open）」は別物なので混ぜない。
         _mc      = len([1 for k in MUNI_BY_CITY if k[0] == n])
         _mn      = len(mlist)
-        p_open   = len(op) + _mn
+        p_live   = len(op) + _mn                                  # 受付終了を除いた掲載数
         p_total  = len(rs) + _mn
-        p_dated  = len(op) + len([m for m in mlist if m["dl"]])
+        p_open   = len(op) + len([m for m in mlist if m["dl"]])   # 締切を確認できた受付中
+        p_undated = _mn - len([m for m in mlist if m["dl"]])
         muni_block = ("" if not mlist else
             '<section><div class="wrap">'
             + sec_h("MUNICIPAL", n + "内の自治体が独自に行っている支援",
@@ -961,18 +970,18 @@ def build_prefs():
  <div>
   <p class="eyebrow">{en} / {p_total} PROGRAMS</p>
   <h1 class="hero-t">{n}の<br><span class="u">補助金・助成金</span>一覧</h1>
-  <p class="lead">{d}<br>{n}の事業者が対象になる制度を、国・県の分を{len(rs):,}件{f"、{_mc}市区町村の独自制度を{_mn:,}件、あわせて{p_total:,}件" if _mn else ""}収集しました。うち{p_open:,}件が現在受付中です（{TODAY_JP}時点）。</p>
+  <p class="lead">{d}<br>{n}の事業者が対象になる制度を、国・県の分を{len(rs):,}件{f"、{_mc}市区町村の独自制度を{_mn:,}件、あわせて{p_total:,}件" if _mn else ""}収集しました。受付終了が確認できたものを除いて{p_live:,}件、うち締切まで読み取れている受付中が{p_open:,}件です（{TODAY_JP}時点）。</p>
   <div class="hero-cta"><a class="btn" href="{U('search/')}?pref={n}">{n}の制度を検索する</a></div>
  </div>
  <div>{kmap(s)}</div>
 </div></div>
 <div class="ledger"><div class="wrap">
- <div class="lead-n"><div class="n">{p_open:,}<em>件</em></div><div class="k">いま申し込める制度</div></div>
+ <div class="lead-n"><div class="n">{p_live:,}<em>件</em></div><div class="k">受付終了を除いた掲載数</div></div>
  <div><div class="n">{_mc}<em>自治体</em></div><div class="k">独自制度を集めた市区町村</div></div>
  <div><div class="n">{yen(max([r['max'] for r in op] or [0]))}</div><div class="k">受付中の最大補助額（国・県）</div></div>
  <div><div class="n">{p_total:,}<em>件</em></div><div class="k">掲載している制度（終了分を含む）</div></div>
 </div>
-<p class="ledger-note">「いま申し込める制度」は、受付の終了が確認できたものを除いた件数です。市区町村のページは締切が書かれていないことが多く、{n}で締切まで確認できているのは{p_dated:,}件です。{n}を含む地域限定の制度（国・県）は{len(pref_local(n)):,}件あります。申請の前にかならず公式ページでご確認ください。</p>
+<p class="ledger-note">「受付終了を除いた掲載数」は、締切が過ぎたと確認できたものを除いた件数です。このうち締切まで読み取れていて「受付中」と言えるのは{p_open:,}件、残り{p_undated:,}件は自治体のページに締切が書かれておらず、<b>締切未確認</b>として掲載しています。{n}を含む地域限定の制度（国・県）は{len(pref_local(n)):,}件あります。申請の前にかならず公式ページでご確認ください。</p>
 </div>
 
 <section><div class="wrap">
@@ -1008,8 +1017,8 @@ def build_prefs():
         # タイトルに国・県の分だけを書くと、実際より小さい数字を名乗ることになる。
         _mn = len(mlist)
         write(f"pref/{s}/index.html", layout(
-            f"{n}の補助金・助成金一覧【{TODAY_MD}更新・受付中{len(op) + _mn:,}件】｜{SITE_NAME}",
-            f"{n}の事業者向け補助金・助成金が受付中{len(op) + _mn:,}件（{TODAY_MD}更新）。"
+            f"{n}の補助金・助成金一覧【{TODAY_MD}更新・掲載{len(op) + _mn:,}件】｜{SITE_NAME}",
+            f"{n}の事業者向け補助金・助成金を{len(op) + _mn:,}件掲載（{TODAY_MD}更新）。"
             f"市区町村の独自制度{_mn:,}件を含む全{len(rs) + _mn:,}件を掲載。{d}",
             body, f"pref/{s}/"))
 
@@ -1059,13 +1068,13 @@ def build_search():
     body = f"""
 <div class="wrap"><div class="crumbs"><a href="{U()}">ホーム</a><span>/</span>補助金を探す</div></div>
 <section id="searchpage"><div class="wrap">
- {sec_h("SEARCH","九州・沖縄の補助金・助成金を検索する", f"掲載 {N_TOTAL:,} 件／受付中 {N_OPEN_ALL:,} 件（{TODAY_JP}時点）。jGrants公開APIの{N_ALL:,}件と、{N_MUNI_CITY}自治体の独自制度{N_MUNI:,}件を横断して検索します。")}
+ {sec_h("SEARCH","九州・沖縄の補助金・助成金を検索する", f"掲載 {N_TOTAL:,} 件。受付終了を除くと {N_LIVE:,} 件で、うち締切を確認できた受付中は {N_OPEN_ALL:,} 件です（{TODAY_JP}時点）。jGrants公開APIの{N_ALL:,}件と、{N_MUNI_CITY}自治体の独自制度{N_MUNI:,}件を横断して検索します。")}
  <div class="filters">
   <div class="fullw"><label>キーワード</label><input id="f-kw" type="search" placeholder="例：設備、観光、DX、人材" autocomplete="off"></div>
   <div><label>都道府県</label><select id="f-pref"><option value="">すべて</option>{o([n for _,n,_,_ in PREFS])}</select></div>
   <div><label>目的</label><select id="f-purpose"><option value="">すべて</option>{o(PURPOSE_LIST)}</select></div>
   <div><label>業種</label><select id="f-industry"><option value="">すべて</option>{o(INDUSTRY_LIST)}</select></div>
-  <div><label>受付状況</label><select id="f-status"><option value="open">受付中のみ</option><option value="">すべて</option><option value="closed">受付終了</option></select></div>
+  <div><label>受付状況</label><select id="f-status"><option value="open">受付終了を除く</option><option value="dated">締切を確認できたものだけ</option><option value="">すべて</option><option value="closed">受付終了</option></select></div>
   <div class="fullw"><label>並び順</label><select id="f-sort"><option value="deadline">締切が近い順</option><option value="amount">補助額が大きい順</option><option value="new">新着順</option></select></div>
  </div>
  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;font-size:14px;color:var(--ink-55)">
@@ -1378,7 +1387,7 @@ def build_static():
 デジタル庁が提供する<strong>jGrants（補助金電子申請システム）の公開API</strong>から取得しています。{N_ALL:,}件を掲載しています。</p>
 <p><strong>② 自治体の公式サイト ― 市区町村の独自制度</strong><br>
 市区町村には jGrants に制度を登録する義務がないため、独自制度はほとんど登録されていません。そこで九州・沖縄の市町村と8県の公式サイトを直接巡回し、
-<a href="{U('muni/')}">{N_MUNI_CITY}自治体から{N_MUNI_RAW:,}件</a>を集め、うち締切が過ぎていると確認できた{N_MUNI_CLOSED:,}件を除いた{N_MUNI:,}件を掲載しています。
+<a href="{U('muni/')}">{N_MUNI_CITY}自治体から{N_MUNI_RAW:,}件</a>を集め、うち締切が過ぎていると確認できた{N_MUNI_CLOSED:,}件を除いた{N_MUNI:,}件を掲載しています。このうち締切まで読み取れているのは{N_MUNI_OPEN:,}件で、残り{N_MUNI_UNDATED:,}件は自治体のページに締切が書かれていないため「締切未確認」として出しています（通年受付のこともあれば、単に記載がないこともあります）。
 取得するのはページのタイトル・金額・補助率・締切・担当課と、公式ページへのリンクだけです。本文の複製はしません。robots.txt を尊重し、1ホストあたり1秒に1リクエスト以下に抑えています。</p>
 <div class="note">自治体サイトの巡回は週1回です。サイトの作りは自治体ごとに違うため、取りこぼしが出ることがあります。お住まいの自治体の産業振興課・商工観光課の情報も、あわせてご確認ください。</div>
 <h2>掲載方針</h2>
@@ -1398,6 +1407,8 @@ def build_static():
 <tr><td>　収集できた自治体</td><td>{N_MUNI_CITY} 自治体</td></tr>
 <tr><td>　うち締切が過ぎていると確認できたもの（非掲載）</td><td>{N_MUNI_CLOSED:,} 件</td></tr>
 <tr><td>　掲載している件数</td><td>{N_MUNI:,} 件</td></tr>
+<tr><td>　　うち締切を確認できた受付中</td><td>{N_MUNI_OPEN:,} 件</td></tr>
+<tr><td>　　うち締切未確認（ページに締切の記載なし）</td><td>{N_MUNI_UNDATED:,} 件</td></tr>
 <tr><td>最終更新</td><td>{TODAY_JP}</td></tr></table>
 
 <h2>件数の数え方について</h2>
@@ -1630,11 +1641,17 @@ LABEL_ADJ = {"fukuoka": (12, -10), "saga": (-14, 2), "nagasaki": (-16, 18),
 PREF_FILL = {"fukuoka": "#BCE2E4", "saga": "#9AD3D7", "nagasaki": "#D9ECED", "kumamoto": "#ACDADD",
              "oita": "#E6F2F3", "miyazaki": "#C8E7E9", "kagoshima": "#A2D6DA", "okinawa": "#B8E0E2"}
 
-def pref_open(n):
-    """県ページ・県カード・地図で出す「受付中」の件数。
+def pref_live(n):
+    """県カード・地図で出す「掲載」の件数（受付終了が確認できたものを除く）。
     国・県（jGrants）だけだと福岡15件のようにごく小さい数字になるが、
     県ページには市区町村の独自制度も並べている。表と中身を合わせる。"""
     return len([r for r in pref_recs(n) if r["status"] == "open"]) + len(MUNI_BY_PREF.get(n, []))
+
+
+def pref_open(n):
+    """「受付中」と書いてよい件数。締切を読み取れているものだけを数える。"""
+    return (len([r for r in pref_recs(n) if r["status"] == "open"])
+            + len([m for m in MUNI_BY_PREF.get(n, []) if m["dl"]]))
 
 
 def pref_total(n):
@@ -1644,24 +1661,24 @@ def pref_total(n):
 def kmap(active=None):
     shapes, labels = [], []
     for s, n, en, _ in PREFS:
-        o = pref_open(n)
+        o = pref_live(n)
         sel = ' aria-current="true"' if active == s else ''
         if s == "okinawa":
             continue
         lx, ly = KMAP["labels"][s]
         dx, dy = LABEL_ADJ.get(s, (0, 0)); lx += dx; ly += dy
-        shapes.append(f'<a class="pref" href="{U("pref/"+s+"/")}"{sel} aria-label="{n}の補助金 受付中{o}件">'
-                      f'<title>{n}／受付中 {o}件</title>'
+        shapes.append(f'<a class="pref" href="{U("pref/"+s+"/")}"{sel} aria-label="{n}の補助金 掲載{o}件">'
+                      f'<title>{n}／掲載 {o}件</title>'
                       f'<path fill="{PREF_FILL[s]}" d="{KMAP["main"][s]}"/></a>')
         labels.append(f'<text class="lab" x="{lx}" y="{ly}" text-anchor="middle">{n[:-1]}</text>'
-                      f'<text class="num" x="{lx}" y="{ly+13}" text-anchor="middle">受付中 {o}件</text>')
+                      f'<text class="num" x="{lx}" y="{ly+13}" text-anchor="middle">掲載 {o}件</text>')
     n = "沖縄県"
-    o = pref_open(n)
-    oki = (f'<a class="pref" href="{U("pref/okinawa/")}" aria-label="沖縄県の補助金 受付中{o}件">'
-           f'<title>沖縄県／受付中 {o}件</title>'
+    o = pref_live(n)
+    oki = (f'<a class="pref" href="{U("pref/okinawa/")}" aria-label="沖縄県の補助金 掲載{o}件">'
+           f'<title>沖縄県／掲載 {o}件</title>'
            f'<path fill="{PREF_FILL["okinawa"]}" d="{KMAP["okinawa"]["path"]}"/></a>'
            f'<g class="lbl"><text class="lab" x="64" y="32" text-anchor="middle">沖縄</text>'
-           f'<text class="num" x="64" y="45" text-anchor="middle">受付中 {o}件</text></g>')
+           f'<text class="num" x="64" y="45" text-anchor="middle">掲載 {o}件</text></g>')
     return (f'<svg class="kmap" viewBox="0 0 322 388" role="img" '
             f'aria-label="九州・沖縄8県の補助金マップ">'
             f'<g transform="translate(21,6)">{"".join(shapes)}'
@@ -1982,7 +1999,7 @@ def ai_widget():
     return (f'<button class="ai-fab" id="ai-open" aria-label="補助金AI相談をひらく">'
             f'{svg_icon("chat")}<span class="tx">補助金AI相談<span class="sub">24時間・無料</span></span></button>'
             f'<div class="ai-panel" id="ai-panel" role="dialog" aria-label="補助金AI相談">'
-            f'<div class="ai-hd"><div><b>補助金AI相談</b><small>受付中{N_OPEN_ALL:,}件から探します</small></div>'
+            f'<div class="ai-hd"><div><b>補助金AI相談</b><small>掲載{N_LIVE:,}件から探します</small></div>'
             f'<button id="ai-close" aria-label="閉じる">×</button></div>'
             f'<div class="ai-log" id="ai-log"></div>'
             f'<div class="ai-chips" id="ai-chips"></div>'
@@ -2001,7 +2018,7 @@ def build_ai():
             f'<div class="detail-h"><span class="tag" style="border-color:var(--hi);color:var(--hi)">AI ASSISTANT</span>'
             f'<h1>補助金AI相談</h1>'
             f'<p style="font-size:15px;color:var(--ink-70);margin:0;line-height:1.95">'
-            f'県・業種・やりたいことを文章で入れるだけで、九州・沖縄8県で受付中の {N_OPEN_ALL:,} 件のなかから'
+            f'県・業種・やりたいことを文章で入れるだけで、九州・沖縄8県の掲載 {N_LIVE:,} 件（受付終了を除く）のなかから'
             f'条件に合う制度を探します。会員登録もメールアドレスも不要です。</p></div>'
             f'<h2 style="font-family:var(--serif);font-size:20px;letter-spacing:.03em">こう聞いてください</h2>'
             f'<div style="margin:18px 0 30px" id="ai-examples">{chips}</div>'
@@ -2258,6 +2275,10 @@ def muni_rows(ms, start=1):
         if m["dl"]:
             tags += (f'<span class="tag soon">締切まで{left}日</span>' if left is not None and left <= 30
                      else '<span class="tag open">受付中</span>')
+        else:
+            # 締切が読み取れなかったもの。通年受付のこともあれば、単にページに
+            # 書かれていないこともある。どちらか分からないので断定しない。
+            tags += '<span class="tag">締切未確認</span>' 
         tags += '<span class="tag" style="border-color:var(--sky);color:var(--ai-2)">自治体独自</span>'
         if m.get("dept"):
             tags += f'<span class="tag">{esc(m["dept"])}</span>'
@@ -2294,7 +2315,7 @@ def build_municipal():
             f'<section><div class="wrap">'
             + sec_h("MUNICIPAL", "市区町村・県の独自制度",
                     f"国のオープンデータ（jGrants）には登録されない、自治体が単独で行っている支援です。"
-                    f"九州・沖縄の {N_MUNI_CITY} 自治体から {N_MUNI:,} 件を収集しました（{TODAY_JP}時点）。")
+                    f"九州・沖縄の {N_MUNI_CITY} 自治体から {N_MUNI:,} 件を収集しました。"f"うち締切を確認できた受付中が {N_MUNI_OPEN:,} 件、残り {N_MUNI_UNDATED:,} 件は"f"自治体のページに締切の記載がない「締切未確認」です（{TODAY_JP}時点）。")
             + cards(items, "c4") + MUNI_NOTE + '</div></section>'
             f'<section class="alt"><div class="wrap">'
             + sec_h("ALL", "収集した制度（締切が近い順）") + muni_rows(MUNI[:40])

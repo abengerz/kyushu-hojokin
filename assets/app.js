@@ -102,6 +102,7 @@
         if (pu && (r.u || '').indexOf(pu) < 0) return false;
         if (ind && (r.g || '').indexOf(ind) < 0) return false;
         if (st === 'open' && r.st === 'closed') return false;
+        if (st === 'dated' && r.st !== 'open') return false;
         if (st === 'closed' && r.st !== 'closed') return false;
         if (kw && (r.t + ' ' + (r.n || '')).toLowerCase().indexOf(kw.toLowerCase()) < 0) return false;
         return true;
@@ -119,7 +120,9 @@
         var left = daysLeft(r.d);
         var badge = r.st === 'open'
           ? (left !== null && left <= 30 ? '<span class="tag soon">締切まで' + left + '日</span>' : '<span class="tag open">受付中</span>')
-          : r.st === 'soon' ? '<span class="tag soon">受付予定</span>' : '<span class="tag closed">受付終了</span>';
+          : r.st === 'soon' ? '<span class="tag soon">受付予定</span>'
+          : r.st === 'undated' ? '<span class="tag">締切未確認</span>'
+          : '<span class="tag closed">受付終了</span>';
         var href = r.x ? r.h : (B + '/subsidy/' + r.i + '/');
         var ext = r.x ? ' target="_blank" rel="nofollow noopener"' : '';
         h += '<a class="row" href="' + href + '"' + ext + '>' +
