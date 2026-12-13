@@ -364,7 +364,7 @@ def layout(title, desc, body, path="", extra_head="", extra_js="", data_js=False
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{U('assets/style.css')}?v={CSS_V}">
-<link rel="icon" href="{U('favicon.ico')}" sizes="32x32">
+<link rel="icon" href="{U('favicon.ico')}" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" href="{U('icon-192.png')}" sizes="192x192">
 <link rel="apple-touch-icon" href="{U('apple-touch-icon.png')}">
 <link rel="manifest" href="{U('site.webmanifest')}">
