@@ -5,7 +5,6 @@ import json, os, re, html, shutil, datetime, collections
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT  = os.path.join(ROOT, "site")
 SITE_NAME = "九州補助金ナビ"
-SITE_DESC = "福岡・佐賀・長崎・熊本・大分・宮崎・鹿児島・沖縄の補助金／助成金を、国のオープンデータから毎回まとめて検索。"
 BASE_URL  = os.environ.get("KH_BASE_URL", "").rstrip("/")   # オリジン。例: https://abengerz.github.io
 GSC_VERIFY = "googleffe61e398d281e0d.html"   # Search Console の所有権確認ファイル名
 # 計測タグ。未設定なら1行も出力しない（ローカルやプレビューのビルドを汚さないため）。
@@ -49,6 +48,9 @@ CLARITY_ID = os.environ.get("KH_CLARITY_ID", "").strip()
 JST       = datetime.timezone(datetime.timedelta(hours=9))
 TODAY     = datetime.datetime.now(JST).date()
 TODAY_JP  = f"{TODAY.year}年{TODAY.month}月{TODAY.day}日"
+# タイトル用の短い日付。「2026年最新」のような固定の売り文句より、実際の日付の
+# ほうが鮮度が伝わる。毎日 JST 6:00 にデプロイしているので、常に当日になる。
+TODAY_MD  = f"{TODAY.month}月{TODAY.day}日"
 
 PREFS = [
     ("fukuoka","福岡県","FUKUOKA","九州の経済中枢。天神・博多の商業集積とアジア向け物流拠点を抱え、県・市の上乗せ支援が最も厚い。"),
@@ -647,9 +649,12 @@ def build_index():
 """
     # meta description と構造化データで同じ文面を使う。片方だけ「国のオープン
     # データから」で止まっていると、自治体の独自制度を載せていないように読める。
-    home_desc = SITE_DESC + (
-        f"国・県の制度に加えて{N_MUNI_CITY}自治体の独自制度{N_MUNI:,}件を収録。"
-        f"現在{N_OPEN_ALL:,}件が受付中（{TODAY_JP}時点）。"
+    # 検索結果のスニペットは120幅ほどで切れる。先頭に県名を8つ並べると、見える
+    # 範囲が県名だけで終わって件数も鮮度も出ない。数字を先に、県名は後ろに回す。
+    home_desc = (
+        f"九州・沖縄の事業者向け補助金・助成金が受付中{N_OPEN_ALL:,}件（{TODAY_MD}更新）。"
+        f"国のオープンデータに加えて{N_MUNI_CITY}自治体の独自制度{N_MUNI:,}件を収録。"
+        "福岡・佐賀・長崎・熊本・大分・宮崎・鹿児島・沖縄が対象。"
         "申請支援は着手金0円・完全成果報酬5%〜。")
     schema = ('<script type="application/ld+json">' + json.dumps({
         "@context":"https://schema.org","@type":"WebSite","name":SITE_NAME,
@@ -657,7 +662,7 @@ def build_index():
         **({"url":BASE_URL+U()} if BASE_URL else {})
     }, ensure_ascii=False) + '</script>')
     write("index.html", layout(
-        f"九州・沖縄の補助金／助成金を探す【{TODAY.year}年最新・{N_OPEN_ALL:,}件受付中】｜{SITE_NAME}",
+        f"九州・沖縄の補助金・助成金【{TODAY_MD}更新・受付中{N_OPEN_ALL:,}件】｜{SITE_NAME}",
         home_desc,
         body, "", data_js=True, schema=schema))
 
@@ -1003,9 +1008,9 @@ def build_prefs():
         # タイトルに国・県の分だけを書くと、実際より小さい数字を名乗ることになる。
         _mn = len(mlist)
         write(f"pref/{s}/index.html", layout(
-            f"{n}の補助金・助成金一覧【{TODAY.year}年最新・{len(op) + _mn:,}件受付中】｜{SITE_NAME}",
-            f"{n}の事業者が使える補助金・助成金を{len(rs) + _mn:,}件掲載。"
-            f"受付中{len(op) + _mn:,}件（国・県{len(op)}件＋市区町村の独自制度{_mn:,}件）。{d}",
+            f"{n}の補助金・助成金一覧【{TODAY_MD}更新・受付中{len(op) + _mn:,}件】｜{SITE_NAME}",
+            f"{n}の事業者向け補助金・助成金が受付中{len(op) + _mn:,}件（{TODAY_MD}更新）。"
+            f"市区町村の独自制度{_mn:,}件を含む全{len(rs) + _mn:,}件を掲載。{d}",
             body, f"pref/{s}/"))
 
 # ---------------------------------------------------------------- 目的/業種
@@ -2295,7 +2300,7 @@ def build_municipal():
             + sec_h("ALL", "収集した制度（締切が近い順）") + muni_rows(MUNI[:40])
             + '</div></section>' + CTA)
     write("muni/index.html", layout(
-        f"市区町村の独自補助金【{N_MUNI_CITY}自治体・{N_MUNI:,}件】｜{SITE_NAME}",
+        f"市区町村の独自補助金一覧【{N_MUNI_CITY}自治体・{N_MUNI:,}件】｜{SITE_NAME}",
         f"福岡市・北九州市・久留米市・熊本市・那覇市など、九州・沖縄{N_MUNI_CITY}自治体が単独で実施している"
         f"補助金・助成金を{N_MUNI:,}件掲載。国のjGrantsには載らない地元の制度です。",
         body, "muni/"))
@@ -2323,9 +2328,9 @@ def build_municipal():
                 + f'<div style="margin-top:22px"><a class="more" href="{U("pref/" + pslug + "/")}">'
                   f'{pref}の補助金をすべて見る</a></div></div></section>' + CTA)
         write(f"muni/{slug}/index.html", layout(
-            f"{name}の補助金・助成金【独自制度{len(ms)}件】｜{SITE_NAME}",
-            f"{name}が単独で実施している事業者向けの補助金・助成金を{len(ms)}件掲載。"
-            f"公式ページへのリンク・担当課・締切つき。",
+            f"{name}の補助金・助成金一覧【{TODAY_MD}更新・{len(ms)}件】｜{SITE_NAME}",
+            f"{name}の事業者向け補助金・助成金を{len(ms)}件掲載（{TODAY_MD}更新）。"
+            f"{name}が単独で実施している制度で、公式ページへのリンク・担当課・締切つき。",
             body, f"muni/{slug}/"))
         old = MUNI_SLUG_OLD[(pref, name)]
         if old != slug:
