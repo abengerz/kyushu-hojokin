@@ -1573,6 +1573,17 @@
   "muni": "大分県"
  },
  {
+  "url": "https://www.pref.oita.jp/soshiki/14040/oita-startup2026.html",
+  "title": "おおいたスタートアップ支援事業",
+  "max": 0,
+  "rate": "",
+  "deadline": "",
+  "dept": "",
+  "excerpt": "目的としたビジネスプランコンテストを開催します。",
+  "pref": "大分県",
+  "muni": "大分県"
+ },
+ {
   "url": "https://www.pref.miyazaki.lg.jp/rodoseisaku/shigoto/rodo/miyazaki_shukatsu.html",
   "title": "【受付中】県外からの就職活動にかかる交通費・宿泊費を補助「宮崎県UIJターン就活応援補助金」",
   "max": 50000,
@@ -5115,6 +5126,17 @@
   "muni": "大川市"
  },
  {
+  "url": "https://www.city.okawa.lg.jp/s039/010/010/120/20230511174612.html",
+  "title": "令和8年度大川市がんばる農業支援事業（園芸施設整備支援事業）",
+  "max": 1500000,
+  "rate": "1/3",
+  "deadline": "",
+  "dept": "農業水産課",
+  "excerpt": "対象作物は、いちご、アスパラガス、青ネギ、いちじく、花き、い草のほか、販売目的の園芸作物とします。",
+  "pref": "福岡県",
+  "muni": "大川市"
+ },
+ {
   "url": "https://www.city.okawa.lg.jp/s012/010/010/010/20150121110802.html",
   "title": "まちづくり支援金",
   "max": 100000,
@@ -5177,17 +5199,6 @@
   "deadline": "令和9年2月28日",
   "dept": "インテリア課",
   "excerpt": "対象は新たに取り組む事業で令和9年2月28日までに完了するものとします。",
-  "pref": "福岡県",
-  "muni": "大川市"
- },
- {
-  "url": "https://www.city.okawa.lg.jp/s039/010/010/120/20230511174612.html",
-  "title": "令和8年度大川市がんばる農業支援事業（園芸施設整備支援事業）",
-  "max": 1500000,
-  "rate": "1/3",
-  "deadline": "",
-  "dept": "農業水産課",
-  "excerpt": "対象作物は、いちご、アスパラガス、青ネギ、いちじく、花き、い草のほか、販売目的の園芸作物とします。",
   "pref": "福岡県",
   "muni": "大川市"
  },
@@ -15378,18 +15389,6 @@
   "muni": "八代市"
  },
  {
-  "url": "https://www.city.yatsushiro.lg.jp/kiji00327422/index.html",
-  "title": "【12月11日〆切】仮設施設整備支援事業（仮設店舗）に関する入居希望申込み",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和8年12月11日",
-  "dept": "",
-  "excerpt": "概要は、下記ファイルを参照ください。",
-  "pref": "熊本県",
-  "muni": "八代市",
-  "miss": 1
- },
- {
   "url": "https://www.city.hitoyoshi.lg.jp/jigyosha/chushokigyoshien_yushi/2509174",
   "title": "令和8年熊本地震の災害に伴う雇用調整助成金の特例措置",
   "max": 0,
@@ -15937,8 +15936,7 @@
   "dept": "",
   "excerpt": "対象経費額となります。",
   "pref": "熊本県",
-  "muni": "水俣市",
-  "miss": 1
+  "muni": "水俣市"
  },
  {
   "url": "https://www.city.tamana.lg.jp/q/aview/55/33730.html",
@@ -18317,6 +18315,17 @@
   "muni": "西原村"
  },
  {
+  "url": "https://www.vill.minamiaso.lg.jp/kiji0034562/index.html",
+  "title": "農業資材等物価高騰対策支援金",
+  "max": 0,
+  "rate": "",
+  "deadline": "",
+  "dept": "",
+  "excerpt": "対象条件 (1) 村に住所を有する農業者または村内に主たる事業所を置き農業を営む法人であること (2) 令和7年度分(法人であっては直近の事業年度。",
+  "pref": "熊本県",
+  "muni": "南阿蘇村"
+ },
+ {
   "url": "https://www.vill.minamiaso.lg.jp/kiji0034963/index.html",
   "title": "飼料高騰対策支援金",
   "max": 0,
@@ -18335,17 +18344,6 @@
   "deadline": "令和8年11月30日",
   "dept": "",
   "excerpt": "対象期間（令和7年(2025年)4月から令和8年(2026年)3月）に送迎車両として保有する台数とする。",
-  "pref": "熊本県",
-  "muni": "南阿蘇村"
- },
- {
-  "url": "https://www.vill.minamiaso.lg.jp/kiji0034562/index.html",
-  "title": "農業資材等物価高騰対策支援金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "対象条件 (1) 村に住所を有する農業者または村内に主たる事業所を置き農業を営む法人であること (2) 令和7年度分(法人であっては直近の事業年度。",
   "pref": "熊本県",
   "muni": "南阿蘇村"
  },
@@ -23373,6 +23371,17 @@
   "deadline": "",
   "dept": "担当部",
   "excerpt": "目的に様々な支援を行っています。",
+  "pref": "宮崎県",
+  "muni": "西都市"
+ },
+ {
+  "url": "https://www.city.saito.lg.jp/kenko_kyoiku/iryoseido/post_1286",
+  "title": "医療機関開設等支援事業補助金",
+  "max": 0,
+  "rate": "2分の1",
+  "deadline": "",
+  "dept": "担当部",
+  "excerpt": "目的として補助金の交付を行います。",
   "pref": "宮崎県",
   "muni": "西都市"
  },
