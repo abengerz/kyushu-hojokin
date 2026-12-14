@@ -2391,16 +2391,31 @@ def build_municipal():
         # 「ここには無い」で帰ってしまうため。上位に出ている他社はどこも
         # 市ページに県の制度を併載していた（2026-12-14 に八代市で実地確認）。
         ploc = [r for r in pref_recs(pref) if r["status"] == "open" and not r["nationwide"]]
+        # 県そのものが「自治体」として1件ずつ入っている（8県ぶん）。
+        # そこで name == pref になり、県名を前置すると「沖縄県沖縄県の…」になる。
+        # 加えてこの8ページは /pref/{県}/ と同じクエリを取り合っていた
+        # （沖縄で /pref/ 17.8位・/muni/ 21.8位、熊本で 10.9位・11.4位）。
+        # 見出しを「県が実施している制度」に寄せて、県ページと狙いを分ける。
+        is_pref = (name == pref)
+        disp = f"{pref}が実施している補助金・助成金一覧" if is_pref else f"{pref}{name}の補助金・助成金一覧"
         n_dated = len([m for m in ms if m["dl"]])
         faq = [
-            (f"{name}が独自に行っている補助金・助成金は何件ありますか？",
+            (f"{pref}が実施している補助金・助成金は何件ありますか？" if is_pref
+             else f"{name}が独自に行っている補助金・助成金は何件ありますか？",
              f"{TODAY_JP}時点で{len(ms)}件を{name}の公式サイトから集めています。"
              f"うち締切を読み取れたものが{n_dated}件、"
              f"締切の記載が見つからなかったものが{len(ms) - n_dated}件です。"),
-            (f"{pref}の補助金は{name}の事業者も使えますか？",
-             f"{pref}が地域を限定して公募している受付中の制度が{len(ploc)}件あります。"
-             f"{pref}内の事業者が対象なので、{name}の事業者も要件を満たせば申請できます。"
-             f"業種・規模・用途の条件は制度ごとに違うため、公式ページでご確認ください。"),
+            (f"国のjGrantsに載っている{pref}向けの制度もありますか？" if is_pref
+             else f"{pref}の補助金は{name}の事業者も使えますか？",
+             (f"{pref}が地域を限定して公募している受付中の制度が{len(ploc)}件あります。"
+              f"この一覧とは別に、国のオープンデータ（jGrants）から集めた分を"
+              f"{pref}のページにまとめています。") if is_pref
+             else ((f"{pref}が地域を限定して公募している受付中の制度が{len(ploc)}件あります。"
+                    f"{pref}内の事業者が対象なので、{name}の事業者も要件を満たせば申請できます。"
+                    f"業種・規模・用途の条件は制度ごとに違うため、公式ページでご確認ください。") if ploc
+                   else (f"いまは{pref}が地域を限定して公募している受付中の制度が見つかっていません。"
+                         f"全国公募の制度や、締切が読み取れていない制度は"
+                         f"{pref}のページにまとめています。"))),
             ("「締切未確認」と書かれているのはどういう意味ですか？",
              "自治体のページから申請の締切を読み取れなかった制度です。"
              "通年で受け付けている場合もあれば、単にページに書かれていないだけの場合もあり、"
@@ -2414,11 +2429,11 @@ def build_municipal():
             f'<div class="faq-q"><h3>{esc(q)}</h3><p>{esc(a)}</p></div>' for q, a in faq) + '</div>')
         pref_more = (f'<div style="margin-top:22px"><a class="more" href="{U("pref/" + pslug + "/")}">'
                      f'{pref}の補助金をすべて見る</a></div>')
-        secs = [("MUNICIPAL", f"{pref}{name}の補助金・助成金一覧",
+        secs = [("MUNICIPAL", disp,
                  f"{name}が単独で実施している事業者向けの支援を、公式サイトから {len(ms)} 件収集しました"
                  f"（{TODAY_JP}時点）。国のjGrantsには登録されていない制度が中心です。",
                  muni_rows(ms) + MUNI_NOTE, "h1")]
-        if ploc:
+        if ploc and not is_pref:
             secs.append(("PREFECTURE", f"{pref}の制度で、{name}の事業者も対象になるもの",
                          f"{pref}が地域を限定して公募している受付中の制度です。"
                          f"全国公募ではないぶん、競争相手が少ない傾向があります。",
@@ -2437,14 +2452,16 @@ def build_municipal():
                 f'<a href="{U("muni/")}">市区町村の独自制度</a><span>/</span>{name}</div></div>'
                 + sec_html + CTA)
         write(f"muni/{slug}/index.html", layout(
-            f"{pref}{name}の補助金・助成金一覧【{TODAY_MD}更新・{len(ms)}件】｜{SITE_NAME}",
-            f"{pref}{name}の事業者向け補助金・助成金。{name}が単独で実施している制度を{len(ms)}件、"
-            f"{pref}の制度で{name}の事業者も対象になるものを{len(ploc)}件掲載（{TODAY_MD}更新）。"
-            f"公式ページへのリンク・担当課・締切つき。",
+            f"{disp}【{TODAY_MD}更新・{len(ms)}件】｜{SITE_NAME}",
+            (f"{pref}が実施している事業者向けの補助金・助成金を{len(ms)}件掲載（{TODAY_MD}更新）。"
+             f"{pref}の公式サイトから集めた制度で、公式ページへのリンク・担当課・締切つき。") if is_pref
+            else (f"{pref}{name}の事業者向け補助金・助成金。{name}が単独で実施している制度を{len(ms)}件"
+                  + (f"、{pref}の制度で{name}の事業者も対象になるものを{len(ploc)}件" if ploc else "")
+                  + f"掲載（{TODAY_MD}更新）。公式ページへのリンク・担当課・締切つき。"),
             body, f"muni/{slug}/",
             schema=ld_list(crumbs_ld([("ホーム", U()), ("市区町村の独自制度", U("muni/")),
                                       (name, U("muni/" + slug + "/"))])
-                           + items_ld(f"{pref}{name}の補助金・助成金一覧",
+                           + items_ld(disp,
                                       [(m["title"], m["url"]) for m in ms])
                            + faq_ld(faq))))
         old = MUNI_SLUG_OLD[(pref, name)]
