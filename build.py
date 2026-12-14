@@ -165,7 +165,51 @@ P_SLUG = {p: slug(p) for p in PURPOSE_LIST}
 I_SLUG = {p: slug(p) for p in INDUSTRY_LIST}
 
 # ---- 自治体サイトから収集した市区町村・県の独自制度 ----
+# 自治体ページの本文から取った説明文には、サイトのナビゲーションが混ざっていることがある。
+# 「- 福岡県庁ホームページ ページの先頭です。 メニューを飛ばして本文へ 検索エリアへ…」のように、
+# 3,268件中324件でメニューが、295件でサイト名が本文として拾われていた。
+# 最初に出てきた目印の手前で切り、それでも短いもの・タイトルの言い換えでしかないものは出さない。
+_EX_JUNK = re.compile(
+    r"ページの先頭です|ここから本文|メニューを?飛ばして|検索エリアへ|サイトマップ"
+    r"|生成AI検索|現在位置|パンくず|このページに関するお問い合わせ|閲覧支援"
+    r"|文字サイズ|音声読み上げ|背景色|読み上げ|本文へ|分類\s*でさがす"
+    r"|エンターキーを押すと|ナビゲーション"
+    r"|\s?[-ー―｜|]\s?[^\s]{2,14}ホームページ")
+_EX_LABEL = re.compile(r"^(事業概要|制度概要|補助内容|支援内容|補助金額|概要|目的|趣旨|内容|対象)[\s：:]+")
+
+
+def _norm_ex(t):
+    return re.sub(r"[\s　【】（）()\[\]・、。,．.／/－-]", "", t)
+
+
+def _clean_excerpt(e, title):
+    e = (e or "").strip()
+    m = _EX_JUNK.search(e)
+    if m:
+        e = e[:m.start()].strip()
+    e = _EX_LABEL.sub("", e).strip(" 　・、,。-ー―｜|")
+    if len(e) < 14:
+        return ""
+    ne, nt = _norm_ex(e), _norm_ex(title)
+    # タイトルをなぞっただけの説明文は、読んでも情報が増えないので出さない。
+    if nt and (ne.startswith(nt) or ne in nt) and len(ne) < len(nt) + 12:
+        return ""
+    return e
+
+
 MUNI = _load("municipal.json", [])
+# 自治体ページから機械的に読み取った金額には、単位を落としたものが混じる。
+# 「延長おおむね30m以上」の30、「1,000万円」の1000 がそのまま補助上限になっていた。
+# 1万円未満の事業者向け補助金は実在しないので、読み取れなかったものとして扱う
+# （3,268件中125件、金額ありの8.7%）。データは消さず max を空にするだけ。
+_MAX_MIN = 10000
+_n_bad = 0
+for _m in MUNI:
+    if _m.get("max") and _m["max"] < _MAX_MIN:
+        _m["max_raw"] = _m["max"]
+        _m["max"] = 0
+        _n_bad += 1
+    _m["excerpt"] = _clean_excerpt(_m.get("excerpt"), _m["title"])
 for _m in MUNI:
     _m["dl"] = None
     if _m.get("deadline"):
@@ -191,6 +235,7 @@ for _m in MUNI:
     MUNI_BY_PREF[_m["pref"]].append(_m)
     MUNI_BY_CITY[(_m["pref"], _m["muni"])].append(_m)
 N_MUNI = len(MUNI)
+print(f"  金額の読み取りミスとして除外: {_n_bad}件（1万円未満）")
 N_MUNI_CITY = len(MUNI_BY_CITY)
 # 市区町村の制度は締切の記載がないページが多く、読み取れるのは4分の1ほど。
 # 「受付中」と書いてよいのは締切を読み取れて、まだ過ぎていないものだけ。
@@ -2315,6 +2360,32 @@ Apple カレンダー（macOS / iPhone）と Outlook では、購読時に
         body, "alerts/", data_js=True))
 
 # ================================================================ 市区町村の独自制度
+# 自治体の制度を用途で分けるためのキーワード。タイトルと説明文に当てる。
+# jGrants 側の PURPOSE_LIST とは名前の付け方が違うので、目的別ページへは
+# リンクしない（指す先が一致しないため）。ここでは絞り込みの手がかりとしてだけ使う。
+# 3,268件に当てて未分類は35%。当たらなかったものには何も付けない。
+MUNI_CAT = [
+    ("設備投資・施設整備", r"設備|機械|装置|施設整備|改修|整備事業|導入"),
+    ("販路拡大・展示会",   r"販路|展示会|商談|見本市|出展|マーケ|海外展開|輸出|越境"),
+    ("創業・起業",         r"創業|起業|開業|スタートアップ|新規就農|事業承継"),
+    ("雇用・人材育成",     r"雇用|人材|研修|資格|採用|就職|インターン|働き方|労働|賃金|処遇"),
+    ("省エネ・脱炭素",     r"省エネ|脱炭素|カーボン|再エネ|太陽光|電気自動車|EV|GX|環境"),
+    ("DX・IT導入",        r"DX|ＤＸ|デジタル|IT|ＩＴ|システム|ホームページ|キャッシュレス|AI"),
+    ("観光・イベント",     r"観光|イベント|祭|誘客|宿泊|MICE|コンベンション|合宿"),
+    ("農林水産業",         r"農|林|漁|畜産|水産|園芸|木材|森林"),
+    ("店舗・空き家活用",   r"空き家|空き店舗|商店街|店舗|出店|リフォーム|住宅"),
+    ("研究開発・新商品",   r"研究|開発|試作|特許|知財|新商品|ブランド"),
+    ("防災・災害対応",     r"防災|災害|復旧|被災|耐震|豪雨|地震"),
+    ("子育て・福祉・医療", r"子育|保育|福祉|介護|医療|障害|高齢"),
+]
+MUNI_CAT_RE = [(n, re.compile(p)) for n, p in MUNI_CAT]
+
+
+def muni_cats(m):
+    t = m["title"] + " " + (m.get("excerpt") or "")
+    return [n for n, p in MUNI_CAT_RE if p.search(t)]
+
+
 def muni_rows(ms, start=1):
     if not ms:
         return ('<div class="empty">この自治体の制度はまだ収集できていません。'
@@ -2341,9 +2412,13 @@ def muni_rows(ms, start=1):
             if left is not None and 0 <= left <= 60:
                 dl += f' <b>あと{left}日</b>'
             dl += '</div>'
+        # 説明文は自治体ページの本文から取った一文。3,268件すべてに入っているのに
+        # これまでどこにも出していなかった。制度名だけでは中身が分からないものが多く、
+        # 公式ページを開く前に判断できるようにする。
+        ex = f'<p class="ex">{esc(m["excerpt"])}</p>' if m.get("excerpt") else ""
         out.append(f'<a class="row" href="{esc(m["url"])}" target="_blank" rel="nofollow noopener">'
                    f'<div class="no">{i:03d}</div>'
-                   f'<div><h3>{esc(m["title"])}</h3><div class="meta">{tags}</div></div>'
+                   f'<div><h3>{esc(m["title"])}</h3>{ex}<div class="meta">{tags}</div></div>'
                    f'<div class="amt"><small>補助上限</small>'
                    f'<span style="font-size:{"19px" if m["max"] else "13px"}">{amt}</span>{rt}{dl}</div></a>')
     return '<div class="rows">' + "".join(out) + '</div>'
@@ -2399,17 +2474,79 @@ def build_municipal():
         is_pref = (name == pref)
         disp = f"{pref}が実施している補助金・助成金一覧" if is_pref else f"{pref}{name}の補助金・助成金一覧"
         n_dated = len([m for m in ms if m["dl"]])
+        # ここから下はすべて収集済みデータの集計。書き足した説明文は一つもない。
+        mcat = collections.Counter()
+        for _m in ms:
+            for _c in muni_cats(_m):
+                mcat[_c] += 1
+        depts = collections.Counter(_m["dept"] for _m in ms if _m.get("dept"))
+        amts = sorted(_m["max"] for _m in ms if _m.get("max"))
+        _nrate = len([_m for _m in ms if _m.get("rate")])
+        _who = "この県" if is_pref else f"{name}"
+        lead = (f"{_who}が単独で実施している事業者向けの支援を、公式サイトから {len(ms)} 件集めました"
+                f"（{TODAY_JP}時点）。国のjGrantsには登録されていない制度が中心です。")
+        if mcat:
+            _t = mcat.most_common(2)
+            lead += "内訳で多いのは" + "、".join(f"{n}（{c}件）" for n, c in _t) + "です。"
+        if amts:
+            lead += (f"補助上限を読み取れた{len(amts)}件は"
+                     + (f"{yen(amts[0])}から{yen(amts[-1])}まで幅があります。"
+                        if amts[0] != amts[-1] else f"いずれも{yen(amts[0])}です。"))
+        # 締切が1件も取れていない自治体は多い（市区町村ページの約半分）。
+        # そこで「0件」と書くより、取れなかったと言い切るほうが読んで分かる。
+        lead += (("いずれも公式ページから申請の締切を読み取れています。" if n_dated == len(ms)
+                  else f"締切を確認できたものが{n_dated}件、"
+                       f"ページに締切の記載が見つからなかったものが{len(ms) - n_dated}件でした。") if n_dated
+                 else "締切はどの制度も公式ページに記載が見つからず、未確認のままです。")
+
+        guide = ""
+        if mcat:
+            guide += ('<h3 class="blk-h">用途から見る</h3><div class="chips">' + "".join(
+                f'<span class="chip">{esc(n)}<b>{c}</b></span>' for n, c in mcat.most_common()) + '</div>')
+        if depts:
+            guide += ('<h3 class="blk-h">担当している課</h3>'
+                      f'<p class="blk-p">申請の受付や相談は{_who}の次の窓口が担当しています。'
+                      f'制度ごとに担当が違うため、問い合わせの前に公式ページで担当課をご確認ください。</p>'
+                      '<div class="chips">' + "".join(
+                          f'<span class="chip">{esc(n)}<b>{c}</b></span>'
+                          for n, c in depts.most_common()) + '</div>')
+        if amts:
+            _half = len(amts) // 2
+            _med = amts[_half] if len(amts) % 2 else (amts[_half - 1] + amts[_half]) // 2
+            # 1〜2件しか金額が取れていない自治体で中央値を名乗ると、
+            # 「中央値は2,000円、いちばん大きいもので2,000円」のような間の抜けた文になる。
+            if len(amts) < 3:
+                _amt_s = (f'金額を読み取れたのは{len(amts)}件で、'
+                          + "と".join(yen(a) for a in amts) + "です。")
+            elif yen(_med) == yen(amts[-1]):
+                # 件数はあっても金額がほぼ同じ自治体がある。
+                # そこで中央値と最大を並べると同じ数字を2回言うことになる。
+                _amt_s = f'金額を読み取れた{len(amts)}件は、いずれも{yen(amts[-1])}前後です。'
+            else:
+                _amt_s = (f'金額を読み取れた{len(amts)}件でみると、中央値は{yen(_med)}、'
+                          f'いちばん大きいもので{yen(amts[-1])}です。')
+            guide += ('<h3 class="blk-h">補助上限の目安</h3>'
+                      f'<p class="blk-p">{_amt_s}'
+                      + (f'残り{len(ms) - len(amts)}件は公式ページを開かないと金額が分かりません。'
+                         if len(amts) < len(ms) else '')
+                      # 補助率が1件も取れていない自治体でこの一文を出すと嘘になる。
+                      + (f'補助率を読み取れたものが{_nrate}件あります。'
+                         '自己負担がいくらになるかは制度ごとに違うので、公式ページでご確認ください。</p>'
+                         if _nrate else '自己負担の割合は公式ページでご確認ください。</p>'))
         faq = [
             (f"{pref}が実施している補助金・助成金は何件ありますか？" if is_pref
              else f"{name}が独自に行っている補助金・助成金は何件ありますか？",
              f"{TODAY_JP}時点で{len(ms)}件を{name}の公式サイトから集めています。"
-             f"うち締切を読み取れたものが{n_dated}件、"
-             f"締切の記載が見つからなかったものが{len(ms) - n_dated}件です。"),
+             + (("いずれも公式ページから申請の締切を読み取れています。" if n_dated == len(ms)
+                 else f"うち締切を読み取れたものが{n_dated}件、"
+                      f"締切の記載が見つからなかったものが{len(ms) - n_dated}件です。") if n_dated
+                else "いずれも公式ページに申請の締切が書かれておらず、締切は未確認です。")),
             (f"国のjGrantsに載っている{pref}向けの制度もありますか？" if is_pref
              else f"{pref}の補助金は{name}の事業者も使えますか？",
-             (f"{pref}が地域を限定して公募している受付中の制度が{len(ploc)}件あります。"
-              f"この一覧とは別に、国のオープンデータ（jGrants）から集めた分を"
-              f"{pref}のページにまとめています。") if is_pref
+             ((f"{pref}が地域を限定して公募している受付中の制度が{len(ploc)}件あります。"
+               if ploc else f"いまは{pref}が地域を限定して公募している受付中の制度が見つかっていません。")
+              + f"この一覧とは別に、国のオープンデータ（jGrants）から集めた分を"
+                f"{pref}のページにまとめています。") if is_pref
              else ((f"{pref}が地域を限定して公募している受付中の制度が{len(ploc)}件あります。"
                     f"{pref}内の事業者が対象なので、{name}の事業者も要件を満たせば申請できます。"
                     f"業種・規模・用途の条件は制度ごとに違うため、公式ページでご確認ください。") if ploc
@@ -2429,10 +2566,9 @@ def build_municipal():
             f'<div class="faq-q"><h3>{esc(q)}</h3><p>{esc(a)}</p></div>' for q, a in faq) + '</div>')
         pref_more = (f'<div style="margin-top:22px"><a class="more" href="{U("pref/" + pslug + "/")}">'
                      f'{pref}の補助金をすべて見る</a></div>')
-        secs = [("MUNICIPAL", disp,
-                 f"{name}が単独で実施している事業者向けの支援を、公式サイトから {len(ms)} 件収集しました"
-                 f"（{TODAY_JP}時点）。国のjGrantsには登録されていない制度が中心です。",
-                 muni_rows(ms) + MUNI_NOTE, "h1")]
+        secs = [("MUNICIPAL", disp, lead, muni_rows(ms) + MUNI_NOTE, "h1")]
+        if guide:
+            secs.append(("GUIDE", f"{name}の制度の内訳", "", guide, "h2"))
         if ploc and not is_pref:
             secs.append(("PREFECTURE", f"{pref}の制度で、{name}の事業者も対象になるもの",
                          f"{pref}が地域を限定して公募している受付中の制度です。"
