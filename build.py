@@ -471,10 +471,57 @@ def rows(rs, start=1):
     if not rs: return '<div class="empty">該当する制度は見つかりませんでした。</div>'
     return '<div class="rows">' + "".join(row(r,i) for i,r in enumerate(rs,start)) + '</div>'
 
-def sec_h(en, h2, p="", more=None):
+def sec_h(en, h2, p="", more=None, tag="h2"):
+    """セクションの見出し。tag="h1" でページの主見出しとしても使う。
+
+    市区町村ページには h1 がまったく無かった（276ページ全部）。
+    検索で competing しているページはどれも
+    「熊本県八代市の補助金・助成金・給付金一覧」のような h1 を持っていたので、
+    同じ見出しの役割をこのブロックに兼ねさせる。CSS は .sec-h h1 を h2 と同じ扱いにした。
+    """
     m = f'<a class="more" href="{more[1]}">{more[0]}</a>' if more else ""
-    return (f'<div class="sec-h"><div><span class="en">{en}</span><h2>{h2}</h2>'
+    return (f'<div class="sec-h"><div><span class="en">{en}</span><{tag}>{h2}</{tag}>'
             f'{f"<p>{p}</p>" if p else ""}</div>{m}</div>')
+
+# ---------------------------------------------------------------- 構造化データ
+# 市区町村・県ページには JSON-LD がまったく無かった。検索で上に出ているページは
+# どれも BreadcrumbList / ItemList / FAQPage を持っていたので、同じものを出す。
+# BASE_URL が空（ローカルビルド）のときは絶対URLを作れないので item を省く。
+
+def _abs(u):
+    return (BASE_URL + u) if BASE_URL else ""
+
+def crumbs_ld(pairs):
+    """[(名前, パス), ...] をパンくずの構造化データにする。"""
+    return [{"@context": "https://schema.org", "@type": "BreadcrumbList",
+             "itemListElement": [
+                 {"@type": "ListItem", "position": i, "name": nm,
+                  **({"item": _abs(u)} if BASE_URL else {})}
+                 for i, (nm, u) in enumerate(pairs, 1)]}]
+
+def items_ld(name, pairs, limit=50):
+    """[(制度名, URL), ...] を一覧の構造化データにする。URL は自治体の公式ページ。"""
+    if not pairs:
+        return []
+    return [{"@context": "https://schema.org", "@type": "ItemList", "name": name,
+             "numberOfItems": len(pairs),
+             "itemListElement": [
+                 {"@type": "ListItem", "position": i, "name": t,
+                  **({"url": u} if u else {})}
+                 for i, (t, u) in enumerate(pairs[:limit], 1)]}]
+
+def faq_ld(qa):
+    """[(質問, 回答), ...] を FAQPage にする。本文に出しているものと同じ文章を使う。"""
+    if not qa:
+        return []
+    return [{"@context": "https://schema.org", "@type": "FAQPage",
+             "mainEntity": [{"@type": "Question", "name": q,
+                             "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}]
+
+def ld_list(objs):
+    return "".join('<script type="application/ld+json">'
+                   + json.dumps(o, ensure_ascii=False) + '</script>' for o in objs)
+
 
 SEIKA = f"""<section class="seika"><div class="wrap">
   <div class="badge-row">
@@ -1020,7 +1067,11 @@ def build_prefs():
             f"{n}の補助金・助成金一覧【{TODAY_MD}更新・掲載{len(op) + _mn:,}件】｜{SITE_NAME}",
             f"{n}の事業者向け補助金・助成金を{len(op) + _mn:,}件掲載（{TODAY_MD}更新）。"
             f"市区町村の独自制度{_mn:,}件を含む全{len(rs) + _mn:,}件を掲載。{d}",
-            body, f"pref/{s}/"))
+            body, f"pref/{s}/",
+            schema=ld_list(crumbs_ld([("ホーム", U()), ("県から探す", U()), (n, U("pref/" + s + "/"))])
+                           + items_ld(f"{n}の補助金・助成金一覧",
+                                      [(r["title"], BASE_URL + U("subsidy/" + r["id"] + "/") if BASE_URL else "")
+                                       for r in local[:50]]))))
 
 # ---------------------------------------------------------------- 目的/業種
 def build_taxonomy():
@@ -2313,9 +2364,9 @@ def build_municipal():
     body = (f'<div class="wrap"><div class="crumbs"><a href="{U()}">ホーム</a><span>/</span>'
             f'市区町村の独自制度</div></div>'
             f'<section><div class="wrap">'
-            + sec_h("MUNICIPAL", "市区町村・県の独自制度",
+            + sec_h("MUNICIPAL", "九州・沖縄の市区町村が独自に出している補助金・助成金一覧",
                     f"国のオープンデータ（jGrants）には登録されない、自治体が単独で行っている支援です。"
-                    f"九州・沖縄の {N_MUNI_CITY} 自治体から {N_MUNI:,} 件を収集しました。"f"うち締切を確認できた受付中が {N_MUNI_OPEN:,} 件、残り {N_MUNI_UNDATED:,} 件は"f"自治体のページに締切の記載がない「締切未確認」です（{TODAY_JP}時点）。")
+                    f"九州・沖縄の {N_MUNI_CITY} 自治体から {N_MUNI:,} 件を収集しました。"f"うち締切を確認できた受付中が {N_MUNI_OPEN:,} 件、残り {N_MUNI_UNDATED:,} 件は"f"自治体のページに締切の記載がない「締切未確認」です（{TODAY_JP}時点）。", tag="h1")
             + cards(items, "c4") + MUNI_NOTE + '</div></section>'
             f'<section class="alt"><div class="wrap">'
             + sec_h("ALL", "収集した制度（締切が近い順）") + muni_rows(MUNI[:40])
@@ -2334,25 +2385,68 @@ def build_municipal():
             f'href="{U("muni/" + MUNI_SLUG[(p2, m2)] + "/")}">{m2}</a>'
             for (p2, m2), _ in cities if p2 == pref and m2 != name)
         jg = [r for r in RECS if r["status"] == "open" and name in (r["title"] + r["area_detail"])]
+        # 県が地域を限定して公募している受付中の制度。全国公募を外してあるので、
+        # 「県内の事業者が対象」と言い切れるものだけが残る。これを市ページにも置く。
+        # 市の独自制度だけだと件数が少なく（中央値で数件）、探しに来た人が
+        # 「ここには無い」で帰ってしまうため。上位に出ている他社はどこも
+        # 市ページに県の制度を併載していた（2026-12-14 に八代市で実地確認）。
+        ploc = [r for r in pref_recs(pref) if r["status"] == "open" and not r["nationwide"]]
+        n_dated = len([m for m in ms if m["dl"]])
+        faq = [
+            (f"{name}が独自に行っている補助金・助成金は何件ありますか？",
+             f"{TODAY_JP}時点で{len(ms)}件を{name}の公式サイトから集めています。"
+             f"うち締切を読み取れたものが{n_dated}件、"
+             f"締切の記載が見つからなかったものが{len(ms) - n_dated}件です。"),
+            (f"{pref}の補助金は{name}の事業者も使えますか？",
+             f"{pref}が地域を限定して公募している受付中の制度が{len(ploc)}件あります。"
+             f"{pref}内の事業者が対象なので、{name}の事業者も要件を満たせば申請できます。"
+             f"業種・規模・用途の条件は制度ごとに違うため、公式ページでご確認ください。"),
+            ("「締切未確認」と書かれているのはどういう意味ですか？",
+             "自治体のページから申請の締切を読み取れなかった制度です。"
+             "通年で受け付けている場合もあれば、単にページに書かれていないだけの場合もあり、"
+             "どちらとも判断できないため、締切を確認できた「受付中」とは分けて表示しています。"),
+            ("この一覧はいつの情報ですか？",
+             f"{TODAY_JP}に更新しました。週に1回、各自治体の公式サイトを巡回して更新しています。"
+             "金額・補助率・締切はページ本文から機械的に読み取っているため、"
+             "申請の前にかならず公式ページと担当課でご確認ください。"),
+        ]
+        faq_html = ('<div class="faq">' + "".join(
+            f'<div class="faq-q"><h3>{esc(q)}</h3><p>{esc(a)}</p></div>' for q, a in faq) + '</div>')
+        pref_more = (f'<div style="margin-top:22px"><a class="more" href="{U("pref/" + pslug + "/")}">'
+                     f'{pref}の補助金をすべて見る</a></div>')
+        secs = [("MUNICIPAL", f"{pref}{name}の補助金・助成金一覧",
+                 f"{name}が単独で実施している事業者向けの支援を、公式サイトから {len(ms)} 件収集しました"
+                 f"（{TODAY_JP}時点）。国のjGrantsには登録されていない制度が中心です。",
+                 muni_rows(ms) + MUNI_NOTE, "h1")]
+        if ploc:
+            secs.append(("PREFECTURE", f"{pref}の制度で、{name}の事業者も対象になるもの",
+                         f"{pref}が地域を限定して公募している受付中の制度です。"
+                         f"全国公募ではないぶん、競争相手が少ない傾向があります。",
+                         rows(ploc[:20]) + pref_more, "h2"))
+        if jg:
+            secs.append(("JGRANTS", f"{name}が対象の、国のオープンデータ掲載制度", "",
+                         rows(jg[:10]), "h2"))
+        secs.append(("FAQ", f"{name}の補助金について、よくある質問", "", faq_html, "h2"))
+        secs.append(("NEARBY", f"{pref}のほかの自治体", "", (others or "—") + pref_more, "h2"))
+        sec_html = ""
+        for _i, (_en, _h, _p, _c, _tag) in enumerate(secs):
+            _cls = ' class="alt"' if _i % 2 else ''
+            sec_html += (f'<section{_cls}><div class="wrap">'
+                         + sec_h(_en, _h, _p, tag=_tag) + _c + '</div></section>')
         body = (f'<div class="wrap"><div class="crumbs"><a href="{U()}">ホーム</a><span>/</span>'
                 f'<a href="{U("muni/")}">市区町村の独自制度</a><span>/</span>{name}</div></div>'
-                f'<section><div class="wrap">'
-                + sec_h("MUNICIPAL", name + "の独自補助金・助成金",
-                        f"{name}が単独で実施している事業者向けの支援を、公式サイトから {len(ms)} 件収集しました"
-                        f"（{TODAY_JP}時点）。国のjGrantsには登録されていない制度が中心です。")
-                + muni_rows(ms) + MUNI_NOTE + '</div></section>'
-                + (f'<section class="alt"><div class="wrap">'
-                   + sec_h("JGRANTS", f"{name}が対象の、国のオープンデータ掲載制度")
-                   + rows(jg[:10]) + '</div></section>' if jg else "")
-                + ('<section><div class="wrap">' if jg else '<section class="alt"><div class="wrap">')
-                + sec_h("NEARBY", f"{pref}のほかの自治体") + (others or "—")
-                + f'<div style="margin-top:22px"><a class="more" href="{U("pref/" + pslug + "/")}">'
-                  f'{pref}の補助金をすべて見る</a></div></div></section>' + CTA)
+                + sec_html + CTA)
         write(f"muni/{slug}/index.html", layout(
-            f"{name}の補助金・助成金一覧【{TODAY_MD}更新・{len(ms)}件】｜{SITE_NAME}",
-            f"{name}の事業者向け補助金・助成金を{len(ms)}件掲載（{TODAY_MD}更新）。"
-            f"{name}が単独で実施している制度で、公式ページへのリンク・担当課・締切つき。",
-            body, f"muni/{slug}/"))
+            f"{pref}{name}の補助金・助成金一覧【{TODAY_MD}更新・{len(ms)}件】｜{SITE_NAME}",
+            f"{pref}{name}の事業者向け補助金・助成金。{name}が単独で実施している制度を{len(ms)}件、"
+            f"{pref}の制度で{name}の事業者も対象になるものを{len(ploc)}件掲載（{TODAY_MD}更新）。"
+            f"公式ページへのリンク・担当課・締切つき。",
+            body, f"muni/{slug}/",
+            schema=ld_list(crumbs_ld([("ホーム", U()), ("市区町村の独自制度", U("muni/")),
+                                      (name, U("muni/" + slug + "/"))])
+                           + items_ld(f"{pref}{name}の補助金・助成金一覧",
+                                      [(m["title"], m["url"]) for m in ms])
+                           + faq_ld(faq))))
         old = MUNI_SLUG_OLD[(pref, name)]
         if old != slug:
             write(f"muni/{old}/index.html", redirect_stub(f"muni/{slug}/", name))

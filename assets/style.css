@@ -121,7 +121,7 @@ section{padding:84px 0}
 section.alt{background:var(--paper-2)}
 .sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:40px;flex-wrap:wrap}
 .sec-h .en{font-size:11.5px;letter-spacing:.24em;color:var(--ai);font-weight:700;display:block;margin-bottom:14px}
-.sec-h h2{font-family:var(--serif);font-weight:800;font-size:clamp(24px,3vw,36px);margin:0;
+.sec-h h1,.sec-h h2{font-family:var(--serif);font-weight:800;font-size:clamp(24px,3vw,36px);margin:0;
   letter-spacing:-.01em;line-height:1.34}
 .sec-h p{margin:14px 0 0;color:var(--ink-55);font-size:14.5px;max-width:46em}
 .more{font-size:13.5px;font-weight:700;white-space:nowrap;color:var(--ink);display:inline-flex;align-items:center;gap:9px}
@@ -590,3 +590,9 @@ footer.site .cp{padding-top:24px;font-size:11.5px;color:rgba(255,255,255,.38);di
 .btn-line{background:#06C755;border-color:#06C755;color:#fff}
 .btn-line:hover{background:#05b34c;border-color:#05b34c}
 .linecta-min{margin:16px 0 0;font-size:14px}
+
+/* 市区町村ページのよくある質問 */
+.faq{border-top:1px solid var(--rule)}
+.faq-q{border-bottom:1px solid var(--rule);padding:22px 0}
+.faq-q h3{font-family:var(--serif);font-size:17px;font-weight:700;margin:0 0 10px;line-height:1.6}
+.faq-q p{margin:0;color:var(--ink-70);font-size:14.5px;line-height:1.95}
