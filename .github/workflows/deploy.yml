@@ -30,6 +30,13 @@ jobs:
         run: |
           python -m pip install --quiet --upgrade pip
           python -m pip install --quiet pillow
+          # ランナーに入っている Microsoft の apt リポジトリが 403 を返して
+          # apt-get update ごと落ちることがある（2026-12-14 のスケジュール実行が
+          # これで失敗した: packages.microsoft.com/ubuntu/26.04/prod → 403 Forbidden）。
+          # fonts-noto-cjk は Ubuntu 本家のアーカイブにあるので、
+          # 使わないリポジトリは外してから update する。
+          sudo rm -f /etc/apt/sources.list.d/microsoft*.list \
+                     /etc/apt/sources.list.d/microsoft*.sources || true
           sudo apt-get update -qq
           sudo apt-get install -y -qq fonts-noto-cjk
 
