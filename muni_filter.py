@@ -193,6 +193,36 @@ def _same_title(title):
     return re.sub(r"[！!　\s]+", "", title or "")
 
 
+# 全角の数字と「元」を半角に直すための対応表
+_KANSUJI = {"０": "0", "１": "1", "２": "2", "３": "3", "４": "4",
+            "５": "5", "６": "6", "７": "7", "８": "8", "９": "9", "元": "1"}
+
+
+def _fiscal_year(title):
+    """題名から年度を西暦で取り出す。取れなければ None。
+    令和1年度 = 2019年度、平成31年度 = 2019年度。"""
+    t = title or ""
+    for pat, base in ((r"令和([0-9０-９元]+)年", 2018), (r"平成([0-9０-９元]+)年", 1988)):
+        m = re.search(pat, t)
+        if m:
+            n = "".join(_KANSUJI.get(c, c) for c in m.group(1))
+            return base + int(n) if n.isdigit() else None
+    m = re.search(r"(20[0-9][0-9])年", t)
+    return int(m.group(1)) if m else None
+
+
+def _same_program(title):
+    """年度と括弧書きを取り除いて、同じ制度かどうかを比べる。
+    「令和7年度西都市親元就農等支援事業」と「令和8年度西都市親元就農等支援事業」
+    を同じ制度として扱うため。括弧も落とすので、福岡市「令和8年度 映像を通じた
+    誘客促進事業補助金（第一期）」と「（第二期）」も同じ組になるが、
+    年度が同じものは落とさないので両方残る。"""
+    t = re.sub(r"[！!　\s]+", "", title or "")
+    t = re.sub(r"[（(].*?[)）]", "", t)
+    return re.sub(r"令和[0-9０-９元]+年度?|平成[0-9０-９元]+年度?|20[0-9][0-9]年度?",
+                  "", t)
+
+
 def drop_duplicates(records):
     """同じ制度が二重に入っているものを落とす。(残すもの, 落とすもの)。
 
@@ -200,6 +230,11 @@ def drop_duplicates(records):
       1. URLが同じページ（httpとhttps、末尾スラッシュの違いだけ）
       2. 同じ自治体・同じ題名で、URLに年が入っていて年が違うもの
          → 新しい年のほうを残す
+      3. 同じ自治体・同じ制度で、題名の年度が違うもの
+         → いちばん新しい年度だけ残す（宮國さん決裁 2026-12-16「案A」）
+         霧島市「市民活動支援事業」が令和3〜8年度の6件、東峰村
+         「補助金を上手に活用しましょう」が令和3〜8年度の6件入っていた。
+         同じ組の中だけで比べるので、年度が1件しかない制度は何も起きない。
 
     記事IDだけが違うもの（水俣市「企画旅行等誘致推進助成金」の
     kiji0033415 と kiji0031146 など）は、どちらが現役か分からないので
@@ -238,6 +273,24 @@ def drop_duplicates(records):
             continue
         years = [y.group(1) for y in years]
         if len(set(years)) < 2:
+            continue
+        newest = max(years)
+        for r, y in zip(group, years):
+            if y != newest:
+                stale.add(id(r))
+
+    by_program = {}
+    for r in keep:
+        if id(r) in stale:
+            continue
+        k = (r.get("pref"), r.get("muni"), _same_program(r.get("title")))
+        by_program.setdefault(k, []).append(r)
+
+    for group in by_program.values():
+        if len(group) < 2:
+            continue
+        years = [_fiscal_year(r.get("title")) for r in group]
+        if not all(years) or len(set(years)) < 2:
             continue
         newest = max(years)
         for r, y in zip(group, years):
