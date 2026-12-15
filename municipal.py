@@ -317,6 +317,12 @@ def _amount_ok(t, m, keyword_first):
     if A_UNIT.search(t[max(0, m.start(1) - 14):m.start(1)]):
         return False
     if A_AFTER_BAD.search(t[m.end():m.end() + 6]):
+        # ただし「30万円を超える場合は、30万円」は上限の言い方。
+        # 同じ金額がすぐ後ろにもう一度出てくるなら、条件ではなく上限と見る。
+        # 熊本市「市の助成額が30万円を超える場合は、30万円」を落としていた。
+        same = (m.group(1) or "") + (m.group(2) or "")
+        if same and same in t[m.end():m.end() + 30]:
+            return True
         return False
     return True
 
@@ -448,7 +454,11 @@ NAV_WORD = re.compile(
     r"所在地\s*[:：]|法人番号|代表番号|"
     r"Copyright|All\s*Rights|&copy;|〒[0-9０-９]|"
     r"Adobe|PDF[^。]{0,8}(?:閲覧|表示|必要)|ダウンロード[^。]{0,4}必要|"
-    r"ブラウザ|JavaScript|Cookie|クッキー")
+    r"ブラウザ|JavaScript|Cookie|クッキー",
+    # ⚠️ 大文字小文字を区別すると取りこぼす。沖縄県のページは
+    #    「当ホームページではjavascriptを使用しています。」と小文字で書いており、
+    #    これが58件そのまま説明文になっていた（2026-12-16の巡回で判明）。
+    re.I)
 
 # 残ってしまったナビの切れ端を落とすための目印。ここから後ろは捨てる。
 EX_JUNK = re.compile(
