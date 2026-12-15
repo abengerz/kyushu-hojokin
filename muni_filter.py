@@ -172,9 +172,90 @@ def is_business(title):
     return True
 
 
+# 記事のURLに入っている年（宮崎県のプレスリリース /press/2025/06/… など）
+_URL_YEAR = re.compile(r"/(20\d\d)/")
+
+
+def _same_page(url):
+    """http と https、末尾スラッシュの有無だけが違うURLを同じものとして扱う。
+    国頭村「新型コロナウイルス感染症対策支援金事業について（第2回）」が
+    http版とhttps版の2件、長洲町「パパの育児休業を応援します〜」が
+    末尾スラッシュの有無で2件入っていた。どちらも同じページ。"""
+    u = (url or "").strip()
+    if u.startswith("http://"):
+        u = "https://" + u[len("http://"):]
+    return u.rstrip("/")
+
+
+def _same_title(title):
+    """感嘆符や空白の違いを無視して題名を比べる。
+    宮崎県の植樹が「提供します！！」と「提供します！」で別物になっていた。"""
+    return re.sub(r"[！!　\s]+", "", title or "")
+
+
+def drop_duplicates(records):
+    """同じ制度が二重に入っているものを落とす。(残すもの, 落とすもの)。
+
+    2通りだけを見る。どちらも「どちらが新しいか」が機械的に分かる場合に限る。
+      1. URLが同じページ（httpとhttps、末尾スラッシュの違いだけ）
+      2. 同じ自治体・同じ題名で、URLに年が入っていて年が違うもの
+         → 新しい年のほうを残す
+
+    記事IDだけが違うもの（水俣市「企画旅行等誘致推進助成金」の
+    kiji0033415 と kiji0031146 など）は、どちらが現役か分からないので
+    触らない。年度が題名に入っているもの（令和7年度/令和8年度）も、
+    古い年度がまだ募集中のことがあるので触らない。
+    """
+    keep, drop, seen = [], [], {}
+    for r in records:
+        k = (r.get("pref"), r.get("muni"), _same_page(r.get("url")))
+        if k not in seen:
+            seen[k] = len(keep)
+            keep.append(r)
+            continue
+        # 同じページが2件。https のほうを残す（国頭村は http 版と https 版が
+        # 両方入っていた）。どちらも同じなら先に見たほうを残す。
+        cur = keep[seen[k]]
+        new_is_https = (r.get("url") or "").startswith("https://")
+        cur_is_https = (cur.get("url") or "").startswith("https://")
+        if new_is_https and not cur_is_https:
+            keep[seen[k]] = r
+            drop.append(cur)
+        else:
+            drop.append(r)
+
+    by_title = {}
+    for r in keep:
+        k = (r.get("pref"), r.get("muni"), _same_title(r.get("title")))
+        by_title.setdefault(k, []).append(r)
+
+    stale = set()
+    for group in by_title.values():
+        if len(group) < 2:
+            continue
+        years = [_URL_YEAR.search(r.get("url") or "") for r in group]
+        if not all(years):
+            continue
+        years = [y.group(1) for y in years]
+        if len(set(years)) < 2:
+            continue
+        newest = max(years)
+        for r, y in zip(group, years):
+            if y != newest:
+                stale.add(id(r))
+
+    if stale:
+        keep, moved = [r for r in keep if id(r) not in stale], [
+            r for r in keep if id(r) in stale]
+        drop.extend(moved)
+    return keep, drop
+
+
 def split(records):
     """(残すもの, 落とすもの) に分ける。"""
     keep, drop = [], []
     for r in records:
         (keep if is_business(r.get("title", "")) else drop).append(r)
+    keep, dup = drop_duplicates(keep)
+    drop.extend(dup)
     return keep, drop
