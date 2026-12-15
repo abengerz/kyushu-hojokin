@@ -1130,9 +1130,14 @@ def build_prefs():
         # タイトルに国・県の分だけを書くと、実際より小さい数字を名乗ることになる。
         _mn = len(mlist)
         write(f"pref/{s}/index.html", layout(
-            f"{n}の補助金・助成金一覧【{TODAY_MD}更新・掲載{len(op) + _mn:,}件】｜{SITE_NAME}",
-            f"{n}の事業者向け補助金・助成金を{len(op) + _mn:,}件掲載（{TODAY_MD}更新）。"
-            f"市区町村の独自制度{_mn:,}件を含む全{len(rs) + _mn:,}件を掲載。{d}",
+            # 市区町村ページと同じ理由で直した（2026-12-16）。
+            # /pref/kumamoto/ は 125表示・クリック1・CTR 0.8%・平均10.9位。
+            # 説明文の頭が題名の繰り返しだったので、他所に無いもの
+            # （市区町村の独自制度を自前で集めている点）を先に出す。
+            f"{n}の補助金・助成金一覧【事業者向け{len(op) + _mn:,}件・{TODAY_MD}更新】｜{SITE_NAME}",
+            f"国の検索サイトに出てこない{n}と市区町村の独自制度{_mn:,}件を、"
+            f"公式サイトから集めています。全{len(rs) + _mn:,}件を締切・補助上限つきで"
+            f"{TODAY_MD}に更新。{d}",
             body, f"pref/{s}/",
             schema=ld_list(crumbs_ld([("ホーム", U()), ("県から探す", U()), (n, U("pref/" + s + "/"))])
                            + items_ld(f"{n}の補助金・助成金一覧",
@@ -2635,18 +2640,44 @@ def build_municipal():
         body = (f'<div class="wrap"><div class="crumbs"><a href="{U()}">ホーム</a><span>/</span>'
                 f'<a href="{U("muni/")}">市区町村の独自制度</a><span>/</span>{name}</div></div>'
                 + sec_html + CTA)
+        # 検索での見え方（2026-12-16 に Search Console の実データを見て直した）。
+        #   /muni/yatsushiro-shi/  259表示 / クリック2 / CTR 0.8% / 平均 8.1位
+        #   /muni/kumamoto-shi/    187表示 / クリック1 / CTR 0.5% / 平均 9.4位
+        #   /muni/karatsu-shi/     175表示 / クリック1 / CTR 0.6% / 平均 9.5位
+        # 8〜9位なら2〜3%は出るところなので、順位ではなく見出しの問題。
+        #
+        # (1) 県名から始めていた（「熊本県八代市の…」）。検索されているのは
+        #     「八代市 補助金一覧」なので、一致する語が4文字あとに来ていた。
+        #     市区町村名を先頭に出す。
+        # (2) 題名に「事業者向け」を入れる。表示の半分近くが住民向けの
+        #     給付金クエリ（「八代市 給付金 10万円」36表示ほか多数）で、
+        #     うちは給付金を扱わない。開く前に分かるようにする。
+        # (3) 説明文の頭が題名の言い換えだった。スマホではそこしか出ないので、
+        #     件数・補助上限の幅という、開く前に効く事実に差し替える。
+        _amt_s = ""
+        if len(amts) >= 2 and yen(amts[0]) != yen(amts[-1]):
+            _amt_s = f"補助上限{yen(amts[0])}〜{yen(amts[-1])}"
+        elif amts:
+            _amt_s = f"補助上限{yen(amts[0])}"
+        # 題名だけは県名を外して市区町村名から始める。見出し（disp）は
+        # 「熊本県八代市の…」のままでよいが、検索結果では一致語が先頭に
+        # 来るかどうかで見え方が変わる。九州沖縄に同名の自治体は無いので、
+        # 県名が無くても取り違えは起きない（data/municipalities.json で確認）。
+        _tdisp = disp if is_pref else f"{name}の補助金・助成金一覧"
         write(f"muni/{slug}/index.html", layout(
-            (f"{disp}【{TODAY_MD}更新・{len(ms)}件】｜{SITE_NAME}" if ms
-             else f"{disp}【{TODAY_MD}更新】｜{SITE_NAME}"),
+            (f"{_tdisp}【事業者向け{len(ms)}件・{TODAY_MD}更新】｜{SITE_NAME}" if ms
+             else f"{_tdisp}【{TODAY_MD}更新】｜{SITE_NAME}"),
             (f"{pref}{name}が単独で実施している事業者向けの補助金・助成金は、"
              f"{TODAY_MD}時点では見つかっていません。"
              + (f"{pref}の制度で{name}の事業者も対象になるものを{len(ploc)}件掲載しています。"
                 if ploc else f"{pref}の制度は{pref}のページにまとめています。")) if not ms
             else (f"{pref}が実施している事業者向けの補助金・助成金を{len(ms)}件掲載（{TODAY_MD}更新）。"
                   f"{pref}の公式サイトから集めた制度で、公式ページへのリンク・担当課・締切つき。") if is_pref
-            else (f"{pref}{name}の事業者向け補助金・助成金。{name}が単独で実施している制度を{len(ms)}件"
-                  + (f"、{pref}の制度で{name}の事業者も対象になるものを{len(ploc)}件" if ploc else "")
-                  + f"掲載（{TODAY_MD}更新）。公式ページへのリンク・担当課・締切つき。"),
+            else (f"{name}が単独で実施している事業者向けの制度{len(ms)}件"
+                  + (f"（{_amt_s}）" if _amt_s else "")
+                  + (f"と、{pref}の制度で{name}の事業者も対象になるもの{len(ploc)}件"
+                     if ploc else "")
+                  + f"をまとめています。締切・担当課・公式ページつき、{TODAY_MD}更新。"),
             body, f"muni/{slug}/",
             schema=ld_list(crumbs_ld([("ホーム", U()), ("市区町村の独自制度", U("muni/")),
                                       (name, U("muni/" + slug + "/"))])
