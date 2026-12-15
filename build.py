@@ -231,6 +231,24 @@ MUNI = [m for m in MUNI if m["status"] != "closed"]
 MUNI.sort(key=lambda m: (m["dl"] or datetime.date(2099, 1, 1), -(m["max"] or 0)))
 MUNI_BY_PREF = collections.defaultdict(list)
 MUNI_BY_CITY = collections.defaultdict(list)
+# 巡回している自治体は、載せる制度が0件でもページを作る。
+#
+# ⚠️ 2026-12-15、muni_filter に住民向けの語を足したところ、国頭村（10件→0件）と
+#    与論町（1件→0件）がページごと消え、/muni/kunigami-son/ が404になった。
+#    MUNI_BY_CITY を「掲載できる制度があった自治体」から作っていたため。
+#    一度出したURLが404になるとインデックスも被リンクも失うので、
+#    巡回対象の原本（data/municipalities.json）を先に入れておき、
+#    制度が0件の自治体も空のまま残す。0件ページには県の地域限定制度と
+#    近隣自治体へのリンクが載るので、中身が空になるわけではない。
+#    原本は Wikidata 由来で、合併して無くなった自治体も混じっている
+#    （熊本県植木町は2010年に熊本市へ、田底村はそれ以前に合併）。
+#    この2件だけ公式サイトのURLが空なので、サイトを持つものだけを対象にする。
+#    こちらで「どれが消滅したか」を判断せずに済む。
+_mf0 = os.path.join(ROOT, "data", "municipalities.json")
+if os.path.exists(_mf0):
+    for _r0 in json.load(open(_mf0, encoding="utf-8")):
+        if _r0.get("site"):
+            MUNI_BY_CITY[(_r0["pref"], _r0["muni"])]
 for _m in MUNI:
     MUNI_BY_PREF[_m["pref"]].append(_m)
     MUNI_BY_CITY[(_m["pref"], _m["muni"])].append(_m)
@@ -270,10 +288,13 @@ _sf = os.path.join(ROOT, "data", "muni_slug.json")
 MUNI_ROMAJI = json.load(open(_sf, encoding="utf-8")) if os.path.exists(_sf) else {}
 
 _MCODE = {}
+_MSITE = {}
 _mf = os.path.join(ROOT, "data", "municipalities.json")
 if os.path.exists(_mf):
     for _r in json.load(open(_mf, encoding="utf-8")):
         _MCODE[(_r["pref"], _r["muni"])] = _r["code"]
+        if _r.get("site"):
+            _MSITE[(_r["pref"], _r["muni"])] = _r["site"]
 # ローマ字を用意している主要自治体はそれを、残りは団体コードを使う（URLの安定性を優先）
 def _code_slug(k):
     return "m" + _MCODE[k] if k in _MCODE else slug(k[0] + k[1])
@@ -2483,21 +2504,34 @@ def build_municipal():
         amts = sorted(_m["max"] for _m in ms if _m.get("max"))
         _nrate = len([_m for _m in ms if _m.get("rate")])
         _who = "この県" if is_pref else f"{name}"
-        lead = (f"{_who}が単独で実施している事業者向けの支援を、公式サイトから {len(ms)} 件集めました"
-                f"（{TODAY_JP}時点）。国のjGrantsには登録されていない制度が中心です。")
-        if mcat:
+        # 制度が0件の自治体（巡回はしているが、載せられるものが無い）。
+        # 「0件集めました」「いずれも締切が未確認です」と書くと意味が通らないので、
+        # 見つかっていないことをそのまま書き、県の制度へ案内する。
+        if not ms:
+            lead = (f"{_who}が単独で実施している事業者向けの補助金・助成金は、"
+                    f"{TODAY_JP}時点では公式サイトから見つかっていません。"
+                    f"週に1回巡回しているので、新しく公開されればここに載ります。")
+            if ploc and not is_pref:
+                lead += (f"{pref}が地域を限定して公募している制度が{len(ploc)}件あり、"
+                         f"{name}の事業者も対象になります。下にまとめています。")
+        else:
+            lead = (f"{_who}が単独で実施している事業者向けの支援を、公式サイトから {len(ms)} 件集めました"
+                    f"（{TODAY_JP}時点）。国のjGrantsには登録されていない制度が中心です。")
+        if ms and mcat:
             _t = mcat.most_common(2)
             lead += "内訳で多いのは" + "、".join(f"{n}（{c}件）" for n, c in _t) + "です。"
-        if amts:
+        if ms and amts:
             lead += (f"補助上限を読み取れた{len(amts)}件は"
                      + (f"{yen(amts[0])}から{yen(amts[-1])}まで幅があります。"
                         if amts[0] != amts[-1] else f"いずれも{yen(amts[0])}です。"))
         # 締切が1件も取れていない自治体は多い（市区町村ページの約半分）。
         # そこで「0件」と書くより、取れなかったと言い切るほうが読んで分かる。
-        lead += (("いずれも公式ページから申請の締切を読み取れています。" if n_dated == len(ms)
-                  else f"締切を確認できたものが{n_dated}件、"
-                       f"ページに締切の記載が見つからなかったものが{len(ms) - n_dated}件でした。") if n_dated
-                 else "締切はどの制度も公式ページに記載が見つからず、未確認のままです。")
+        if ms:
+            lead += (("いずれも公式ページから申請の締切を読み取れています。" if n_dated == len(ms)
+                      else f"締切を確認できたものが{n_dated}件、"
+                           f"ページに締切の記載が見つからなかったものが{len(ms) - n_dated}件でした。")
+                     if n_dated
+                     else "締切はどの制度も公式ページに記載が見つからず、未確認のままです。")
 
         guide = ""
         if mcat:
@@ -2536,6 +2570,8 @@ def build_municipal():
         faq = [
             (f"{pref}が実施している補助金・助成金は何件ありますか？" if is_pref
              else f"{name}が独自に行っている補助金・助成金は何件ありますか？",
+             (f"{TODAY_JP}時点では見つかっていません。週に1回、{name}の公式サイトを"
+              f"巡回しているので、新しく公開されれば反映されます。") if not ms else
              f"{TODAY_JP}時点で{len(ms)}件を{name}の公式サイトから集めています。"
              + (("いずれも公式ページから申請の締切を読み取れています。" if n_dated == len(ms)
                  else f"うち締切を読み取れたものが{n_dated}件、"
@@ -2566,7 +2602,19 @@ def build_municipal():
             f'<div class="faq-q"><h3>{esc(q)}</h3><p>{esc(a)}</p></div>' for q, a in faq) + '</div>')
         pref_more = (f'<div style="margin-top:22px"><a class="more" href="{U("pref/" + pslug + "/")}">'
                      f'{pref}の補助金をすべて見る</a></div>')
-        secs = [("MUNICIPAL", disp, lead, muni_rows(ms) + MUNI_NOTE, "h1")]
+        if ms:
+            _main = muni_rows(ms) + MUNI_NOTE
+        else:
+            _site = _MSITE.get((pref, name))
+            _main = ('<div class="empty">'
+                     f'{TODAY_JP}時点で、{name}が単独で実施している事業者向けの制度は'
+                     '見つかっていません。国・県の制度は下にまとめています。'
+                     + (f'<div style="margin-top:16px">'
+                        f'<a class="more" href="{esc(_site)}" target="_blank" '
+                        f'rel="nofollow noopener">{name}の公式サイトを見る</a></div>'
+                        if _site else '')
+                     + '</div>')
+        secs = [("MUNICIPAL", disp, lead, _main, "h1")]
         if guide:
             secs.append(("GUIDE", f"{name}の制度の内訳", "", guide, "h2"))
         if ploc and not is_pref:
@@ -2588,9 +2636,14 @@ def build_municipal():
                 f'<a href="{U("muni/")}">市区町村の独自制度</a><span>/</span>{name}</div></div>'
                 + sec_html + CTA)
         write(f"muni/{slug}/index.html", layout(
-            f"{disp}【{TODAY_MD}更新・{len(ms)}件】｜{SITE_NAME}",
-            (f"{pref}が実施している事業者向けの補助金・助成金を{len(ms)}件掲載（{TODAY_MD}更新）。"
-             f"{pref}の公式サイトから集めた制度で、公式ページへのリンク・担当課・締切つき。") if is_pref
+            (f"{disp}【{TODAY_MD}更新・{len(ms)}件】｜{SITE_NAME}" if ms
+             else f"{disp}【{TODAY_MD}更新】｜{SITE_NAME}"),
+            (f"{pref}{name}が単独で実施している事業者向けの補助金・助成金は、"
+             f"{TODAY_MD}時点では見つかっていません。"
+             + (f"{pref}の制度で{name}の事業者も対象になるものを{len(ploc)}件掲載しています。"
+                if ploc else f"{pref}の制度は{pref}のページにまとめています。")) if not ms
+            else (f"{pref}が実施している事業者向けの補助金・助成金を{len(ms)}件掲載（{TODAY_MD}更新）。"
+                  f"{pref}の公式サイトから集めた制度で、公式ページへのリンク・担当課・締切つき。") if is_pref
             else (f"{pref}{name}の事業者向け補助金・助成金。{name}が単独で実施している制度を{len(ms)}件"
                   + (f"、{pref}の制度で{name}の事業者も対象になるものを{len(ploc)}件" if ploc else "")
                   + f"掲載（{TODAY_MD}更新）。公式ページへのリンク・担当課・締切つき。"),
