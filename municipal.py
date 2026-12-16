@@ -763,6 +763,12 @@ def extract(url, h):
             break
     if not rec["excerpt"]:
         rec["excerpt"] = first_paragraph(h, rec["title"])
+    # 題名だけでは住民向けに見える制度を、本文の対象者欄で救うための印。
+    # 2026-12-16、嘉麻市・山都町・多良木町の防犯カメラ補助と益城町の雨水2件が
+    # 「防犯カメラ」「雨水」という語だけで落ちていた（本文は「事業者または地域団体」
+    # 「町内に事業所が所在する法人」）。判定は muni_filter.body_says_business に置く。
+    # ここで取るのは巡回時の1回だけ。合流の再確認も extract を通るので同じ印が付く。
+    rec["biz_body"] = muni_filter.body_says_business(body, rec["title"])
     return rec
 
 
@@ -880,8 +886,10 @@ def harvest(pref, name, base, cache, force_whole=False):
                 rec["title"] = clean_title(rec["title"], name)
                 if (not is_hub(rec["title"]) and HIT_RE.search(rec["title"])
                         and not NG_RE.search(rec["title"])
-                        # 住民・個人向けの制度は載せない（muni_filter.py を参照）
-                        and muni_filter.is_business(rec["title"])):
+                        # 住民・個人向けの制度は載せない（muni_filter.py を参照）。
+                        # 題名が住民向けでも、本文の対象者欄が事業者なら残す。
+                        and (muni_filter.is_business(rec["title"])
+                             or rec.get("biz_body"))):
                     rec.update({"pref": pref, "muni": name})
                     found.append(rec)
 

@@ -110,7 +110,8 @@ def _probe(rec):
     new["title"] = municipal.clean_title(new["title"], name)
     if (municipal.is_hub(new["title"]) or not municipal.HIT_RE.search(new["title"])
             or municipal.NG_RE.search(new["title"])
-            or not muni_filter.is_business(new["title"])):
+            or not (muni_filter.is_business(new["title"])
+                    or new.get("biz_body"))):
         return "gone", rec
     new.update({"pref": rec["pref"], "muni": name})
     return "alive", new
