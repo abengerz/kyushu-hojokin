@@ -826,8 +826,21 @@ def harvest(pref, name, base, cache, force_whole=False):
     for u in seeds:
         path = urllib.parse.urlparse(u).path
         prefixes.append(path if path.endswith("/") else path.rsplit("/", 1)[0] + "/")
+    # ルート直下に入口があるサイトは、記事が /kiji0035908/ のように1本ずつ
+    # 別フォルダに置かれた平坦な構造なので、区画で絞ると巡回がほぼ進まない。
+    #
+    # ⚠️ 2026-12-16 の点検で判明。菊陽町は入口8件のうち7件が /list00104.html の
+    #    ようなルート直下で、その区画は "/" になるが下の len(p) > 1 で捨てられる。
+    #    全部捨てられれば not prefixes でサイト全体に戻るのに、たまたま
+    #    /kiji0035908/index.html が1件あったため prefixes が空にならず、
+    #    巡回範囲が「記事1本のフォルダ」まで縮んだ。保存13件のうち範囲に入る
+    #    ものは0件で、13ページで打ち切り（上限240）。拾えた5件は、リンク文字に
+    #    補助金等があれば範囲外も追う下の例外に助けられただけ。
+    #    入口が6件以上あると whole_site にもならないので、入口が多いサイトほど
+    #    範囲が狭くなるという逆転が起きていた。
+    flat_site = any(p == "/" for p in prefixes)
     prefixes = sorted(set(p for p in prefixes if len(p) > 1))
-    if whole_site or not prefixes:
+    if whole_site or flat_site or not prefixes:
         prefixes = ["/"]
 
     def in_scope(u):
@@ -835,12 +848,18 @@ def harvest(pref, name, base, cache, force_whole=False):
         return any(p.startswith(x) for x in prefixes)
 
     seen, queue, found, fetched = set([start]), [], [], 0
+    # done は取得済み。繰り上げで同じURLがキューに二度積まれうるので、
+    # 取得そのものは1回に抑える。hot_seen は繰り上げ済みの印。
+    done, hot_seen = set(), set()
     for u in seeds:
         queue.append((u, 0)); seen.add(u)
     print(f"  {name}: 入口 {len(queue)}件 / 巡回範囲 {len(prefixes)}区画", flush=True)
 
     while queue and fetched < MAX_PAGES:
         u, d = queue.pop(0)
+        if u in done:
+            continue
+        done.add(u)
         with CACHE_LOCK:
             cached = cache.get(u)
         h = None
@@ -900,11 +919,22 @@ def harvest(pref, name, base, cache, force_whole=False):
             for nu, txt in outlinks:
                 # 自治体サイトは一覧(/business/)と実体(/soshiki/)でパスが分かれることが多い。
                 # 補助金らしいリンクテキストなら区画の外でも追いかける。
-                if nu in seen or not (in_scope(nu) or HIT_RE.search(txt)): continue
-                seen.add(nu)
-                if HIT_RE.search(txt):
+                hot = bool(HIT_RE.search(txt))
+                if not (in_scope(nu) or hot): continue
+                if hot and nu not in hot_seen:
+                    # 補助金らしいリンクは、すでに末尾に積まれていても先頭へ繰り上げる。
+                    #
+                    # ⚠️ 2026-12-16 判明。範囲が "/" だと全リンクが範囲内になるので、
+                    #    制度ページのURLが先に「ただのナビのリンク」として末尾に積まれ
+                    #    seen に入る。あとから補助金リンクとして現れても seen で弾かれ、
+                    #    先頭に入る権利を失ったまま巨大なキューの末尾で上限を迎えていた。
+                    #    大牟田市はこれで /kiji00xxxx/ の記事8ページに届かず、
+                    #    242ページ使って2件（修正前は43ページで6件）になっていた。
+                    #    繰り上げは hot_seen で1URLにつき1回だけ。
+                    hot_seen.add(nu); seen.add(nu)
                     queue.insert(0, (nu, nd))
-                else:
+                elif nu not in seen:
+                    seen.add(nu)
                     queue.append((nu, nd))
 
     # 同じ制度が複数URLで拾えることがあるので、情報量の多いほうを残す
