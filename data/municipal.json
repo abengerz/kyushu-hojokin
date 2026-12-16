@@ -1309,17 +1309,6 @@
   "muni": "大分県"
  },
  {
-  "url": "https://www.pref.oita.jp/rss/10/sub6.xml",
-  "title": "庁RSS（助成金・補助金）",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "",
-  "pref": "大分県",
-  "muni": "大分県"
- },
- {
   "url": "https://www.pref.oita.jp/soshiki/13090/syouco2gijyutuhojyo.html",
   "title": "【募集開始】省CO2技術導入支援補助金",
   "max": 4800000,
@@ -30173,17 +30162,6 @@
   "muni": "唐津市"
  },
  {
-  "url": "https://www.city.karatsu.lg.jp/rss/10/sub6.xml",
-  "title": "役所RSS（補助金・助成・手当て）",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和9年1月29日",
-  "dept": "",
-  "excerpt": "",
-  "pref": "佐賀県",
-  "muni": "唐津市"
- },
- {
   "url": "https://www.city.karatsu.lg.jp/page/1438.html",
   "title": "まちづくり活動を応援します～唐津市がんばる地域応援事業補助金～",
   "max": 500000,
@@ -30477,17 +30455,6 @@
   "deadline": "",
   "dept": "産業振興部",
   "excerpt": "目的として、中小企業大学校が町内で開催する研修及びこれに準ずる講習会に係る経費に対して予算の範囲内において補助金を交付します。",
-  "pref": "熊本県",
-  "muni": "大津町"
- },
- {
-  "url": "https://www.town.ozu.kumamoto.jp/rss/10/sub5.xml",
-  "title": "役場RSS（補助金・助成金）",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "",
   "pref": "熊本県",
   "muni": "大津町"
  },
