@@ -5357,17 +5357,6 @@
   "muni": "大川市"
  },
  {
-  "url": "https://www.city.okawa.lg.jp/s006/dx/spcollege.html",
-  "title": "学生向け給付金の申請がLINEで手続き可能に！",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "企画課",
-  "excerpt": "",
-  "pref": "福岡県",
-  "muni": "大川市"
- },
- {
   "url": "https://www.city.yukuhashi.fukuoka.jp/site/kanko/47136.html",
   "title": "映像撮影ロケーション補助金",
   "max": 500000,
@@ -5674,17 +5663,6 @@
   "excerpt": "対象となる貯留タンク 雨水を貯留するために作られ一般に販売されている既製品であること。",
   "pref": "福岡県",
   "muni": "筑紫野市"
- },
- {
-  "url": "https://www.city.kasuga.fukuoka.jp/kenko_fukushi/seikatsushien/index.html",
-  "title": "生活支援・給付金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "",
-  "pref": "福岡県",
-  "muni": "春日市"
  },
  {
   "url": "https://www.city.kasuga.fukuoka.jp/kurashi/zeikin/1016205/1018901/index.html",
@@ -6178,17 +6156,6 @@
   "deadline": "令和9年1月29日",
   "dept": "都市計画準備課",
   "excerpt": "目的として、外国人介護人材確保と定着支援を図るため、 物価高騰等により負担が生じている外国人介護職員に家賃費等の一部を支援する雇用主（法人）に対して補助金を交付するものです。",
-  "pref": "福岡県",
-  "muni": "うきは市"
- },
- {
-  "url": "https://www.city.ukiha.fukuoka.jp/list00201.html",
-  "title": "手当・給付金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "",
   "pref": "福岡県",
   "muni": "うきは市"
  },
@@ -6930,17 +6897,6 @@
   "muni": "糸島市"
  },
  {
-  "url": "https://www.city.itoshima.lg.jp/li/kigyoujigyousya/050/070/index.html",
-  "title": "補助金・給付金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "",
-  "pref": "福岡県",
-  "muni": "糸島市"
- },
- {
   "url": "https://www.city.itoshima.lg.jp/s047/020/010/160/20260820112806.html",
   "title": "【事業者向け支援金】糸島市経営基盤安定化支援金",
   "max": 500000,
@@ -7293,39 +7249,6 @@
   "muni": "須恵町"
  },
  {
-  "url": "https://www.town.shingu.fukuoka.jp/kurashi/kyufukin/index.html",
-  "title": "給付金・支援金情報",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "",
-  "pref": "福岡県",
-  "muni": "新宮町"
- },
- {
-  "url": "https://www.town.shingu.fukuoka.jp/kurashi/kyufukin/8152.html",
-  "title": "物価高騰対応 主な支援内容（定額給付金など）",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和8年6月30日",
-  "dept": "役場健康福祉課",
-  "excerpt": "対象に、一人あたり7,000円を給付します。",
-  "pref": "福岡県",
-  "muni": "新宮町"
- },
- {
-  "url": "https://www.town.shingu.fukuoka.jp/iryo_kenko_fukushi/kyufukin/8229.html",
-  "title": "令和7年度新宮町物価高騰対応定額給付金",
-  "max": 7000,
-  "rate": "",
-  "deadline": "令和8年6月30日",
-  "dept": "健康福祉課",
-  "excerpt": "対象者へ送付した「新宮町物価高騰対応定額給付金給付要件確認書」のタイトルの下部から始まるリード文が一部印字されておらず、内容が不明瞭になっていることが発覚しました。",
-  "pref": "福岡県",
-  "muni": "新宮町"
- },
- {
   "url": "https://www.town.shingu.fukuoka.jp/shigoto_sangyo/sangyo_shinko/8526.html",
   "title": "特産品開発支援事業補助金",
   "max": 300000,
@@ -7425,17 +7348,6 @@
   "muni": "久山町"
  },
  {
-  "url": "https://www.town.hisayama.fukuoka.jp/soshiki/fukushi/gyomu/3996.html",
-  "title": "令和6年度物価高騰対策給付金（1世帯当たり3万円）の給付",
-  "max": 30000,
-  "rate": "",
-  "deadline": "令和7年7月31日",
-  "dept": "福祉課",
-  "excerpt": "対象世帯のうち、18歳以下の児童がいる世帯に対して、児童1人当たり2万円を支給します。",
-  "pref": "福岡県",
-  "muni": "久山町"
- },
- {
   "url": "https://www.town.hisayama.fukuoka.jp/gyosei/kurashi/jumin_katsudo/volunteer_1/1595.html",
   "title": "まちづくり活動助成制度",
   "max": 200000,
@@ -7454,17 +7366,6 @@
   "deadline": "",
   "dept": "住民福祉部",
   "excerpt": "目的とする手術等を除く 詳しい内容は 福岡県庁ホームページ （外部サイトにリンクします）をご確認ください。",
-  "pref": "福岡県",
-  "muni": "粕屋町"
- },
- {
-  "url": "https://www.town.kasuya.fukuoka.jp/s023/030/010/010/120/20200227152949.html",
-  "title": "じん臓疾患患者福祉給付金",
-  "max": 60000,
-  "rate": "",
-  "deadline": "",
-  "dept": "住民福祉部",
-  "excerpt": "対象者は福岡県内（政令指定都市を除く。",
   "pref": "福岡県",
   "muni": "粕屋町"
  },
@@ -7546,28 +7447,6 @@
   "muni": "芦屋町"
  },
  {
-  "url": "https://www.town.ashiya.lg.jp/soshiki/13/41554.html",
-  "title": "電気料金等支援給付金給付事業",
-  "max": 10000,
-  "rate": "",
-  "deadline": "令和8年12月2日",
-  "dept": "こども課",
-  "excerpt": "令和8年10月1日時点で、芦屋町に住民登録があり、申請書発送時点において引き続き芦屋町に住民登録がある人。",
-  "pref": "福岡県",
-  "muni": "芦屋町"
- },
- {
-  "url": "https://www.town.ashiya.lg.jp/site/coronavirus/13802.html",
-  "title": "特別定額給付金（10万円）、芦屋町緊急生活支援給付金（2万円）の事業結果",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "福祉課",
-  "excerpt": "",
-  "pref": "福岡県",
-  "muni": "芦屋町"
- },
- {
   "url": "https://www.town.ashiya.lg.jp/site/kosodate/list25-61.html",
   "title": "その他子育て支援事業",
   "max": 0,
@@ -7586,17 +7465,6 @@
   "deadline": "",
   "dept": "こども課",
   "excerpt": "短期入所生活援助（ショートステイ）事業 一時的に養育できない場合（保護者の病気、仕事、出産、育児疲れなど）や、お子さんが一時的に保護者と離れることを希望する場合に、児童養護施設などでお子さんをあずかります。必要があれば親",
-  "pref": "福岡県",
-  "muni": "芦屋町"
- },
- {
-  "url": "https://www.town.ashiya.lg.jp/site/fukushi/list377-564.html",
-  "title": "年金・手当・給付金など",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "",
   "pref": "福岡県",
   "muni": "芦屋町"
  },
@@ -7665,17 +7533,6 @@
   "excerpt": "目的や動機を800字程度の文章にまとめたもの 2．提出期限 研修開始の14日前まで 助成金の額 主催者が定める負担額（参加費）の40％以内。",
   "pref": "福岡県",
   "muni": "芦屋町"
- },
- {
-  "url": "https://www.town.mizumaki.lg.jp/s022/kurashi/010/020/20220314143734.html",
-  "title": "次世代エール給付金",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和9年1月29日",
-  "dept": "住宅政策課",
-  "excerpt": "対象者名義の口座へ振り込みます。",
-  "pref": "福岡県",
-  "muni": "水巻町"
  },
  {
   "url": "https://www.town.mizumaki.lg.jp/s035/kurashi/030/030/040/20200110025000.html",
@@ -7755,17 +7612,6 @@
   "muni": "岡垣町"
  },
  {
-  "url": "https://www.town.okagaki.lg.jp/030/022/20220111113412.html",
-  "title": "子ども医療・手当・給付金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "",
-  "pref": "福岡県",
-  "muni": "岡垣町"
- },
- {
   "url": "https://www.town.okagaki.lg.jp/s016/030/060/010/20170412120204.html",
   "title": "岡垣っ子育成支援事業補助金",
   "max": 100000,
@@ -7773,17 +7619,6 @@
   "deadline": "",
   "dept": "こども未来課",
   "excerpt": "対象外 補助内容 取り組みに必要な予算総額の2分の1以内を補助します。",
-  "pref": "福岡県",
-  "muni": "岡垣町"
- },
- {
-  "url": "https://www.town.okagaki.lg.jp/s011/010/190/201502050764.html",
-  "title": "犯罪被害給付金制度",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "福岡県警察本部",
-  "excerpt": "犯罪で被害を受けた人や家族を亡くした人が、加害者から十分な損害賠償を受けることができなかったときに、国が給付金を支給する制度です。",
   "pref": "福岡県",
   "muni": "岡垣町"
  },
@@ -7975,28 +7810,6 @@
   "muni": "小竹町"
  },
  {
-  "url": "https://town.kotake.lg.jp/hpkiji/pub/detail.aspx?c_id=3&id=3983&class_set_id=1&class_id=601",
-  "title": "物価高騰対応応援給付金",
-  "max": 10000,
-  "rate": "",
-  "deadline": "令和8年6月30日",
-  "dept": "総務課",
-  "excerpt": "対象者が属する世帯の世帯主宛てに、案内文書、申請書、返信用封筒を送付しますので、ご確認ください。",
-  "pref": "福岡県",
-  "muni": "小竹町"
- },
- {
-  "url": "https://town.kotake.lg.jp/hpkiji/pub/detail.aspx?c_id=3&id=157&class_set_id=1&class_id=609",
-  "title": "手当て・給付金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "福祉課",
-  "excerpt": "",
-  "pref": "福岡県",
-  "muni": "小竹町"
- },
- {
   "url": "https://town.kotake.lg.jp/hpkiji/pub/detail.aspx?c_id=3&id=380&class_set_id=1&class_id=609",
   "title": "地域生活支援事業",
   "max": 100000,
@@ -8147,17 +7960,6 @@
   "deadline": "令和8年5月27日",
   "dept": "所属課局",
   "excerpt": "対象経費、補助金額など詳しくは 鞍手町公募型地域活性化事業補助金交付要領（PDF：387KB） 及び 鞍手町公募型地域活性化事業補助金交付要綱（PDF：298KB） をご確認ください。",
-  "pref": "福岡県",
-  "muni": "鞍手町"
- },
- {
-  "url": "https://www.town.kurate.lg.jp/fukusi/sien-kyuuhukinn.html",
-  "title": "手当て・給付金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "所属課局",
-  "excerpt": "身体障害者手帳の交付を受けており、夜間の人工透析治療回数が一月5回以上の人 （注意）所得制限や通院距離など支給要件があります。",
   "pref": "福岡県",
   "muni": "鞍手町"
  },
@@ -8426,28 +8228,6 @@
   "muni": "東峰村"
  },
  {
-  "url": "https://vill.toho-info.com/10000/11600/5-4.html",
-  "title": "令和7年度東峰村特別定額給付金",
-  "max": 50000,
-  "rate": "",
-  "deadline": "令和7年9月30日",
-  "dept": "ふるさと推進課",
-  "excerpt": "東峰村ではエネルギー、食料品価格等の高騰により、影響を受けている村内事業者等の事業継続を支援するため、村内事業者に対し、東峰村特別定額給付金を支給します。",
-  "pref": "福岡県",
-  "muni": "東峰村"
- },
- {
-  "url": "https://www.town.tachiarai.fukuoka.jp/list00257.html",
-  "title": "補助・助成・給付金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "",
-  "pref": "福岡県",
-  "muni": "大刀洗町"
- },
- {
   "url": "https://www.town.tachiarai.fukuoka.jp/kiji0032496/index.html",
   "title": "大区画化等加速化支援事業",
   "max": 0,
@@ -8690,17 +8470,6 @@
   "muni": "香春町"
  },
  {
-  "url": "https://www.town.kawara.fukuoka.jp/s027/020/010/020/050/20230125141906.html",
-  "title": "妊娠支援給付金",
-  "max": 50000,
-  "rate": "",
-  "deadline": "",
-  "dept": "保険健康課",
-  "excerpt": "公開日：2026年4月3日 香春町では、 妊娠支援給付認定を受けた方 に 5万円 を、さらに妊婦給付認定を受け 胎児の人数の届出を行った方 に 「胎児の数×5万円」 を給付します。 妊娠支援給付金の対象となる方 【申請1",
-  "pref": "福岡県",
-  "muni": "香春町"
- },
- {
   "url": "https://www.town.kawara.fukuoka.jp/s029/020/010/010/brain_chk/20250207143054.html",
   "title": "国民健康保険脳ドック検査助成金事業",
   "max": 0,
@@ -8721,17 +8490,6 @@
   "excerpt": "",
   "pref": "福岡県",
   "muni": "香春町"
- },
- {
-  "url": "http://www.town.itoda.lg.jp/residents/raising_child_aid/grants/page_01351.html",
-  "title": "物価高対応子育て家族応援給付金",
-  "max": 5000,
-  "rate": "",
-  "deadline": "令和8年8月1日",
-  "dept": "",
-  "excerpt": "対象者には、11月上旬に案内通知を発送しています。",
-  "pref": "福岡県",
-  "muni": "糸田町"
  },
  {
   "url": "https://www.town.itoda.lg.jp/residents/fitness_healthcare/consultation/page_00585.html",
@@ -8778,17 +8536,6 @@
   "muni": "糸田町"
  },
  {
-  "url": "https://www.town-kawasaki.com/topics/12402",
-  "title": "新生児応援特別給付金（新生児一人10万円給付）",
-  "max": 100000,
-  "rate": "",
-  "deadline": "令和3年4月1日",
-  "dept": "",
-  "excerpt": "対象外となった新生児を対象に給付金を支給します。",
-  "pref": "福岡県",
-  "muni": "川崎町"
- },
- {
   "url": "https://www.town-kawasaki.com/topics/12418",
   "title": "第２回川崎町がんばろう事業者支援金",
   "max": 0,
@@ -8796,17 +8543,6 @@
   "deadline": "令和2年9月1日",
   "dept": "",
   "excerpt": "対象とならない事業者に対して、1回限り給付するものです。",
-  "pref": "福岡県",
-  "muni": "川崎町"
- },
- {
-  "url": "https://www.town-kawasaki.com/shouhisha/12203",
-  "title": "「給付金・豪雨関連消費者ホットライン」の開設",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "消費者庁より、「給付金・豪雨関連消費者ホットライン」の開設について連絡がありましたので、お知らせします。",
   "pref": "福岡県",
   "muni": "川崎町"
  },
@@ -8987,17 +8723,6 @@
   "muni": "福智町"
  },
  {
-  "url": "http://www.town.fukuchi.lg.jp/soshiki/soumu/dxsuisin/3818.html",
-  "title": "給付金等にかかる「LINEで申請・セブン銀行ATMで受取」を実施",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "総務課",
-  "excerpt": "福智町 では、給付金や助成金等の給付において、福智町LINE公式アカウントから受給申請を行い、セブン銀行ATMから給付金等を受け取ることができる住民サービスを、令和6年8月1日より開始いたします。",
-  "pref": "福岡県",
-  "muni": "福智町"
- },
- {
   "url": "https://www.town.fukuchi.lg.jp/kurashi/sumai/sumai/4292.html",
   "title": "住宅関係補助金",
   "max": 0,
@@ -9152,17 +8877,6 @@
   "muni": "みやこ町"
  },
  {
-  "url": "https://www.town.miyako.lg.jp/genre/0010/0031/0003-4.html",
-  "title": "各種手当・給付金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "",
-  "pref": "福岡県",
-  "muni": "みやこ町"
- },
- {
   "url": "https://www.town.miyako.lg.jp/kosodatekennkoushiennka3/syougai/chiikiseikatusienjigyo.html",
   "title": "地域生活支援事業",
   "max": 0,
@@ -9280,17 +8994,6 @@
   "deadline": "",
   "dept": "住民課",
   "excerpt": "対象商品が増えました！予算に限りがありますのでお早めにお申込みください！ ※必ず購入前に申請をしてください。",
-  "pref": "福岡県",
-  "muni": "吉富町"
- },
- {
-  "url": "https://www.town.yoshitomi.lg.jp/gyosei/z110/e147/s987/x641/",
-  "title": "放課後児童クラブ職員応援給付金へのお礼",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "7月9日、放課後児童クラブの運営を委託しているシダックス大新東ヒューマンサービス株式会社九州・沖縄支店長の持田様と、九州支店第二営業所長事業所長の織田様が来庁され、放課後児童クラブの職員のみなさまにお配りした給付金への感",
   "pref": "福岡県",
   "muni": "吉富町"
  },
@@ -9933,17 +9636,6 @@
   "muni": "武雄市"
  },
  {
-  "url": "https://www.city.takeo.lg.jp/covid19/008218.html",
-  "title": "R2.8.13 特別定額給付金",
-  "max": 100000,
-  "rate": "",
-  "deadline": "令和2年8月12日",
-  "dept": "武雄市企画部",
-  "excerpt": "特別定額給付金の受付は令和2年8月12日（水）をもって終了しました。",
-  "pref": "佐賀県",
-  "muni": "武雄市"
- },
- {
   "url": "https://www.city.takeo.lg.jp/covid19/008227.html",
   "title": "生活福祉支援金の申請期間を延長",
   "max": 50000,
@@ -10428,17 +10120,6 @@
   "muni": "嬉野市"
  },
  {
-  "url": "https://www.city.ureshino.lg.jp/kenko/chui/_25718/_26170/_32562.html",
-  "title": "（物価高騰支援）令和7年度生活者支援臨時給付金",
-  "max": 10000,
-  "rate": "",
-  "deadline": "令和8年3月17日",
-  "dept": "企画政策課",
-  "excerpt": "令和８年６月３０日をもって給付金の申請受付を終了いたしました。",
-  "pref": "佐賀県",
-  "muni": "嬉野市"
- },
- {
   "url": "https://www.city.ureshino.lg.jp/shisei/_25349/_32218/_33028.html",
   "title": "（４次募集）嬉野市制20周年記念事業補助金について （令和８年度実施分）",
   "max": 500000,
@@ -10721,17 +10402,6 @@
   "deadline": "",
   "dept": "",
   "excerpt": "基山町では、本町における新たな事業の創出を促進し、町内経済活性化につなげるため、町内で新たに創業する者に対し、その創業に要する経費について、予算の範囲内で補助金を交付します。",
-  "pref": "佐賀県",
-  "muni": "基山町"
- },
- {
-  "url": "https://www.town.kiyama.lg.jp/list02092.html",
-  "title": "年金・手当・給付金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "",
   "pref": "佐賀県",
   "muni": "基山町"
  },
@@ -12122,17 +11792,6 @@
   "muni": "佐世保市"
  },
  {
-  "url": "https://www.city.sasebo.lg.jp/kodomomirai/kodoshie/seikatsushienkyuuhukin.html",
-  "title": "0歳児から2歳児の子育て家庭に対する生活支援給付金",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和8年11月11日",
-  "dept": "子ども未来部子ども支援課",
-  "excerpt": "対象児童 生年月日が令和5年4月2日以降で、かつ令和8年10月1日現在で佐世保市内に住民票のある児童が対象です。",
-  "pref": "長崎県",
-  "muni": "佐世保市"
- },
- {
   "url": "https://www.city.sasebo.lg.jp/hokenhukusi/kenkou/apiaransujosei.html",
   "title": "アピアランスケア助成制度",
   "max": 20000,
@@ -13519,17 +13178,6 @@
   "muni": "五島市"
  },
  {
-  "url": "https://www.city.unzen.nagasaki.jp/list00202.html",
-  "title": "手当・給付金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "",
-  "pref": "長崎県",
-  "muni": "雲仙市"
- },
- {
   "url": "https://www.city.unzen.nagasaki.jp/list00229.html",
   "title": "助成金・補助金",
   "max": 0,
@@ -13880,17 +13528,6 @@
   "excerpt": "対象とした、本市の観光素材の活用が見込まれる体験型ツアーに対して、その費用の一部を負担することで、市内観光地の周遊および宿泊の促進を図る。",
   "pref": "長崎県",
   "muni": "南島原市"
- },
- {
-  "url": "https://webtown.nagayo.jp/list00224.html",
-  "title": "助成・手当・給付金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "",
-  "pref": "長崎県",
-  "muni": "長与町"
  },
  {
   "url": "https://webtown.nagayo.jp/list00900.html",
@@ -14597,17 +14234,6 @@
   "muni": "熊本市"
  },
  {
-  "url": "https://www.city.kumamoto.jp/kiji00370880/index.html",
-  "title": "【給付金】物価高騰対策による水道料金等基本料金の減免を受けていない世帯への給付金申請",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "物価高騰の影響を受けている世帯への支援として、水道料金などの減免を受けていない世帯に給付金を支給します。",
-  "pref": "熊本県",
-  "muni": "熊本市"
- },
- {
   "url": "https://www.city.kumamoto.jp/list04196.html",
   "title": "事業者向け支援制度",
   "max": 0,
@@ -14670,17 +14296,6 @@
   "deadline": "令和8年8月9日",
   "dept": "担当課",
   "excerpt": "令和7年8月の大雨における、被災された皆さまに対する支援制度をまとめました。",
-  "pref": "熊本県",
-  "muni": "熊本市"
- },
- {
-  "url": "https://www.city.kumamoto.jp/kiji00367935/index.html",
-  "title": "軽自動車等浸水被害特例給付金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "健康福祉政策課",
-  "excerpt": "令和7年8月豪雨災害により被害を受けた軽自動車等を対象に、軽自動車税種別割相当額を特例給付金として支給します。",
   "pref": "熊本県",
   "muni": "熊本市"
  },
@@ -15411,17 +15026,6 @@
   "muni": "水俣市"
  },
  {
-  "url": "https://www.city.minamata.lg.jp/kiji0031951/index.html",
-  "title": "「給付金・豪雨関連消費者ホットライン」の開設",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "独立行政法人国民生活センターは、今年5月から「新型コロナウイルス給付金関連消費者ホットライン」を開設しています。このたび令和2年7月の豪雨災害を受け、「給付金・豪雨関連消費者ホットライン」に変更し、消費生活に関する相談を",
-  "pref": "熊本県",
-  "muni": "水俣市"
- },
- {
   "url": "https://www.city.minamata.lg.jp/kiji0033640/index.html",
   "title": "令和6年度（2024年度）地域づくり夢チャレンジ推進補助金",
   "max": 0,
@@ -16016,17 +15620,6 @@
   "muni": "山鹿市"
  },
  {
-  "url": "https://www.city.yamaga.kumamoto.jp/list00210.html",
-  "title": "手当・給付金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "",
-  "pref": "熊本県",
-  "muni": "山鹿市"
- },
- {
   "url": "https://www.city.yamaga.kumamoto.jp/kiji003748/index.html",
   "title": "【全サービス事業所】介護人材育成支援事業助成金",
   "max": 30000,
@@ -16177,17 +15770,6 @@
   "deadline": "令和8年12月18日",
   "dept": "担当部",
   "excerpt": "対象者が夫婦のときは、どちらか1人にのみ交付する。",
-  "pref": "熊本県",
-  "muni": "菊池市"
- },
- {
-  "url": "https://www.city.kikuchi.lg.jp/article/view/1054/19674.html",
-  "title": "令和8年度菊池市物価高騰対応重点支援給付金を支給",
-  "max": 5000,
-  "rate": "",
-  "deadline": "",
-  "dept": "菊池市役所福祉課",
-  "excerpt": "対象とした給付金を支給いたします。",
   "pref": "熊本県",
   "muni": "菊池市"
  },
@@ -17138,39 +16720,6 @@
   "muni": "美里町"
  },
  {
-  "url": "https://www.town.kumamoto-misato.lg.jp/town_news/3690.html",
-  "title": "物価高騰対応重点支援給付金（2回目）の支給",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "総務課",
-  "excerpt": "対象者は、1回目（2月20日支給）で支給できなかった世帯で、3月6日（金曜日）までに口座登録の届出を行った方が対象となります。",
-  "pref": "熊本県",
-  "muni": "美里町"
- },
- {
-  "url": "https://www.town.kumamoto-misato.lg.jp/soshiki/somu/3663.html",
-  "title": "物価高騰対応重点支援給付金（1回目）の支給",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "総務課",
-  "excerpt": "物価高騰などの対応及び経済的支援・地域経済の活性化を図るため、国の物価高騰対応重点支援地方創生臨時交付金を活用し、美里町物価高騰対応重点支援給付金を支給する旨お知らせしておりましたが、当該給付金の1回目の支給を行いますの",
-  "pref": "熊本県",
-  "muni": "美里町"
- },
- {
-  "url": "https://www.town.kumamoto-misato.lg.jp/soshiki/somu/3637.html",
-  "title": "【全住民対象】物価高騰対応重点支援給付金",
-  "max": 10000,
-  "rate": "",
-  "deadline": "令和8年2月4日",
-  "dept": "総務課",
-  "excerpt": "対象）は、国の物価高騰対応重点支援地方創生臨時交付金を活用し、物価高騰などの対応及び経済的支援・地域経済の活性化を図るための給付金です。",
-  "pref": "熊本県",
-  "muni": "美里町"
- },
- {
   "url": "https://www.town.kumamoto-misato.lg.jp/soshiki/utsukushisatosose/3262.html",
   "title": "地域イベント補助金を創設しました",
   "max": 200000,
@@ -17380,28 +16929,6 @@
   "muni": "南関町"
  },
  {
-  "url": "https://www.town.nankan.lg.jp/kurashi/kurashisodan/shohisodan/page3308.html",
-  "title": "物価高騰対応重点支援給付金",
-  "max": 70000,
-  "rate": "",
-  "deadline": "令和6年1月23日",
-  "dept": "福祉課",
-  "excerpt": "物価高騰による家計への影響が大きい低所得世帯（住民税非課税世帯）の世帯主に対して、給付金を支給します。",
-  "pref": "熊本県",
-  "muni": "南関町"
- },
- {
-  "url": "https://www.town.nankan.lg.jp/kurashi/kurashisodan/shohisodan/3228.html",
-  "title": "令和６年度新たに住民税非課税等となる世帯への給付金",
-  "max": 100000,
-  "rate": "",
-  "deadline": "令和6年10月31日",
-  "dept": "福祉課",
-  "excerpt": "基準日(令和6年6月3日)時点で南関町にお住まいで令和6年度において新たに住民税非課税となる世帯又は、住民税均等割のみ課税となる世帯に対して、給付金を支給します。",
-  "pref": "熊本県",
-  "muni": "南関町"
- },
- {
   "url": "https://www.town.nankan.lg.jp/kosodate/kosodateshien/page1233.html",
   "title": "保育所通園費補助金",
   "max": 1500,
@@ -17464,17 +16991,6 @@
   "deadline": "",
   "dept": "まちづくり課",
   "excerpt": "対象に、補助金を交付します。",
-  "pref": "熊本県",
-  "muni": "長洲町"
- },
- {
-  "url": "https://www.town.nagasu.lg.jp/soshiki/machizukuri/kikaku/174073458528166/",
-  "title": "行政区応援給付金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "まちづくり課",
-  "excerpt": "環境整備協力費 ～ボートレースチケットショップ長洲の売上の一部は町事業に活用しています～",
   "pref": "熊本県",
   "muni": "長洲町"
  },
@@ -17908,28 +17424,6 @@
   "muni": "南小国町"
  },
  {
-  "url": "https://www.town.minamioguni.lg.jp/living/covid-19/post_14.html",
-  "title": "配偶者からの暴力を理由に避難している方への特別定額給付金の支援措置",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和2年4月24日",
-  "dept": "",
-  "excerpt": "配偶者からの暴力を理由に避難している方（下記1～3のいずれかに該当する方）で、事情により令和２年４月27日以前に南小国町に住民票を移すことができない方。",
-  "pref": "熊本県",
-  "muni": "南小国町"
- },
- {
-  "url": "https://www.town.minamioguni.lg.jp/living/covid-19/post_16.html",
-  "title": "特別定額給付金のオンライン申請について（マイナンバーカード保有者のみ）",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "特別定額給付金のオンライン申請が令和２年５月1日から開始されます。",
-  "pref": "熊本県",
-  "muni": "南小国町"
- },
- {
   "url": "https://www.town.minamioguni.lg.jp/news/2020/1657.html",
   "title": "協働型逆境克服チャレンジ支援事業補助金",
   "max": 2000000,
@@ -18036,17 +17530,6 @@
   "deadline": "令和9年1月29日",
   "dept": "",
   "excerpt": "次の すべての要件 を満たす方が対象となります • 現に西原村内に本店、事業所等が所在し、村内で事業を営んでいる中小企業基本法に規定する会社及び個人事業主であること。",
-  "pref": "熊本県",
-  "muni": "西原村"
- },
- {
-  "url": "https://www.vill.nishihara.kumamoto.jp/list00551.html",
-  "title": "手当・給付金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "",
   "pref": "熊本県",
   "muni": "西原村"
  },
@@ -18513,17 +17996,6 @@
   "muni": "益城町"
  },
  {
-  "url": "https://www.town.mashiki.lg.jp/list00609.html",
-  "title": "給付金・助成金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "",
-  "pref": "熊本県",
-  "muni": "益城町"
- },
- {
   "url": "https://www.town.mashiki.lg.jp/kiji0034833/index.html",
   "title": "企業立地奨励金について（製造業・卸小売業等）",
   "max": 200000000,
@@ -18553,17 +18025,6 @@
   "deadline": "令和8年12月18日",
   "dept": "子ども未来課",
   "excerpt": "熊本県では、保育の質の向上に向けた取組みの一環として、「熊本県保育士への巡回支援事業報告会」を実施します。",
-  "pref": "熊本県",
-  "muni": "益城町"
- },
- {
-  "url": "https://www.town.mashiki.lg.jp/kiji0037294/index.html",
-  "title": "【重度脳性まひのお子様・ご家族のみなさまへ】産科医療特別給付金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "対象外となったお子様に対して、令和4年1月改定基準に相当する給付対象の基準を満たす場合に、特別給付金を特例的に支給するものです。",
   "pref": "熊本県",
   "muni": "益城町"
  },
@@ -19151,17 +18612,6 @@
   "muni": "津奈木町"
  },
  {
-  "url": "https://www.town.tsunagi.lg.jp/hpkiji/pub/List.aspx?c_id=3&class_set_id=1&class_id=930",
-  "title": "助成・手当・給付金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "",
-  "pref": "熊本県",
-  "muni": "津奈木町"
- },
- {
   "url": "https://www.town.tsunagi.lg.jp/page4736.html",
   "title": "令和8年熊本地震 被災者支援制度",
   "max": 56400,
@@ -19358,17 +18808,6 @@
   "excerpt": "対象となり、購入日から起算して 4ヶ月以内 の申請が必要となりますのでご注意ください。",
   "pref": "熊本県",
   "muni": "多良木町"
- },
- {
-  "url": "https://www.town.yunomae.lg.jp/list00380.html",
-  "title": "手当・給付金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "",
-  "pref": "熊本県",
-  "muni": "湯前町"
  },
  {
   "url": "https://www.town.yunomae.lg.jp/dynamic/procnavi/pub/List.aspx?c_id=36&class_id=3",
@@ -21032,17 +20471,6 @@
   "muni": "豊後高田市"
  },
  {
-  "url": "https://www.city.bungotakada.oita.jp/soshiki/11/1566.html",
-  "title": "新型コロナウイルスに関する特設ページ（感染予防・各種給付金等）",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "健康推進課",
-  "excerpt": "",
-  "pref": "大分県",
-  "muni": "豊後高田市"
- },
- {
   "url": "https://www.city.kitsuki.lg.jp/boshu/7660.html",
   "title": "きつき特産品開発支援事業",
   "max": 3000000,
@@ -21989,17 +21417,6 @@
   "muni": "都城市"
  },
  {
-  "url": "https://www.city.miyakonojo.miyazaki.jp/soshiki/61/88076.html",
-  "title": "令和8年度都城市学校給食無償化に伴う食物アレルギー等対応給付金を給付",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "学校給食課",
-  "excerpt": "次の要件を全て満たす児童の保護者が対象です。",
-  "pref": "宮崎県",
-  "muni": "都城市"
- },
- {
   "url": "https://www.city.miyakonojo.miyazaki.jp/soshiki/9/76285.html",
   "title": "太陽光発電設備や蓄電池等の導入補助事業を紹介",
   "max": 0,
@@ -22315,17 +21732,6 @@
   "deadline": "令和8年9月18日",
   "dept": "商工観光文化部",
   "excerpt": "概要および申請期間等は、以下のとおりです。",
-  "pref": "宮崎県",
-  "muni": "延岡市"
- },
- {
-  "url": "https://www.city.nobeoka.miyazaki.jp/site/miryoku/44546.html",
-  "title": "若者応援給付金制度",
-  "max": 300000,
-  "rate": "",
-  "deadline": "",
-  "dept": "総合政策部",
-  "excerpt": "対象となる選定企業の求人情報等はこちらからご確認ください。",
   "pref": "宮崎県",
   "muni": "延岡市"
  },
@@ -23265,17 +22671,6 @@
   "muni": "綾町"
  },
  {
-  "url": "https://www.town.aya.miyazaki.jp/life/1/1/4/",
-  "title": "保険・年金・給付金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "",
-  "pref": "宮崎県",
-  "muni": "綾町"
- },
- {
   "url": "https://www.town.aya.miyazaki.jp/soshiki/kyouikusoumu/7728.html",
   "title": "高校生等を対象とした補助事業",
   "max": 0,
@@ -23338,17 +22733,6 @@
   "deadline": "",
   "dept": "",
   "excerpt": "宮崎県では、県内企業へのUIJターン就職を促進するため、「宮崎県UIJターン就活応援補助金」及び「宮崎県UIJターン引っ越し補助金」を実施します。",
-  "pref": "宮崎県",
-  "muni": "高鍋町"
- },
- {
-  "url": "https://www.town.takanabe.lg.jp/soshiki/chiikiseisaku/3/4588.html",
-  "title": "令和8年度高鍋町若者応援給付金",
-  "max": 300000,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "高鍋町では、三大都市圏等から高鍋町に移住する29歳以下の方に若者応援給付金を支給します。",
   "pref": "宮崎県",
   "muni": "高鍋町"
  },
@@ -24440,28 +23824,6 @@
   "excerpt": "",
   "pref": "鹿児島県",
   "muni": "鹿屋市"
- },
- {
-  "url": "https://www.city.makurazaki.lg.jp/soshiki/suisan/29303.html",
-  "title": "若者就労者支援直接支払給付金事業",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和8年9月30日",
-  "dept": "水産商工課",
-  "excerpt": "対象者・給付金額​ 一般給付 令和８年度の対象者は、昭和62年４月２日以降に生まれた方で、金額は、就業開始の時期に応じて次のとおりです。",
-  "pref": "鹿児島県",
-  "muni": "枕崎市"
- },
- {
-  "url": "https://www.city.makurazaki.lg.jp/soshiki/zeimu/27942.html",
-  "title": "国や地方公共団体から助成金や補助金などが支給された場合の税務上の取扱い",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "税務課",
-  "excerpt": "対象か否かについては各助成金・補助金の担当課へお問い合わせください。",
-  "pref": "鹿児島県",
-  "muni": "枕崎市"
  },
  {
   "url": "https://www.city.makurazaki.lg.jp/adv/ba.php?id=112",
@@ -26829,17 +26191,6 @@
   "muni": "奄美市"
  },
  {
-  "url": "https://www.city.amami.lg.jp/shosui/koyou/documents/zinzaikakuhosyuusyokusien.html",
-  "title": "人材確保・就職支援給付金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "商工観光情報部商工政策課",
-  "excerpt": "対象とする給付金事業を行います。",
-  "pref": "鹿児島県",
-  "muni": "奄美市"
- },
- {
   "url": "https://www.city.amami.lg.jp/shosui/kanko/shokogyo/koyoshien/ijuushien.html",
   "title": "求人活動応援補助金",
   "max": 100000,
@@ -27280,17 +26631,6 @@
   "muni": "姶良市"
  },
  {
-  "url": "https://mishimamura.com/toumin/%e7%89%a9%e4%be%a1%e9%ab%98%e9%a8%b0%e5%af%be%e7%ad%96%e4%ba%8b%e6%a5%ad/%e7%89%a9%e4%be%a1%e9%ab%98%e9%a8%b0%e5%af%be%e7%ad%96%e7%b5%a6%e4%bb%98%e9%87%91%e4%ba%8b%e6%a5%ad/",
-  "title": "物価高騰対策給付金事業",
-  "max": 3000,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "三島村では、国の「物価高騰対応重点支援地方創生臨時交付金」を活用し、物価高騰の影響を受ける村民の生活を支援するために、「物価高騰対策給付金」を支給します。",
-  "pref": "鹿児島県",
-  "muni": "三島村"
- },
- {
   "url": "https://mishimamura.com/teijuiju/josei/",
   "title": "Iターンの助成制度",
   "max": 120000,
@@ -27434,17 +26774,6 @@
   "muni": "さつま町"
  },
  {
-  "url": "https://www.satsuma-net.jp/soshiki/yakuba/1007/1/kenko_iryo/10275.html",
-  "title": "C型肝炎特別措置法に基づく給付金",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和8年10月2日",
-  "dept": "",
-  "excerpt": "対象となる方は期限までにお手続きをしてください。",
-  "pref": "鹿児島県",
-  "muni": "さつま町"
- },
- {
   "url": "https://www.satsuma-net.jp/soshiki/yakuba/1007/1/kenko_iryo/9820.html",
   "title": "物価高騰対策支援給付金事業（医療機関分）",
   "max": 3500,
@@ -27476,17 +26805,6 @@
   "excerpt": "目的として、令和5年度中（令和6年3月31日まで）に開催するイベントに対し、予算の範囲内置いて補助金を交付します。",
   "pref": "鹿児島県",
   "muni": "さつま町"
- },
- {
-  "url": "https://www.town.nagashima.lg.jp/livelihood/li0029/",
-  "title": "高等職業訓練給付金事業",
-  "max": 100000,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "長島町に住所を有する母子家庭の母または父子家庭の父であって，次に掲げる要件のすべてを満たす方が対象となります。",
-  "pref": "鹿児島県",
-  "muni": "長島町"
  },
  {
   "url": "https://www.town.nagashima.lg.jp/info_nourin/%e3%83%93%e3%83%8b%e3%83%bc%e3%83%ab%e3%83%8f%e3%82%a6%e3%82%b9%e7%ad%89%e3%81%ae%e6%95%b4%e5%82%99%e3%81%ab%e8%a3%9c%e5%8a%a9%e9%87%91%e3%82%92%e6%b4%bb%e7%94%a8%e3%81%97%e3%81%be%e3%81%9b%e3%82%93/",
@@ -27639,17 +26957,6 @@
   "deadline": "",
   "dept": "農林振興課林務水産係",
   "excerpt": "有害鳥獣から農作物への被害を未然に防止するため、電気柵またはワイヤーメッシュ柵を設置した場合に",
-  "pref": "鹿児島県",
-  "muni": "大崎町"
- },
- {
-  "url": "https://www.town.kagoshima-osaki.lg.jp/hf_kenkouzoshin/kenko/kosodateshien/sinnseijikyuufukinn.html",
-  "title": "新生児10万円給付金事業",
-  "max": 100000,
-  "rate": "",
-  "deadline": "",
-  "dept": "保健福祉課健康増進係",
-  "excerpt": "次の要件を満たし、申請書に記載してある6つの誓約等を了承できる方",
   "pref": "鹿児島県",
   "muni": "大崎町"
  },
@@ -28699,28 +28006,6 @@
   "muni": "和泊町"
  },
  {
-  "url": "https://www.town.wadomari.lg.jp/hukusi/teisyutukigennenntyou.html",
-  "title": "令和６年度和泊町物価高騰対応重点生活支援給付金【３万円給付金】の提出期限延長",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和7年3月21日",
-  "dept": "和泊町役場保健福祉課",
-  "excerpt": "対象となる方でまだ提出されていない場合は至急提出してください。",
-  "pref": "鹿児島県",
-  "muni": "和泊町"
- },
- {
-  "url": "https://www.town.wadomari.lg.jp/soumu/2024kyuuhukinn.html",
-  "title": "令和6年度住民税非課税化世帯等給付金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "和泊町役場総務課",
-  "excerpt": "",
-  "pref": "鹿児島県",
-  "muni": "和泊町"
- },
- {
   "url": "https://www.town.wadomari.lg.jp/kikaku/internship.html",
   "title": "学生インターンシップ支援事業補助金",
   "max": 10000,
@@ -28730,50 +28015,6 @@
   "excerpt": "本町は，大学，短期大学，専門学校等の学生が，在学中に本町の事業所でインターンシップ（就業体験）を実施し，町内宿泊施設に宿泊した場合，予算の範囲内において，旅費並びに宿泊費の一部を助成します。",
   "pref": "鹿児島県",
   "muni": "和泊町"
- },
- {
-  "url": "https://www.town.china.lg.jp/kurashi/josei-teate/chinacho_bukkadakakotoshien_shohinken/index.html",
-  "title": "物価高騰対策支援給付金等",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "",
-  "pref": "鹿児島県",
-  "muni": "知名町"
- },
- {
-  "url": "https://www.town.china.lg.jp/kurashi/josei-teate/chinacho_bukkadakakotoshien_shohinken/reiwa5nendo/2208.html",
-  "title": "物価高騰対策給付金(住民税均等割のみ課税世帯への給付金)",
-  "max": 100000,
-  "rate": "",
-  "deadline": "令和5年12月1日",
-  "dept": "総務課",
-  "excerpt": "対象とならい住民税均等割のみ課税世帯に対し、1世帯あたり10万円を給付するものです。",
-  "pref": "鹿児島県",
-  "muni": "知名町"
- },
- {
-  "url": "https://www.town.china.lg.jp/kurashi/josei-teate/chinacho_bukkadakakotoshien_shohinken/reiwa5nendo/2207.html",
-  "title": "物価高騰対策給付金(こども加算分)",
-  "max": 50000,
-  "rate": "",
-  "deadline": "令和6年5月31日",
-  "dept": "総務課",
-  "excerpt": "対象となりますが、申請が必要です。",
-  "pref": "鹿児島県",
-  "muni": "知名町"
- },
- {
-  "url": "https://www.town.china.lg.jp/kurashi/josei-teate/chinacho_bukkadakakotoshien_shohinken/reiwa6nendo/2204.html",
-  "title": "令和6年度新たな住民税均等割のみ課税世帯への給付金",
-  "max": 100000,
-  "rate": "",
-  "deadline": "令和6年10月31日",
-  "dept": "総務課",
-  "excerpt": "対象に、 1世帯当たり10万円 の給付金を支給します。",
-  "pref": "鹿児島県",
-  "muni": "知名町"
  },
  {
   "url": "https://www.town.china.lg.jp/soshiki/1002/13/1/3117.html",
@@ -29029,17 +28270,6 @@
   "muni": "宜野湾市"
  },
  {
-  "url": "https://www.city.ginowan.lg.jp/soshiki/somu/tokubetukyufu_pj/index.html",
-  "title": "特別定額給付金事業推進プロジェクト",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "",
-  "pref": "沖縄県",
-  "muni": "宜野湾市"
- },
- {
   "url": "https://www.city.ishigaki.okinawa.jp/kurashi_gyosei/bukkakoutou/index.html",
   "title": "物価高騰対策支援金",
   "max": 0,
@@ -29190,17 +28420,6 @@
   "deadline": "",
   "dept": "市民保健部",
   "excerpt": "目的として、石垣市内の医療施設や石垣市役所に就職するために島外（竹富町・与那国町を除く）から転居する看護師や保健師に対し、就労に係る移住費用を補助する事業を実施します。",
-  "pref": "沖縄県",
-  "muni": "石垣市"
- },
- {
-  "url": "https://www.city.ishigaki.okinawa.jp/kurashi_gyosei/iryo_kenko_fukushi/iryo/11927.html",
-  "title": "潜在看護師等再就職応援給付金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "市民保健部",
-  "excerpt": "目的として、医療施設に看護師等として再就職する方へ応援給付金を支給する事業を実施します。",
   "pref": "沖縄県",
   "muni": "石垣市"
  },
@@ -29469,17 +28688,6 @@
   "muni": "名護市"
  },
  {
-  "url": "https://www.city.nago.okinawa.jp/articles/2024031100018/",
-  "title": "こども加算給付金について【物価高騰対応重点支援給付事業】",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和6年9月30日",
-  "dept": "",
-  "excerpt": "対象児童を扶養している世帯 低所得者支援給付金（新たに住民税非課税となる世帯及び新たに住民税均等割のみ課税となる世帯／10万円） クリックすると、各給付金の詳細ページが表示されます。",
-  "pref": "沖縄県",
-  "muni": "名護市"
- },
- {
   "url": "https://www.city.nago.okinawa.jp/kurashi/2025012400042/",
   "title": "31〆切】「外国人材や離島・過疎地域の人材確保に関する補助金」",
   "max": 0,
@@ -29641,17 +28849,6 @@
   "deadline": "令和8年7月17日",
   "dept": "",
   "excerpt": "対象に、日本語学習eラーニングシステム『Japany』を無料で提供いたします。",
-  "pref": "沖縄県",
-  "muni": "糸満市"
- },
- {
-  "url": "https://www.city.itoman.lg.jp/soshiki/46/26632.html",
-  "title": "【詳細未定】新たな経済対策における物価高騰対策給付金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "目的とした住民税非課税世帯1世帯あたり3万円（こども1人あたり2万円加算）の給付を行う方針を閣議決定しました。",
   "pref": "沖縄県",
   "muni": "糸満市"
  },
@@ -30085,17 +29282,6 @@
   "muni": "沖縄市"
  },
  {
-  "url": "https://www.city.tomigusuku.lg.jp/kosodate_kyoiku/ikuji/2/7748.html",
-  "title": "令和7年4月1日から保育所等に入れなかったことを理由とする育児休業給付金の支給対象期間延長手続きが変わります",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "こども未来部",
-  "excerpt": "沖縄労働局のホームページ掲載内容 (PDFファイル: 3.1MB)",
-  "pref": "沖縄県",
-  "muni": "豊見城市"
- },
- {
   "url": "https://www.city.tomigusuku.lg.jp/bosyu/9896.html",
   "title": "【沖縄県からのお知らせ】ちゅらっとターン交通費補助金",
   "max": 50000,
@@ -30327,17 +29513,6 @@
   "muni": "うるま市"
  },
  {
-  "url": "https://www.city.uruma.lg.jp/1003002000/contents/23661.html",
-  "title": "給付金等の課税上の取り扱い",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和8年9月1日",
-  "dept": "財務部市民税課",
-  "excerpt": "対象者や目的によって、課税対象となるかが異なります。",
-  "pref": "沖縄県",
-  "muni": "うるま市"
- },
- {
   "url": "https://www.city.uruma.lg.jp/1005003000/contents/15049.html",
   "title": "保育士等再就職促進支援金",
   "max": 100000,
@@ -30543,17 +29718,6 @@
   "deadline": "",
   "dept": "沖縄県企画部",
   "excerpt": "沖縄県では、離島における住民生活と産業経済の安定を図るため、沖縄本島から県内離島に輸送される石油製品の輸送経費等に対し、補助を行っています。今回 、本島・離島間の石油製品価格差をさらに縮小するため、平成25年11月より当",
-  "pref": "沖縄県",
-  "muni": "宮古島市"
- },
- {
-  "url": "https://www.city.miyakojima.lg.jp/soshiki/kyouiku/syougaigakusyu/hakubutsukan/2024-1124-1330-198.html",
-  "title": "ふるさと納税給付金活用事業",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "当館では令和5年度より、宮古島市へ寄附された「ふるさと納税寄附金」の一部を活用し、収蔵資料の修復やデジタル化、備品の購入や施設の設備強化等を行っています。ご寄付いただいた皆様へ厚く御礼申し上げます。",
   "pref": "沖縄県",
   "muni": "宮古島市"
  },
@@ -30998,17 +30162,6 @@
   "muni": "国頭村"
  },
  {
-  "url": "https://www.nakijin.jp/pagtop/topics/5488.html",
-  "title": "スポーツ振興くじ助成金の活用事業",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "目的とした以下の事業に助成が行われています。",
-  "pref": "沖縄県",
-  "muni": "今帰仁村"
- },
- {
   "url": "https://www.nakijin.jp/pagtop/topics/5278.html",
   "title": "子どもの居場所づくり運営支援事業補助金",
   "max": 300000,
@@ -31027,17 +30180,6 @@
   "deadline": "",
   "dept": "",
   "excerpt": "",
-  "pref": "沖縄県",
-  "muni": "今帰仁村"
- },
- {
-  "url": "https://www.nakijin.jp/pagtop/topics/3032.html",
-  "title": "新型コロナウイルス対策大学生等応援給付金(5万円",
-  "max": 50000,
-  "rate": "",
-  "deadline": "令和4年11月1日",
-  "dept": "",
-  "excerpt": "対象となる大学生等】 令和4年10月1日において本村に住所を有している保護者に扶養され、今帰仁村内の小学校、又は中学校を卒業した大学生等。",
   "pref": "沖縄県",
   "muni": "今帰仁村"
  },
@@ -31185,17 +30327,6 @@
   "muni": "本部町"
  },
  {
-  "url": "https://www.town.motobu.okinawa.jp/doc/2025051400010/",
-  "title": "育児休業給付金の延長手続き",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "対象期間延長手続きが変わります。",
-  "pref": "沖縄県",
-  "muni": "本部町"
- },
- {
   "url": "https://www.town.motobu.okinawa.jp/doc/2024062400033/",
   "title": "経営発展支援事業",
   "max": 5000000,
@@ -31291,17 +30422,6 @@
   "deadline": "",
   "dept": "こども未来課",
   "excerpt": "対象となりました！ 読谷村内の認可保育所に新たに就職した、潜在保育士さん・新卒保育士さんへの支援金を給付します。",
-  "pref": "沖縄県",
-  "muni": "読谷村"
- },
- {
-  "url": "https://www.vill.yomitan.okinawa.jp/kosodate_kyoiku/hoikusho_yochien/5616.html",
-  "title": "育児休業給付金の支給対象期間延長手続き（厚生労働省からのお知らせ）",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "これまでは、保育所等の利用を申し込んだものの、当面入所できないことについて、市区町村の発行する入所保留通知書などにより延長の要件を確認していましたが、令和7（2025）年4月より、これまでの確認に加え、保育所等の利用申し",
   "pref": "沖縄県",
   "muni": "読谷村"
  },
@@ -31460,17 +30580,6 @@
   "muni": "嘉手納町"
  },
  {
-  "url": "https://www.town.kadena.okinawa.jp/info/n5341.html",
-  "title": "【 町民 給付金関係 】 特別な配慮を要する方（DV被害者など）への支援について(5",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和2年4月30日",
-  "dept": "嘉手納町総務課",
-  "excerpt": "新型コロナウイルス感染症緊急経済対策による家計への支援策として、申請により一律に一人あたり 10 万円が給付されます。",
-  "pref": "沖縄県",
-  "muni": "嘉手納町"
- },
- {
   "url": "https://www.town.kadena.okinawa.jp/info/n5386.html",
   "title": "新型コロナウイルス感染症対策緊急支援事業",
   "max": 0,
@@ -31478,28 +30587,6 @@
   "deadline": "",
   "dept": "",
   "excerpt": "嘉手納町では新型コロナウイルス感染症対策に係る事業として、以下の事業を実施いたします。",
-  "pref": "沖縄県",
-  "muni": "嘉手納町"
- },
- {
-  "url": "https://www.town.kadena.okinawa.jp/info/n5340.html",
-  "title": "【 町民 給付金関係 】 特別定額給付金及び生活支援特別給付金（町独自）について(5",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和2年5月20日",
-  "dept": "",
-  "excerpt": "趣旨を踏まえ、町独自の町民生活支援事業として、国の特別定額給付金と同様の条件で、嘉手納町生活支援特別給付金を給付します。",
-  "pref": "沖縄県",
-  "muni": "嘉手納町"
- },
- {
-  "url": "https://www.town.kadena.okinawa.jp/info/n5389.html",
-  "title": "【 町民 給付金関係 】 嘉手納町生活支援特別給付金のオンライン申請",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "対象者が、特別定額給付金で申請した受給対象者と同一 ③給付金受取口座が、特別定額給付金で申請した受取口座と同一 マイナンバーカードをお持ちの 世帯主の方のみ 申請できます。",
   "pref": "沖縄県",
   "muni": "嘉手納町"
  },
@@ -31522,17 +30609,6 @@
   "deadline": "",
   "dept": "",
   "excerpt": "嘉手納町では新型コロナウイルス感染症対策に係る第 2 弾の支援事業といたしまして、以下の事業を実施いたします。学生の支援やひとり親家庭に対する支援事業をはじめ、企業・事業者の支援に取組みます。詳細につきましては、各担当課",
-  "pref": "沖縄県",
-  "muni": "嘉手納町"
- },
- {
-  "url": "https://www.town.kadena.okinawa.jp/info/n5446.html",
-  "title": "「嘉手納町学生支援給付金」",
-  "max": 50000,
-  "rate": "",
-  "deadline": "令和2年8月31日",
-  "dept": "",
-  "excerpt": "目的に「嘉手納町学生支援給付金」事業を実施します。",
   "pref": "沖縄県",
   "muni": "嘉手納町"
  },
@@ -31577,17 +30653,6 @@
   "deadline": "",
   "dept": "商工労働部",
   "excerpt": "県内の飲食業や小売業等において、新型コロナウイルス感染症の影響で人の移動が制約された中でも一定の収入を確保するため、飲食店においてはデリバリー、テイクアウトに、また県産品、特産品を取り扱う小売業等においてはECに取り組む",
-  "pref": "沖縄県",
-  "muni": "嘉手納町"
- },
- {
-  "url": "https://www.town.kadena.okinawa.jp/info/n5484.html",
-  "title": "※申請は8月31日まで※『 嘉手納町学生支援給付金 』",
-  "max": 50000,
-  "rate": "",
-  "deadline": "令和2年8月31日",
-  "dept": "",
-  "excerpt": "目的に「嘉手納町学生支援給付金」事業を実施します。",
   "pref": "沖縄県",
   "muni": "嘉手納町"
  },
@@ -31647,28 +30712,6 @@
   "muni": "嘉手納町"
  },
  {
-  "url": "https://www.town.kadena.okinawa.jp/info/n5991.html",
-  "title": "「嘉手納町高校２年生・３年生応援給付金」",
-  "max": 20000,
-  "rate": "",
-  "deadline": "令和3年6月30日",
-  "dept": "",
-  "excerpt": "目的に「嘉手納町高校２年生・３年生応援給付金」給付事業を実施します。",
-  "pref": "沖縄県",
-  "muni": "嘉手納町"
- },
- {
-  "url": "https://www.town.kadena.okinawa.jp/info/n5992.html",
-  "title": "「嘉手納町大学等学生応援給付金」",
-  "max": 50000,
-  "rate": "",
-  "deadline": "令和3年6月30日",
-  "dept": "",
-  "excerpt": "目的に「嘉手納町大学等学生応援給付金」給付事業を実施します。",
-  "pref": "沖縄県",
-  "muni": "嘉手納町"
- },
- {
   "url": "https://www.town.kadena.okinawa.jp/info/n6112.html",
   "title": "防衛省所管補助事業により町道埋立１４号線外８路線配水間布設替工事を行いました",
   "max": 0,
@@ -31676,28 +30719,6 @@
   "deadline": "",
   "dept": "",
   "excerpt": "令和２年度に特定防衛周辺整備調整交付金を活用し、【町道埋立１４号線外８路線配水管布設替工事】を行い、管路の更新に併せて耐震性をもつ水道管に取り換えました。（兼久・水釜地域の合計９路線） 引き続き管路の更新と併せて耐震化を",
-  "pref": "沖縄県",
-  "muni": "嘉手納町"
- },
- {
-  "url": "https://www.town.kadena.okinawa.jp/info/n6156.html",
-  "title": "「嘉手納町大学等学生応援給付金」のお知らせ（※申請期限が近づいています）",
-  "max": 50000,
-  "rate": "",
-  "deadline": "令和3年6月30日",
-  "dept": "",
-  "excerpt": "目的に「嘉手納町大学等学生応援給付金」給付事業を実施しております。",
-  "pref": "沖縄県",
-  "muni": "嘉手納町"
- },
- {
-  "url": "https://www.town.kadena.okinawa.jp/info/n6157.html",
-  "title": "「嘉手納町高校２年生・３年生応援給付金」のお知らせ（※申請期限が近づいています）",
-  "max": 20000,
-  "rate": "",
-  "deadline": "令和3年6月30日",
-  "dept": "",
-  "excerpt": "目的に「嘉手納町高校２年生・３年生応援給付金」給付事業を実施しております。",
   "pref": "沖縄県",
   "muni": "嘉手納町"
  },
@@ -31988,17 +31009,6 @@
   "muni": "西原町"
  },
  {
-  "url": "https://www.town.nishihara.okinawa.jp/soshiki/8/1821.html",
-  "title": "令和7年4月から保育所等に入れなかったことを理由とする育児休業給付金の支給対象期間の延長手続きが変わります",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "これまでは、保育所等の利用を申し込んだものの、当面入所できないことについて、市町村の発行する入所保留通知書などにより延長の要件を確認していましたが、令和7（2025）年4月より、これまでの確認に加え、保育所等の利用申し込",
-  "pref": "沖縄県",
-  "muni": "西原町"
- },
- {
   "url": "https://www.town.yonabaru.okinawa.jp/site/jyougesui/8197.html",
   "title": "令和8年度 下水道接続補助金",
   "max": 0,
@@ -32208,17 +31218,6 @@
   "muni": "伊是名村"
  },
  {
-  "url": "https://vill.izena.okinawa.jp/topics/1594279360/",
-  "title": "修学援助給付金",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和2年11月30日",
-  "dept": "",
-  "excerpt": "",
-  "pref": "沖縄県",
-  "muni": "伊是名村"
- },
- {
   "url": "https://vill.izena.okinawa.jp/topics/1596156412/",
   "title": "事業者等家賃補助事業のおしらせ",
   "max": 50000,
@@ -32347,50 +31346,6 @@
   "deadline": "",
   "dept": "町民課",
   "excerpt": "概要として、結婚披露宴の島内実施を促進し、町民の負担軽減と島内経済の活性化を図るためです。",
-  "pref": "沖縄県",
-  "muni": "久米島町"
- },
- {
-  "url": "https://www.town.kumejima.okinawa.jp/docs/2024021600030/",
-  "title": "物価高騰支援給付金（子ども加算分）",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和6年2月22日",
-  "dept": "福祉課",
-  "excerpt": "対象世帯で、世帯主と基準日（令和５年１２月１日）において同一世帯となっている１８歳以下（平成１７年４月２日以降生まれ）の児童。",
-  "pref": "沖縄県",
-  "muni": "久米島町"
- },
- {
-  "url": "https://www.town.kumejima.okinawa.jp/docs/2024021600023/",
-  "title": "住民税均等割のみ課税世帯に対する物価高騰対応重点支援給付金（１０万円）",
-  "max": 100000,
-  "rate": "",
-  "deadline": "令和6年3月29日",
-  "dept": "福祉課",
-  "excerpt": "対象世帯 基準日（令和5年12月1日）時点において久米島町に住民登録があり、令和5年度分の住民税均等割のみ課税されている世帯（同世帯に住民税非課税者がいる世帯を含む）。",
-  "pref": "沖縄県",
-  "muni": "久米島町"
- },
- {
-  "url": "https://www.town.kumejima.okinawa.jp/docs/2023120500012/",
-  "title": "物価高騰給付金（１世帯当たり７万円）",
-  "max": 70000,
-  "rate": "",
-  "deadline": "令和6年3月15日",
-  "dept": "福祉課",
-  "excerpt": "対象に支援金（１世帯当たり７万円）を支給します。",
-  "pref": "沖縄県",
-  "muni": "久米島町"
- },
- {
-  "url": "https://www.town.kumejima.okinawa.jp/docs/2025022200014/",
-  "title": "令和６年度 物価高騰対応重点支援臨時給付金",
-  "max": 30000,
-  "rate": "",
-  "deadline": "令和7年5月30日",
-  "dept": "福祉課",
-  "excerpt": "対象児童１人あたり２万円が加算されます。",
   "pref": "沖縄県",
   "muni": "久米島町"
  },
@@ -33066,17 +32021,6 @@
   "muni": "大任町"
  },
  {
-  "url": "https://www.town.kanda.lg.jp/adv/ba.php?id=76",
-  "title": "苅田町の給付金・補助金・助成金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "苅田町の行っている給付金や補助金、助成金などのうち、条件を満たす町民の皆さまが利用できるものをご紹介します。",
-  "pref": "福岡県",
-  "muni": "苅田町"
- },
- {
   "url": "https://www.town.kanda.lg.jp/page/1334.html",
   "title": "保育士・幼稚園教諭等就職支援金",
   "max": 0,
@@ -33737,39 +32681,6 @@
   "muni": "新富町"
  },
  {
-  "url": "http://www.town.shintomi.lg.jp/soshiki/kichitaisaku/kitikyufukin/3527.html",
-  "title": "基地周辺生活環境影響対策給付金について（お知らせ）",
-  "max": 20000,
-  "rate": "",
-  "deadline": "",
-  "dept": "基地対策課",
-  "excerpt": "対象者へのお知らせ お振込みの約1週間前までに、振込日および振込口座を記載したお知らせを送付いたします。",
-  "pref": "宮崎県",
-  "muni": "新富町"
- },
- {
-  "url": "http://www.town.shintomi.lg.jp/soshiki/kichitaisaku/kitikyufukin/index.html",
-  "title": "基地周辺生活環境影響対策給付金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "基地対策課",
-  "excerpt": "",
-  "pref": "宮崎県",
-  "muni": "新富町"
- },
- {
-  "url": "http://www.town.shintomi.lg.jp/soshiki/kichitaisaku/kitikyufukin/3598.html",
-  "title": "給付金の振込",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和8年11月3日",
-  "dept": "基地対策課",
-  "excerpt": "【令和8年11月26日の給付金振込について】 令和8年11月3日までにマイナンバーカードの公金受取口座を登録された約800名へ11月26日（木曜日）に給付金を振り込みました。入金のご確認をお願いします。",
-  "pref": "宮崎県",
-  "muni": "新富町"
- },
- {
   "url": "http://www.town.shintomi.lg.jp/soshiki/shogaigakushu/gyomu/7/japan-heritage/3266.html",
   "title": "地域資源を活用した日本遺産関連商品開発補助金",
   "max": 500000,
@@ -34122,17 +33033,6 @@
   "muni": "宜野座村"
  },
  {
-  "url": "https://www.vill.ginoza.okinawa.jp/soshiki/1001/oshirase/975.html",
-  "title": "令和6年度物価高騰対応重点支援給付金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "総務課",
-  "excerpt": "令和6年度 物価高騰給付金 (PDFファイル: 1.1MB)",
-  "pref": "沖縄県",
-  "muni": "宜野座村"
- },
- {
   "url": "https://www.vill.ginoza.okinawa.jp/soshiki/1008/4/1305.html",
   "title": "令和8年度宜野座村若者就業支援事業補助金",
   "max": 0,
@@ -34142,17 +33042,6 @@
   "excerpt": "宜野座村では一般社団法人沖縄産業開発青年協会第168期青年隊（令和8年4月）へ入隊される方へ資格取得に必要な費用を補助します。",
   "pref": "沖縄県",
   "muni": "宜野座村"
- },
- {
-  "url": "https://www.town.kin.okinawa.jp/soshiki/somuka/2297.html",
-  "title": "物価高騰対応支援給付金 確認書類提出用フォーム",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "給付金対策室",
-  "excerpt": "金武町物価高騰対応支援給付金の確認書類提出用フォームを設置しました。",
-  "pref": "沖縄県",
-  "muni": "金武町"
  },
  {
   "url": "https://www.town.kin.okinawa.jp/kurashi_tetsuzuki/jogesuido/gesuido/2276.html",
@@ -34254,28 +33143,6 @@
   "muni": "中城村"
  },
  {
-  "url": "https://www.vill.zamami.okinawa.jp/article/1796007313/",
-  "title": "令和8年度 座間味村物価高騰対策くらし応援給付金",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和9年1月8日",
-  "dept": "ジは住民課",
-  "excerpt": "（１）基準日（令和8年10月31日）以前から座間味村にお住いの世帯で下記条件を満たす方。",
-  "pref": "沖縄県",
-  "muni": "座間味村"
- },
- {
-  "url": "https://www.vill.zamami.okinawa.jp/kurashi/kyufukin/1772183525/",
-  "title": "食料品等物価高騰対策・島ちゃび解消支援給付金",
-  "max": 43000,
-  "rate": "",
-  "deadline": "令和8年3月10日",
-  "dept": "ジは住民課",
-  "excerpt": "",
-  "pref": "沖縄県",
-  "muni": "座間味村"
- },
- {
   "url": "https://www.vill.zamami.okinawa.jp/sonsei/zaisei/hojokin/",
   "title": "沖縄県離島活性化推進事業費補助金",
   "max": 0,
@@ -34344,17 +33211,6 @@
  {
   "url": "https://www.town.taketomi.lg.jp/guide/gomi_recycle/1588055685/",
   "title": "使用済自動車等海上輸送費補助金の申請",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "",
-  "pref": "沖縄県",
-  "muni": "竹富町"
- },
- {
-  "url": "https://www.town.taketomi.lg.jp/soshiki/zeimu/kyuhukinkazeihikazei/",
-  "title": "新型コロナウイルス感染症に関連する給付金等に係る税務上の(課税・非課税)の取扱い",
   "max": 0,
   "rate": "",
   "deadline": "",
@@ -34481,17 +33337,6 @@
   "deadline": "",
   "dept": "",
   "excerpt": "目的に、補助事業者を募集します。",
-  "pref": "沖縄県",
-  "muni": "竹富町"
- },
- {
-  "url": "https://www.town.taketomi.lg.jp/topics/1769395879/",
-  "title": "【1万円給付】生活支援給付金",
-  "max": 10000,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "対象に1人あたり10,000円の生活支援給付金を支給します。",
   "pref": "沖縄県",
   "muni": "竹富町"
  },
