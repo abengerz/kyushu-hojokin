@@ -19,8 +19,9 @@ jGrants には市区町村の独自制度がほとんど登録されていない
                                          # 分割実行。担当分だけを別ファイルに出す。
                                          # まとめるのは municipal_merge.py
 """
-import datetime, gzip, html, json, os, re, sys, threading, time
+import datetime, gzip, html, json, os, re, socket, sys, threading, time
 import muni_filter
+import ssl
 import urllib.error, urllib.parse, urllib.request
 
 CACHE_LOCK = threading.Lock()
@@ -141,9 +142,77 @@ def fetch(url, timeout=25, tries=3):
             time.sleep(1.2 * (i + 1))
 
 
+# 中間CAを送ってこないサーバ向けに、足りない1枚を補って検証するための文脈。
+# host -> SSLContext（補えた）/ None（補えなかった）
+_AIA_CTX = {}
+_AIA_LOCK = threading.Lock()
+
+# 証明書(DER)の中に素のASCIIで入っている caIssuers の在り処。
+# ASN.1 を解かずに拾っているが、拾った1枚で検証が通ることを必ず確かめてから使う。
+_AIA_URL = re.compile(rb"https?://[A-Za-z0-9._~:/?#\[\]@!$&'()*+,;=%-]+?\.(?:crt|cer|der|p7c)")
+
+
+def _aia_context(host, port=443, timeout=15):
+    """中間CAを送ってこないサーバのために、AIA から中間CAを取って文脈を作る。
+
+    直方市 www.city.nogata.fukuoka.jp は中間CA（GeoTrust TLS RSA CA G1）を
+    送ってこない。macOS やブラウザは証明書の AIA を見て足りない1枚を自分で
+    取りに行くので手元では繋がるが、Linux の OpenSSL はそれをしない。
+    そのため GitHub Actions でだけ「トップ取得失敗 URLError」になり、
+    「0件なら前回を残す」規則で古いデータが据え置かれていた。
+
+    検証は切らない。足りない1枚を補ったうえで、ふつうに検証する。
+    補っても検証が通らなければ None を返し、呼び出し側は元の失敗のままにする。
+    """
+    with _AIA_LOCK:
+        if host in _AIA_CTX:
+            return _AIA_CTX[host]
+    ctx = None
+    try:
+        # 検証なしで繋いで、サーバの証明書そのものを手に入れる。
+        # ここで取るのは「次にどこへ取りに行けばよいか」だけで、信用はしない。
+        bare = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+        bare.check_hostname = False
+        bare.verify_mode = ssl.CERT_NONE
+        with socket.create_connection((host, port), timeout) as sock:
+            with bare.wrap_socket(sock, server_hostname=host) as tls:
+                der = tls.getpeercert(binary_form=True)
+        m = _AIA_URL.search(der or b"")
+        if m:
+            u = m.group(0).decode("ascii")
+            req = urllib.request.Request(u, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                raw = r.read(200_000)
+            pem = raw.decode("ascii") if raw.lstrip()[:1] == b"-" else ssl.DER_cert_to_PEM_cert(raw)
+            cand = ssl.create_default_context()
+            cand.load_verify_locations(cadata=pem)
+            # 補った1枚で本当に検証が通るか、ここで確かめる。通らなければ使わない。
+            with socket.create_connection((host, port), timeout) as sock:
+                with cand.wrap_socket(sock, server_hostname=host):
+                    pass
+            ctx = cand
+    except Exception:
+        ctx = None
+    with _AIA_LOCK:
+        _AIA_CTX[host] = ctx
+    return ctx
+
+
 def _fetch_once(url, timeout=25):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,*/*"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+    try:
+        return _open(req, timeout, None)
+    except urllib.error.URLError as e:
+        if not isinstance(getattr(e, "reason", None), ssl.SSLCertVerificationError):
+            raise
+        ctx = _aia_context(urllib.parse.urlsplit(url).hostname or "")
+        if ctx is None:
+            raise
+        return _open(req, timeout, ctx)
+
+
+def _open(req, timeout, ctx):
+    with urllib.request.urlopen(req, timeout=timeout, context=ctx) as r:
         raw = r.read(1_500_000)
         if raw[:2] == b"\x1f\x8b":
             raw = gzip.decompress(raw)
