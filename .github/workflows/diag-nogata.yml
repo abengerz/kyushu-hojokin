@@ -1,0 +1,36 @@
+# 直方市が Actions からだけ取れない原因を調べる使い捨ての診断。
+# 原因が分かったら消してよい。
+name: diag nogata
+on:
+  workflow_dispatch:
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 出口IPと国
+        run: curl -s --max-time 20 https://ipinfo.io/json || true
+      - name: DNS
+        run: getent ahosts www.city.nogata.fukuoka.jp || true
+      - name: curl（詳細）
+        run: curl -sS -o /dev/null -w 'code=%{http_code} time=%{time_total}\n' --max-time 30 -v https://www.city.nogata.fukuoka.jp/ 2>&1 | tail -25 || true
+      - name: TLS だけ
+        run: timeout 30 openssl s_client -connect www.city.nogata.fukuoka.jp:443 -servername www.city.nogata.fukuoka.jp </dev/null 2>&1 | head -12 || true
+      - name: python urllib（巡回と同じ経路）
+        run: |
+          python3 - <<'PY'
+          import urllib.request, socket, traceback
+          UA="Mozilla/5.0 (compatible; kyushu-hojokin/1.0)"
+          for to in (10, 30):
+              try:
+                  req=urllib.request.Request("https://www.city.nogata.fukuoka.jp/",
+                                             headers={"User-Agent":UA,"Accept":"text/html,*/*"})
+                  with urllib.request.urlopen(req, timeout=to) as r:
+                      print(f"timeout={to}: OK {r.status} {len(r.read(2000))}bytes")
+              except Exception as e:
+                  print(f"timeout={to}: {type(e).__name__}: {e}")
+                  print("  reason:", repr(getattr(e,'reason',None)))
+          PY
+      - name: 素のTCP
+        run: timeout 20 bash -c 'cat < /dev/null > /dev/tcp/www.city.nogata.fukuoka.jp/443 && echo "TCP 443 到達OK"' || echo "TCP 443 到達NG"
