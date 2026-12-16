@@ -88,6 +88,15 @@ SITE_OVERRIDE = {
     # www.kimotsuki-town.jp は本文20バイトの壊れたページを返す（UAを変えても同じ）。
     # www 無しが本物（57KB・リンク133本）。
     "肝付町": "https://kimotsuki-town.jp/",
+    # 2026-12-16 点検で修正
+    # city.imari.saga.jp は「新しいアドレスへ移動しました」の案内1枚（本文2,316字・
+    # リンク1本）。HTTPリダイレクトではなく meta refresh なので urllib は追わず、
+    # 唯一の lg.jp へのリンクもホスト不一致で捨てられて1ページで終わっていた。
+    "伊万里市": "https://www.city.imari.lg.jp/",
+    # トップは「くらし・行政／移住／観光」の3リンクだけの振り分け玄関。
+    # ENTRY_RE に当たる語が無いので入口0件→サイト全体モードになり、さらに玄関が
+    # 深さを1段食うため制度ページが MAX_DEPTH の外に出ていた。本体は /default.html。
+    "苓北町": "https://reihoku-kumamoto.jp/default.html",
 }
 
 
