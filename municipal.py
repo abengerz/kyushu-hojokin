@@ -260,6 +260,13 @@ A_BAD_AFTER = re.compile(r"^[^。\n]{0,8}?(?:負担額|自己負担|保護者負
 # ここで落ちる（奄美市・直方市・鹿島市ほか）。
 A_AFTER_BAD = re.compile(r"^\s*(?:以上|超|を超|未満)")
 
+# 保険の賠償限度額は補助金ではない。指宿市「共生・協働支援事業(市民活動補償制度)」の
+# 「1事故につき3億円」を補助上限として拾い、全体の高額2位に並んでいた。
+# 実在ページ321件に当てたところ「賠償」が出てくるのは2件だけで、
+# もう1件（肝付町）は応募条件「PL保険に加入していること」の中にあって
+# 金額からは離れている。だから数字のすぐ手前だけを見る。
+A_INSURANCE = re.compile(r"賠償")
+
 # 「◯◯円を超える補助金の交付はできません」のように、超過分を明確に断る書き方。
 # これは条件ではなく上限そのもの。
 _CAP_DENY = re.compile(r"を?超える?[^。\n]{0,14}?"
@@ -362,6 +369,8 @@ def _amount_ok(t, m, keyword_first):
     if first is None:
         return False
     num_at = m.start(first)
+    if A_INSURANCE.search(t[max(0, num_at - 30):num_at]):
+        return False
     if A_UNIT.search(t[max(0, num_at - 14):num_at]):
         return False
     if A_BAD_AFTER.search(t[m.end():m.end() + 14]):
