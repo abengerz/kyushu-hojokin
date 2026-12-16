@@ -222,7 +222,7 @@
  {
   "url": "https://www.pref.fukuoka.lg.jp/contents/lpshien.html",
   "title": "ＬＰガス料金高騰対策支援事業",
-  "max": 7700,
+  "max": 0,
   "rate": "",
   "deadline": "",
   "dept": "防災危機管理局",
@@ -277,7 +277,7 @@
  {
   "url": "https://www.pref.fukuoka.lg.jp/contents/cycle-hojo.html",
   "title": "サイクルスタンド整備等補助金",
-  "max": 8000,
+  "max": 18000,
   "rate": "3分の2",
   "deadline": "",
   "dept": "観光局",
@@ -1672,6 +1672,83 @@
   "muni": "宮崎県"
  },
  {
+  "url": "https://www.pref.miyazaki.lg.jp/sangyoseisaku/kense/johotsushin/20240312131344.html",
+  "title": "令和6年度産業デジタル実装支援事業費補助金",
+  "max": 0,
+  "rate": "",
+  "deadline": "令和6年5月31日",
+  "dept": "総合政策部産業政策課",
+  "excerpt": "対象に、 県内のモデルケース となるような効率化・省力化等の 生産性向上 につながる デジタル技術等の導入 や、デジタル技術を活用した 経営の変革(DX) を支援するものです。",
+  "pref": "宮崎県",
+  "muni": "宮崎県"
+ },
+ {
+  "url": "https://www.pref.miyazaki.lg.jp/sangyoseisaku/kense/johotsushin/20240513181111.html",
+  "title": "【2次募集】令和6年度産業デジタル実装支援事業費補助金TYPE2・3",
+  "max": 0,
+  "rate": "",
+  "deadline": "令和6年6月28日",
+  "dept": "総合政策部産業政策課",
+  "excerpt": "対象に、 県内のモデルケース となるような効率化・省力化等の 生産性向上 につながる デジタル技術等の導入 や、デジタル技術を活用した 経営の変革(DX) を支援するものです。",
+  "pref": "宮崎県",
+  "muni": "宮崎県"
+ },
+ {
+  "url": "https://www.pref.miyazaki.lg.jp/sangyoseisaku/kense/johotsushin/20240626135007.html",
+  "title": "【3次募集】令和6年度産業デジタル実装支援事業費補助金TYPE2・3",
+  "max": 0,
+  "rate": "",
+  "deadline": "令和6年8月1日",
+  "dept": "総合政策部産業政策課",
+  "excerpt": "対象に、 県内のモデルケース となるような効率化・省力化等の 生産性向上 につながる デジタル技術等の導入 や、デジタル技術を活用した 経営の変革(DX) を支援するものです。",
+  "pref": "宮崎県",
+  "muni": "宮崎県"
+ },
+ {
+  "url": "https://www.pref.miyazaki.lg.jp/sangyoseisaku/kense/johotsushin/20260309112425.html",
+  "title": "物価高騰対策DX推進事業費補助金（令和7年度補正予算）",
+  "max": 0,
+  "rate": "",
+  "deadline": "令和8年5月15日",
+  "dept": "宮崎県産業政策課",
+  "excerpt": "県 内の中小企業・小規模事業者等 県内に本社若しくは主たる事務所を有し、今後も県内で事業活動を展開し続ける予定であること。",
+  "pref": "宮崎県",
+  "muni": "宮崎県"
+ },
+ {
+  "url": "https://www.pref.miyazaki.lg.jp/sangyoseisaku/kense/johotsushin/20260420190300.html",
+  "title": "令和8年度産業DX推進事業費補助金",
+  "max": 0,
+  "rate": "",
+  "deadline": "令和8年6月12日",
+  "dept": "総合政策部産業政策課",
+  "excerpt": "県 内の中小企業・小規模事業者等 県内に本社若しくは主たる事務所を有し、又は宮崎県若しくは県内市町村より企業立地認定を受け、今後も県内で事業活動を展開し続ける予定であること。",
+  "pref": "宮崎県",
+  "muni": "宮崎県"
+ },
+ {
+  "url": "https://www.pref.miyazaki.lg.jp/koyorodoseisaku/shigoto/rodo/20260410143521.html",
+  "title": "【申請期間延長】「宮崎県賃上げ対応緊急支援金」の申請受付に係るご案内",
+  "max": 70000,
+  "rate": "",
+  "deadline": "令和8年9月30日",
+  "dept": "県賃上げ対応緊急支援事務局",
+  "excerpt": "対象従業員1名あたり7万円の賃上げ対応緊急支援金を支給しておりますが、このたび、 申請期間を1か月間延長し、10月31日までとしました。",
+  "pref": "宮崎県",
+  "muni": "宮崎県"
+ },
+ {
+  "url": "https://www.pref.miyazaki.lg.jp/gyogyo-kanri/shigoto/suisangyo/20250827132223.html",
+  "title": "水産業強化支援事業事後評価報告書",
+  "max": 0,
+  "rate": "",
+  "deadline": "",
+  "dept": "農政水産部水産局",
+  "excerpt": "掲載開始日：2025年8月29日 更新日：2026年7月8日",
+  "pref": "宮崎県",
+  "muni": "宮崎県"
+ },
+ {
   "url": "https://www.pref.miyazaki.lg.jp/kigyoshinko/shigoto/shokogyo/20250424133004.html",
   "title": "令和7年度ものづくり企業海外販路開拓・拡大支援事業費補助金について【追加募集】",
   "max": 500000,
@@ -1837,6 +1914,28 @@
   "muni": "宮崎県"
  },
  {
+  "url": "https://www.pref.miyazaki.lg.jp/kokokyoiku/kyoikukosodate/kyoiku/20260708100549.html",
+  "title": "令和8年度【世界とつながる高校生海外留学支援事業】海外留学実践体験研修（グローバル・リーダー育成海外研修、グローバル・アントレプレナー育成海外研修）、海外ファームステイ等実践体験研修を実施",
+  "max": 0,
+  "rate": "",
+  "deadline": "令和8年9月4日",
+  "dept": "教育委員会高校教育課",
+  "excerpt": "対象とした海外留学実践体験研修（グローバル・リーダー育成海外研修、グローバル・アントレプレナー育成海外研修）、海外ファームステイ等実践体験研修を実施します。",
+  "pref": "宮崎県",
+  "muni": "宮崎県"
+ },
+ {
+  "url": "https://www.pref.miyazaki.lg.jp/kokokyoiku/kyoikukosodate/kyoiku/20260527085123.html",
+  "title": "令和8年度高校生留学促進補助事業",
+  "max": 100000,
+  "rate": "",
+  "deadline": "令和9年3月31日",
+  "dept": "教育委員会高校教育課",
+  "excerpt": "対象に、個人等で企画した留学の必要経費を支援します。",
+  "pref": "宮崎県",
+  "muni": "宮崎県"
+ },
+ {
   "url": "https://www.pref.miyazaki.lg.jp/shokoseisaku/shigoto/shokogyo/20260709182720.html",
   "title": "中小企業のための支援事業案内2026",
   "max": 0,
@@ -1888,17 +1987,6 @@
   "deadline": "令和7年6月13日",
   "dept": "は宮崎県薬務対策室",
   "excerpt": "光熱費やガソリン代等の高騰の影響を受ける宮崎県内の薬局に対して、支援金を支給することで、事業者の負担の軽減を図り、福祉サービス等の安定した提供を図ります。",
-  "pref": "宮崎県",
-  "muni": "宮崎県"
- },
- {
-  "url": "https://www.pref.miyazaki.lg.jp/koyorodoseisaku/shigoto/rodo/20260410143521.html",
-  "title": "【申請期間延長】「宮崎県賃上げ対応緊急支援金」の申請受付に係るご案内",
-  "max": 70000,
-  "rate": "",
-  "deadline": "令和8年9月30日",
-  "dept": "県賃上げ対応緊急支援事務局",
-  "excerpt": "対象従業員1名あたり7万円の賃上げ対応緊急支援金を支給しておりますが、このたび、 申請期間を1か月間延長し、10月31日までとしました。",
   "pref": "宮崎県",
   "muni": "宮崎県"
  },
@@ -2778,7 +2866,7 @@
   "rate": "",
   "deadline": "",
   "dept": "沖縄県商工労働部産業政策課",
-  "excerpt": "対象期間：令和8年7～9月） ここから本文です。",
+  "excerpt": "対象期間：令和8年7～9月）",
   "pref": "沖縄県",
   "muni": "沖縄県"
  },
@@ -3324,7 +3412,7 @@
  {
   "url": "https://www.city.kitakyushu.lg.jp/contents/09801348.html",
   "title": "令和8年度「北九州市生産性向上・賃金引上げ応援補助金」・「北九州市生産性向上・賃金引上げ奨励金」",
-  "max": 100000,
+  "max": 500000,
   "rate": "95％",
   "deadline": "令和9年2月28日",
   "dept": "",
@@ -4160,7 +4248,7 @@
  {
   "url": "https://www.city.kurume.fukuoka.jp/1090sangyou/2070nourin/3200yukyunoutisaisei/index.html",
   "title": "遊休農地再生事業費補助金",
-  "max": 1000000,
+  "max": 1500000,
   "rate": "2分の1",
   "deadline": "",
   "dept": "農政部農政課",
@@ -4655,7 +4743,7 @@
  {
   "url": "https://www.city.yanagawa.fukuoka.jp/kosodate/kosodate-shien/6812.html",
   "title": "子ども食堂等応援事業補助金",
-  "max": 10000,
+  "max": 120000,
   "rate": "",
   "deadline": "令和9年2月28日",
   "dept": "子育て支援課",
@@ -5018,7 +5106,7 @@
  {
   "url": "https://www.city.chikugo.lg.jp/shigoto/_6128/_31002.html",
   "title": "トラック運送事業者支援金事業",
-  "max": 20000,
+  "max": 1000000,
   "rate": "",
   "deadline": "令和9年1月15日",
   "dept": "建設経済部",
@@ -6591,7 +6679,7 @@
  {
   "url": "https://www.city.asakura.lg.jp/soshiki/24/2538.html",
   "title": "新規就農者の支援事業 経営開始資金",
-  "max": 5000,
+  "max": 125000,
   "rate": "",
   "deadline": "",
   "dept": "",
@@ -6778,7 +6866,7 @@
  {
   "url": "https://www.city.miyama.lg.jp/s034/kurashi/120/050/20210622155239.html",
   "title": "業務改善助成金制度",
-  "max": 30,
+  "max": 0,
   "rate": "",
   "deadline": "",
   "dept": "環境経済部",
@@ -7053,7 +7141,7 @@
  {
   "url": "https://www.town.umi.lg.jp/soshiki/60/48680.html",
   "title": "小規模事業者等持続化支援補助金",
-  "max": 5000,
+  "max": 125000,
   "rate": "",
   "deadline": "",
   "dept": "町長部局",
@@ -7295,7 +7383,7 @@
  {
   "url": "https://www.town.hisayama.fukuoka.jp/gyosei/iryo_kenko_fukushi/3209.html",
   "title": "福祉団体等活動促進補助事業（マイクロバス利用補助）",
-  "max": 5000,
+  "max": 25000,
   "rate": "",
   "deadline": "",
   "dept": "福祉課",
@@ -7603,7 +7691,7 @@
  {
   "url": "https://www.town.mizumaki.lg.jp/s035/kurashi/030/030/020/20200110031000.html",
   "title": "発酵促進剤購入補助制度",
-  "max": 465,
+  "max": 0,
   "rate": "",
   "deadline": "",
   "dept": "産業環境課",
@@ -7636,7 +7724,7 @@
  {
   "url": "https://www.town.mizumaki.lg.jp/s018/kosodate/030/040/095/20210917084923.html",
   "title": "家賃支払支援事業",
-  "max": 5000,
+  "max": 15000,
   "rate": "",
   "deadline": "",
   "dept": "子育て支援課",
@@ -7702,7 +7790,7 @@
  {
   "url": "https://www.town.onga.lg.jp/soshiki/30/86365.html",
   "title": "賃上げ支援金を活用しませんか",
-  "max": 10000,
+  "max": 400000,
   "rate": "",
   "deadline": "令和8年12月31日",
   "dept": "商工振興係",
@@ -7966,7 +8054,7 @@
  {
   "url": "https://www.town.kurate.lg.jp/business/syuryomenkyo_shienhojyo.html",
   "title": "狩猟免許取得助成補助金",
-  "max": 2000,
+  "max": 12000,
   "rate": "",
   "deadline": "",
   "dept": "所属課局",
@@ -11717,7 +11805,7 @@
  {
   "url": "https://www.city.nagasaki.lg.jp/page/5590.html",
   "title": "市民活動支援補助金（市民活動団体向け）",
-  "max": 50000,
+  "max": 100000,
   "rate": "2分の1",
   "deadline": "令和8年8月10日",
   "dept": "市民生活部",
@@ -12410,7 +12498,7 @@
  {
   "url": "https://www.city.omura.nagasaki.jp/digital/kurashi/dx/torikumi/eiseitsushinhojo.html",
   "title": "衛星通信機器設置費補助金",
-  "max": 6000,
+  "max": 176000,
   "rate": "5分の4",
   "deadline": "",
   "dept": "",
@@ -14291,7 +14379,7 @@
  {
   "url": "https://official.shinkamigoto.net/goto_culture_full.php?eid=07243&amp;wcid=j00003",
   "title": "文化・スポーツ合宿等の合宿に対して、来島費用を一部助成します！ ～新上五島町スポーツ団体等誘致促進事業補助金～",
-  "max": 1000,
+  "max": 100000,
   "rate": "",
   "deadline": "",
   "dept": "教育委員会事務局",
@@ -14687,7 +14775,7 @@
  {
   "url": "https://www.city.kumamoto.jp/kiji00315684/index.html",
   "title": "緑化補助制度のご案内 ～つながりの森づくり補助金～",
-  "max": 25000,
+  "max": 100000,
   "rate": "",
   "deadline": "",
   "dept": "",
@@ -15963,7 +16051,7 @@
  {
   "url": "https://www.city.yamaga.kumamoto.jp/kiji0033050/index.html",
   "title": "【全般】令和８年度山鹿市ケアプランデータ連携促進事業補助金",
-  "max": 100000,
+  "max": 200000,
   "rate": "",
   "deadline": "令和8年12月25日",
   "dept": "山鹿市長寿支援課",
@@ -16414,7 +16502,7 @@
  {
   "url": "https://www.city.uto.lg.jp/article/view/1020/43.html",
   "title": "【まちづくり基金助成金】LED防犯灯整備の取組《申請受付中》",
-  "max": 5000,
+  "max": 35000,
   "rate": "3/4",
   "deadline": "",
   "dept": "担当部",
@@ -16590,7 +16678,7 @@
  {
   "url": "https://www.city.kamiamakusa.kumamoto.jp/q/aview/486/17869.html",
   "title": "雇用促進住居手当補助金",
-  "max": 5000,
+  "max": 25000,
   "rate": "2分の1",
   "deadline": "令和11年3月31日",
   "dept": "",
@@ -18130,7 +18218,7 @@
  {
   "url": "https://www.vill.minamiaso.lg.jp/kiji00330/index.html",
   "title": "被災宅地復旧支援事業(基金事業)実施",
-  "max": 3000,
+  "max": 6333000,
   "rate": "",
   "deadline": "令和2年3月31日",
   "dept": "",
@@ -21463,7 +21551,7 @@
  {
   "url": "https://www.town.hiji.lg.jp/lifestagekarasagasu/hojoseido/zigyousha/2078.html",
   "title": "小規模事業者経営改善資金利子補給補助金",
-  "max": 85000,
+  "max": 0,
   "rate": "1％",
   "deadline": "",
   "dept": "",
@@ -23003,7 +23091,7 @@
  {
   "url": "https://www.town.mimata.lg.jp/contents/832.html",
   "title": "スポーツ・文化合宿補助金",
-  "max": 2000,
+  "max": 300000,
   "rate": "",
   "deadline": "",
   "dept": "企画商工課",
@@ -24697,7 +24785,7 @@
  {
   "url": "https://www.city.akune.lg.jp/kanko_bunka_sports/bunka/gasshuku/1659.html",
   "title": "文化系団体の合宿補助金",
-  "max": 1000,
+  "max": 200000,
   "rate": "",
   "deadline": "",
   "dept": "生涯学習課",
@@ -24708,7 +24796,7 @@
  {
   "url": "https://www.city.akune.lg.jp/kanko_bunka_sports/sports/gasshuku/1244.html",
   "title": "スポーツ系団体の合宿補助金",
-  "max": 1000,
+  "max": 200000,
   "rate": "",
   "deadline": "",
   "dept": "ツ推進課",
@@ -24873,7 +24961,7 @@
  {
   "url": "https://www.city.ibusuki.lg.jp/main/kyoiku/page017186.html",
   "title": "「指宿市スポーツ・文化合宿奨励金」",
-  "max": 1000,
+  "max": 200000,
   "rate": "",
   "deadline": "",
   "dept": "",
@@ -24917,7 +25005,7 @@
  {
   "url": "https://www.city.ibusuki.lg.jp/main/kyosei/kyosei/kyosei/page002930.html",
   "title": "共生・協働支援事業(市民活動補償制度)",
-  "max": 60000000,
+  "max": 300000000,
   "rate": "",
   "deadline": "",
   "dept": "地域づくり課",
@@ -25786,7 +25874,7 @@
  {
   "url": "https://www.city-kirishima.jp/kankyo/kurashi/gomi/shushu/hojokin.html",
   "title": "ごみの減量化・ごみ置き場補助金",
-  "max": 5000,
+  "max": 15000,
   "rate": "2分の1",
   "deadline": "",
   "dept": "市民環境部環境衛生課",
@@ -25940,7 +26028,7 @@
  {
   "url": "https://www.city.ichikikushikino.lg.jp/c-sales1/kanko/gassyuku.html",
   "title": "合宿等誘致促進補助金",
-  "max": 1000,
+  "max": 100000,
   "rate": "2分の1",
   "deadline": "",
   "dept": "",
@@ -26193,7 +26281,7 @@
  {
   "url": "https://www.city.minamisatsuma.lg.jp/business/shigoto-sangyo/suisangyo/e028114.html",
   "title": "キバレ海の担い手支援事業",
-  "max": 5000,
+  "max": 125000,
   "rate": "",
   "deadline": "",
   "dept": "商工水産課",
@@ -26703,7 +26791,7 @@
   "rate": "2分の1",
   "deadline": "",
   "dept": "農林水産部農林水産課",
-  "excerpt": "離島漁業再生支援交付金 奄美市漁業担い手育成支援事業について 奄美市漁業経営安定化支援事業 申請書ダウンロード 電子入札 ここから本文です。",
+  "excerpt": "次の1～4全てに該当している方が対象となります。",
   "pref": "鹿児島県",
   "muni": "奄美市"
  },
@@ -26714,7 +26802,7 @@
   "rate": "",
   "deadline": "",
   "dept": "農林水産部農林水産課",
-  "excerpt": "離島漁業再生支援交付金 奄美市漁業担い手育成支援事業について 奄美市漁業経営安定化支援事業 申請書ダウンロード 電子入札 ここから本文です。",
+  "excerpt": "漁業就業者の確保・育成を図る目的で、新規漁業従事者に対し、奨励金及び水揚げ手数料補助金を支給し、新規漁業従事者が継続的に活動できるよう支援する。",
   "pref": "鹿児島県",
   "muni": "奄美市"
  },
@@ -26886,7 +26974,7 @@
  {
   "url": "https://www.city.minamikyushu.lg.jp/kurashi_tetsuzuki/hojo_josei/9285.html",
   "title": "（事業者の方へ）自家消費型太陽光設備の設置費用の一部を補助します【南九州市地球温暖化対策事業補助金】",
-  "max": 50000,
+  "max": 10000000,
   "rate": "",
   "deadline": "令和8年10月30日",
   "dept": "市民生活課",
@@ -28738,7 +28826,7 @@
   "rate": "",
   "deadline": "",
   "dept": "経済観光部",
-  "excerpt": "対象者募集 ここから本文です。",
+  "excerpt": "対象に、デジタルトランスフォーメーション（DX）の推進を専門コンサルタントが一貫して伴走支援することにより、業務改善・生産性向上を図り、市内産業全体のデジタル化の底上げを目指すものです。",
   "pref": "沖縄県",
   "muni": "那覇市"
  },
@@ -29295,7 +29383,7 @@
  {
   "url": "https://www.city.nago.okinawa.jp/kurashi/2025050700036/",
   "title": "優良種畜導入事業補助金",
-  "max": 5000,
+  "max": 0,
   "rate": "",
   "deadline": "",
   "dept": "",
@@ -30274,7 +30362,7 @@
  {
   "url": "https://www.city.uruma.lg.jp/1005006000/contents/p000017.html",
   "title": "子育て短期支援事業（ショートステイ）",
-  "max": 2750,
+  "max": 0,
   "rate": "",
   "deadline": "令和8年9月1日",
   "dept": "こども未来部",
@@ -30791,7 +30879,7 @@
  {
   "url": "https://www.city.nanjo.okinawa.jp/jigyosha/nougyoushinkou/1664177323/",
   "title": "施設園芸農家等緊急対策支援事業支援金",
-  "max": 150000,
+  "max": 300000,
   "rate": "",
   "deadline": "令和5年2月28日",
   "dept": "",
@@ -31022,7 +31110,7 @@
  {
   "url": "https://www.nakijin.jp/pagtop/topics/2319.html",
   "title": "【事業主の皆さまへ】両立支援等助成金のご案内(6月15日更新)",
-  "max": 50000,
+  "max": 500000,
   "rate": "",
   "deadline": "",
   "dept": "沖縄労働局",
@@ -32826,7 +32914,7 @@
  {
   "url": "https://www.pref.kumamoto.jp/soshiki/65/50885.html",
   "title": "地場企業産業支援サービス業等立地促進補助金",
-  "max": 500000000,
+  "max": 150000000,
   "rate": "3分の1",
   "deadline": "",
   "dept": "産業支援課",
@@ -33288,7 +33376,7 @@
  {
   "url": "https://www.city.karatsu.lg.jp/site/navi/3261.html",
   "title": "新規就農者ステップアップ支援事業",
-  "max": 1500,
+  "max": 30000,
   "rate": "",
   "deadline": "",
   "dept": "農林水産部",
@@ -33299,7 +33387,7 @@
  {
   "url": "https://www.city.karatsu.lg.jp/site/navi/3259.html",
   "title": "新規就農者育成総合対策（経営開始資金、就農準備資金、経営発展支援事業）",
-  "max": 7500,
+  "max": 137500,
   "rate": "3分の1",
   "deadline": "",
   "dept": "農林水産部",
