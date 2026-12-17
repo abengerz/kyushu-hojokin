@@ -772,6 +772,55 @@ def extract(url, h):
     return rec
 
 
+# ---------------------------------------------------------------- 既知の置き場
+# 自治体サイトは、ナビのパスと実際の置き場が別系統のことがある。
+# 福岡市はトップの「環境・ごみ・リサイクル」が /lifeinformation/kankyou-gomi-recycle/
+# を指すのに、事業所向けの省エネ補助金は /kankyo/j-suishin/（環境局）にある。
+# 入口はトップページのリンク文字から作るので、この二重構造には構造的に届かない。
+# ENTRY_RE に「環境|医療|福祉」等を足しても範囲外31件のうち入るのは1件だけ、と
+# 実測で確認済み（2026-12-17）。拾えるのはナビ側のパスだけだからである。
+#
+# そこで、すでに保存してある制度のURLそのものを区画として使う。
+# 一つ抜き検証（その1件を知らない状態で、残りのURLから作った区画で届くか）では
+# 31件中24件が届いた。福岡市は8/8、飯塚市3/3、菊池市1/1。循環はしていない。
+#
+# 置き場そのものではなく「1段上」を使う。/article/view/1222/ のように記事1本ずつ
+# 別フォルダのサイトで、区画が記事1本ぶんにしかならないのを避けるため。
+# 1段上げると共通の親にまとまるので、効果が上がって区画数はむしろ減る
+# （菊池市 12区画→6区画、福岡市 23→19）。2段上げても+1件しか増えない。
+_KNOWN_CACHE = None
+
+
+def known_prefixes(muni_name, host):
+    """data/municipal.json に入っている、その自治体の制度URLから区画を作る。"""
+    global _KNOWN_CACHE
+    if _KNOWN_CACHE is None:
+        _KNOWN_CACHE = {}
+        try:
+            with open(os.path.join(ROOT, "data", "municipal.json"), encoding="utf-8") as f:
+                d = json.load(f)
+            for r in (d if isinstance(d, list) else d.get("records", [])):
+                m = r.get("muni")
+                u = r.get("url", "")
+                if not m or not u:
+                    continue
+                _KNOWN_CACHE.setdefault(m, []).append(u)
+        except Exception as e:
+            print(f"    既知URLの読み込みに失敗（区画は入口だけで作る）: {type(e).__name__}", flush=True)
+            _KNOWN_CACHE = {}
+    out = set()
+    for u in _KNOWN_CACHE.get(muni_name, []):
+        q = urllib.parse.urlparse(u)
+        if q.netloc != host:
+            continue
+        d = q.path if q.path.endswith("/") else q.path.rsplit("/", 1)[0] + "/"
+        parent = d.rstrip("/").rsplit("/", 1)[0] + "/"
+        # "/" まで戻ったものは使わない。サイト全体に広げるのと同じになってしまう。
+        if len(parent) > 1:
+            out.add(parent)
+    return out
+
+
 def harvest(pref, name, base, cache, force_whole=False):
     try:
         start, home = fetch(base, 30)
@@ -842,6 +891,13 @@ def harvest(pref, name, base, cache, force_whole=False):
     prefixes = sorted(set(p for p in prefixes if len(p) > 1))
     if whole_site or flat_site or not prefixes:
         prefixes = ["/"]
+    else:
+        # すでに制度が見つかっている置き場を区画に足す（known_prefixes を参照）。
+        # prefixes に足す。seeds に足すと len(seeds) < 6 の判定が狂い、
+        # 保存データが多い自治体ほど whole_site から外れてしまう。
+        _kn = known_prefixes(name, host)
+        if _kn:
+            prefixes = sorted(set(prefixes) | _kn)
 
     def in_scope(u):
         p = urllib.parse.urlparse(u).path
