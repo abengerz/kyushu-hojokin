@@ -624,6 +624,24 @@ SEIKA = f"""<section class="seika"><div class="wrap">
   ※ 一部の制度や、申請期限が極端に迫っている案件はお引き受けできない場合があります。</p>
 </div></section>"""
 
+def lead_cta(empty=False):
+    """一覧の手前に置く細い導線。
+
+    末尾の CTA はページの91%の位置にあり、そこまでスクロールした人は
+    全体の11%しかいなかった（2026-12-17 GA4実測・76人中8人）。
+    申請支援ページに着いた人は28日で1人。読み終わるのを待たずに、
+    リード文のすぐ下に一行だけ置く。
+    制度が0件の自治体では「この中のどれが」が成り立たないので文を変える。
+    """
+    msg = ("この自治体では制度が見つかっていませんが、県や国の制度で使えるものがあります。"
+           "<b>探すところから無料で相談できます。</b>"
+           if empty else
+           "この中のどれが自社で使えるかを見るところまでは無料です。"
+           "<b>着手金0円、採択されなければ報酬はいただきません。</b>")
+    return (f'<div class="lead-cta"><p>{msg}</p>'
+            f'<a class="more" href="{U("contact/")}">無料で相談する</a></div>')
+
+
 CTA = f"""<div class="cta"><div class="wrap narrow">
 <h2>制度は見つかった。次は「通る申請書」をつくる番。</h2>
 <p>要件の確認から事業計画書の作成、採択後の実績報告まで支援します。<strong style="color:var(--ink)">着手金0円・完全成果報酬5%〜</strong>なので、まずは無料の相談枠から。</p>
@@ -2621,7 +2639,7 @@ def build_municipal():
         pref_more = (f'<div style="margin-top:22px"><a class="more" href="{U("pref/" + pslug + "/")}">'
                      f'{pref}の補助金をすべて見る</a></div>')
         if ms:
-            _main = muni_rows(ms) + MUNI_NOTE
+            _main = lead_cta() + muni_rows(ms) + MUNI_NOTE
         else:
             _site = _MSITE.get((pref, name))
             _main = ('<div class="empty">'
@@ -2631,7 +2649,7 @@ def build_municipal():
                         f'<a class="more" href="{esc(_site)}" target="_blank" '
                         f'rel="nofollow noopener">{name}の公式サイトを見る</a></div>'
                         if _site else '')
-                     + '</div>')
+                     + '</div>' + lead_cta(empty=True))
         secs = [("MUNICIPAL", disp, lead, _main, "h1")]
         if guide:
             secs.append(("GUIDE", f"{name}の制度の内訳", "", guide, "h2"))
