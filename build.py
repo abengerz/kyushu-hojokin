@@ -674,8 +674,8 @@ def build_index():
 <div class="hero">{HERO_ART}<div class="wrap">
   <div>
     <p class="eyebrow">KYUSHU &amp; OKINAWA / 8 PREFECTURES</p>
-    <h1 class="hero-t">補助金は、探すより<br><span style="white-space:nowrap"><span class="u">通す</span>ほうが難しい。</span></h1>
-    <p class="hero-sub">九州・沖縄8県の制度を集めました。見つけたあとの
+    <h1 class="hero-t"><span style="white-space:nowrap">利益を待って投資するより、</span><br><span style="white-space:nowrap"><span class="u">投資してから</span>、利益を出す。</span></h1>
+    <p class="hero-sub">九州・沖縄8県の補助金・助成金を集めました。探すところから
     <span style="white-space:nowrap">「通すところ」</span>まで、まるごと引き受けます。</p>
     <form class="hero-search" action="{U('search/')}" method="get">
       <div class="hs-kw">
