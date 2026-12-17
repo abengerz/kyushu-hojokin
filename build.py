@@ -143,6 +143,19 @@ for sid, base in idx.items():
         "dl": de,
     })
 
+# jGrants が返す九州・沖縄の813件は、2020〜2021年に締め切られたものが
+# 約530件（65%）を占めていた（2026-12-18 実測）。「熊本県の制度を722件
+# 収集しました」と名乗りながら、その大半が5年以上前に終わった公募という
+# 状態だったので、締切から2年たったものは載せないことにした（本人決裁）。
+# 失うのは28日で表示342・クリック3（サイト全体の6%・2.5%）。
+# 落とすと /subsidy/{id}/ のページも作られなくなる＝404になるので、
+# 基準を緩めるときは一度に戻さず、消えたURLが再び現れることに注意する。
+STALE_DAYS = 730
+_stale = TODAY - datetime.timedelta(days=STALE_DAYS)
+_before = len(RECS)
+RECS = [r for r in RECS if not (r["dl"] and r["dl"] < _stale)]
+print(f"締切から{STALE_DAYS}日より前の公募を除外: {_before - len(RECS)}件 → 残り{len(RECS)}件")
+
 RECS.sort(key=lambda r: (0 if r["status"]=="open" else 1 if r["status"]=="soon" else 2,
                          r["dl"] or datetime.date(2099,1,1), -(r["max"] or 0)))
 
