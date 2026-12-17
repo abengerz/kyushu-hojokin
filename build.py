@@ -624,20 +624,23 @@ SEIKA = f"""<section class="seika"><div class="wrap">
   ※ 一部の制度や、申請期限が極端に迫っている案件はお引き受けできない場合があります。</p>
 </div></section>"""
 
-def lead_cta(empty=False):
+def lead_cta(kind="list"):
     """一覧の手前に置く細い導線。
 
     末尾の CTA はページの91%の位置にあり、そこまでスクロールした人は
     全体の11%しかいなかった（2026-12-17 GA4実測・76人中8人）。
     申請支援ページに着いた人は28日で1人。読み終わるのを待たずに、
     リード文のすぐ下に一行だけ置く。
-    制度が0件の自治体では「この中のどれが」が成り立たないので文を変える。
+    制度が0件のページでは「この中のどれが」が成り立たないので文を変える。
     """
-    msg = ("この自治体では制度が見つかっていませんが、県や国の制度で使えるものがあります。"
-           "<b>探すところから無料で相談できます。</b>"
-           if empty else
-           "この中のどれが自社で使えるかを見るところまでは無料です。"
-           "<b>着手金0円、採択されなければ報酬はいただきません。</b>")
+    msg = {
+        "list": ("この中のどれが自社で使えるかを見るところまでは無料です。"
+                 "<b>着手金0円、採択されなければ報酬はいただきません。</b>"),
+        "muni_empty": ("この自治体では制度が見つかっていませんが、県や国の制度で"
+                       "使えるものがあります。<b>探すところから無料で相談できます。</b>"),
+        "pref_empty": ("県に限定されたものは今ありませんが、全国公募や市区町村の制度なら"
+                       "使えます。<b>探すところから無料で相談できます。</b>"),
+    }[kind]
     return (f'<div class="lead-cta"><p>{msg}</p>'
             f'<a class="more" href="{U("contact/")}">無料で相談する</a></div>')
 
@@ -1124,7 +1127,9 @@ def build_prefs():
 
 <section><div class="wrap">
  {sec_h("LOCAL","{}に限定された、受付中の制度".format(n), "全国公募ではなく、地域が限定されている制度です。競争相手が少なく、通りやすい傾向があります。")}
+ {lead_cta("list") if local else ""}
  {rows(local[:20])}
+ {"" if local else lead_cta("pref_empty")}
 </div></section>
 
 <section class="alt"><div class="wrap">
@@ -2649,7 +2654,7 @@ def build_municipal():
                         f'<a class="more" href="{esc(_site)}" target="_blank" '
                         f'rel="nofollow noopener">{name}の公式サイトを見る</a></div>'
                         if _site else '')
-                     + '</div>' + lead_cta(empty=True))
+                     + '</div>' + lead_cta("muni_empty"))
         secs = [("MUNICIPAL", disp, lead, _main, "h1")]
         if guide:
             secs.append(("GUIDE", f"{name}の制度の内訳", "", guide, "h2"))
