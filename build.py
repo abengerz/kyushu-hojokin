@@ -1771,10 +1771,55 @@ def cards(items, cls=""):
 # ================================================================ 九州・沖縄マップ
 KMAP = json.load(open(os.path.join(ROOT, "data", "kyushu_map.json"), encoding="utf-8"))
 
+# ⚠️ 2026-12-17 本島から離れた島を落としている。地を濃紺にしたので、
+#    何も無い海がそのまま濃紺の面積になってしまうため。透かしだった
+#    ころは見えていなかった余白である。落とすのは空白の原因になって
+#    いた遠い島だけで、平戸・天草・長島と本土まわりの小島は残す。
+#    沖縄は左下の別枠に入れている（kmap を参照）。
+#    data/kyushu_map.json は触らない。県カードのサムネ（thumbs）は
+#    別のデータなので、ここの間引きの影響を受けない。
+_DROP_ISLES = {
+    "nagasaki": [(70.3, 0.0, 89.6, 34.8),      # 対馬
+                 (66.0, 31.8, 79.2, 52.8),     # 壱岐
+                 (25.3, 161.9, 46.6, 180.8),   # 五島（福江）
+                 (53.5, 130.8, 67.1, 160.3),   # 五島（宇久・小値賀）
+                 (44.9, 154.6, 51.4, 161.7),   # 五島の小島
+                 (51.2, 150.4, 56.3, 157.9),
+                 (42.0, 158.0, 47.6, 164.8),
+                 (59.1, 119.1, 65.2, 123.9),
+                 (56.0, 126.1, 60.9, 129.2)],
+    "kagoshima": [(152.5, 359.4, 173.5, 380.0),  # 奄美大島
+                  (135.9, 357.6, 144.4, 363.4),  # 徳之島
+                  (101.1, 247.3, 111.5, 261.7),  # 甑島
+                  (112.5, 239.6, 120.7, 246.5)], # 甑島の小島
+}
+
+def _trim_isles():
+    """KMAP["main"] から _DROP_ISLES に挙げた島を外す。外接枠で照合する。"""
+    for slug, boxes in _DROP_ISLES.items():
+        keep, dropped = [], 0
+        for part in KMAP["main"][slug].split("M")[1:]:
+            pts = [(float(a), float(b)) for a, b in
+                   re.findall(r"(-?\d+\.?\d*)\s+(-?\d+\.?\d*)", part)]
+            xs = [q[0] for q in pts]; ys = [q[1] for q in pts]
+            bb = (min(xs), min(ys), max(xs), max(ys))
+            if any(all(abs(a - b) < 0.6 for a, b in zip(box, bb)) for box in boxes):
+                dropped += 1
+            else:
+                keep.append("M" + part)
+        if dropped != len(boxes):
+            raise SystemExit(f"地図: {slug} の島が照合できない（{dropped}/{len(boxes)}）")
+        KMAP["main"][slug] = "".join(keep)
+
+_trim_isles()
+
 LABEL_ADJ = {"fukuoka": (12, -10), "saga": (-14, 2), "nagasaki": (-16, 18),
              "kumamoto": (-2, -6), "oita": (2, -2), "miyazaki": (4, 2), "kagoshima": (-4, -6)}
-PREF_FILL = {"fukuoka": "#BCE2E4", "saga": "#9AD3D7", "nagasaki": "#D9ECED", "kumamoto": "#ACDADD",
-             "oita": "#E6F2F3", "miyazaki": "#C8E7E9", "kagoshima": "#A2D6DA", "okinawa": "#B8E0E2"}
+# ⚠️ 2026-12-17 濃紺の地に合わせて作り直した。件数とは無関係の飾りの濃淡で、
+#    それは前の色と同じ。前は青緑を白に14〜50%混ぜた色だったので、同じ比率の
+#    まま暗い地に置くと差が見えない。順番を保ったまま32〜62%に割り当て直した。
+PREF_FILL = {"fukuoka": "#2F6B74", "saga": "#2F7C84", "nagasaki": "#2F5F68", "kumamoto": "#2F747C",
+             "oita": "#2F5861", "miyazaki": "#2F656E", "kagoshima": "#2F7880", "okinawa": "#2F6D76"}
 
 def pref_live(n):
     """県カード・地図で出す「掲載」の件数（受付終了が確認できたものを除く）。
@@ -1809,17 +1854,26 @@ def kmap(active=None):
                       f'<text class="num" x="{lx}" y="{ly+13}" text-anchor="middle">掲載 {o}件</text>')
     n = "沖縄県"
     o = pref_live(n)
+    # ⚠️ 2026-12-17 沖縄の別枠を作り直した。前は枠（rect）も文字も scale(.86) の
+    #    中に入れていたので、沖縄の見出しだけ 14.5px→12.5px に縮んでいた。
+    #    いま図形は .62 まで縮めているので、同じ入れ方だと 9px になってしまう。
+    #    枠と文字は外側の座標に出し、図形だけを縮めて枠の中へ置く。
+    #    枠は 69,249 から 78×75。右端(147)と鹿児島の西岸(154.2)で7.2あけている。
+    #    図形は本島が読める大きさに合わせて .62。沖縄県は宮古・八重山が本島の
+    #    はるか西にあるぶん、外接枠で中央に置くと本島が小さくなるためである。
     oki = (f'<a class="pref" href="{U("pref/okinawa/")}" aria-label="沖縄県の補助金 掲載{o}件">'
            f'<title>沖縄県／掲載 {o}件</title>'
-           f'<path fill="{PREF_FILL["okinawa"]}" d="{KMAP["okinawa"]["path"]}"/></a>'
-           f'<g class="lbl"><text class="lab" x="64" y="32" text-anchor="middle">沖縄</text>'
-           f'<text class="num" x="64" y="45" text-anchor="middle">掲載 {o}件</text></g>')
-    return (f'<svg class="kmap" viewBox="0 0 322 388" role="img" '
+           f'<path fill="{PREF_FILL["okinawa"]}" d="{KMAP["okinawa"]["path"]}"/></a>')
+    oki_lab = (f'<g class="lbl"><text class="lab" x="108" y="272" text-anchor="middle">沖縄</text>'
+               f'<text class="num" x="108" y="285" text-anchor="middle">掲載 {o}件</text></g>')
+    # viewBox は本島＋別枠に合わせて詰めている。中身は x69〜296 / y68〜324 で、
+    # 四辺に10を足して余白にした（幅500pxのとき約20px）。
+    return (f'<svg class="kmap" viewBox="59 58 247 276" role="img" '
             f'aria-label="九州・沖縄8県の補助金マップ">'
             f'<g transform="translate(21,6)">{"".join(shapes)}'
             f'<g class="lbl">{"".join(labels)}</g></g>'
-            f'<g transform="translate(3,258) scale(.86)">'
-            f'<rect class="inset" x="0" y="0" width="130" height="96" rx="4"/>{oki}</g>'
+            f'<rect class="inset" x="69" y="249" width="78" height="75" rx="6"/>'
+            f'<g transform="translate(67.7,256.8) scale(.62)">{oki}</g>{oki_lab}'
             f'</svg>')
 
 def pref_thumb(slug):
