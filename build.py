@@ -638,8 +638,6 @@ def lead_cta(kind="list"):
                  "<b>着手金0円、採択されなければ報酬はいただきません。</b>"),
         "muni_empty": ("この自治体では制度が見つかっていませんが、県や国の制度で"
                        "使えるものがあります。<b>探すところから無料で相談できます。</b>"),
-        "pref_empty": ("県に限定されたものは今ありませんが、全国公募や市区町村の制度なら"
-                       "使えます。<b>探すところから無料で相談できます。</b>"),
     }[kind]
     return (f'<div class="lead-cta"><p>{msg}</p>'
             f'<a class="more" href="{U("contact/")}">無料で相談する</a></div>')
@@ -1100,9 +1098,21 @@ def build_prefs():
                     f"国のオープンデータには載らない制度です。{n}の"
                     f"{len([1 for k in MUNI_BY_CITY if k[0]==n])}自治体から{len(mlist)}件を収集しました。",
                     ("市区町村の一覧", U("muni/")))
+            + ("" if local else lead_cta("list"))
             + cards([(U("muni/"+MUNI_SLUG[k]+"/"), "town", k[1], len(v))
                      for k, v in MUNI_BY_CITY.items() if k[0] == n], "c4")
             + muni_rows(mlist[:12]) + MUNI_NOTE + '</div></section>')
+        # 県に限定された受付中の制度が0件の県が、8県のうち5県ある（2026-12-17）。
+        # そこでは「LOCAL」がページ最初のセクションのまま
+        # 「該当する制度は見つかりませんでした。」になっていた。
+        # 熊本県は全体で405件載せているのに、最初に目に入るのがそれだった。
+        # 0件のときは、ほかに無い情報である市区町村の独自支援と順番を入れ替える。
+        _sec_local = f"""<section><div class="wrap">
+ {sec_h("LOCAL","{}に限定された、受付中の制度".format(n), "全国公募ではなく、地域が限定されている制度です。競争相手が少なく、通りやすい傾向があります。")}
+ {lead_cta("list") if local else ""}
+ {rows(local[:20])}
+</div></section>"""
+        _slot1, _slot2 = (_sec_local, muni_block) if local else (muni_block, _sec_local)
         body = f"""
 <div class="wrap">
 <div class="crumbs"><a href="{U()}">ホーム</a><span>/</span>県から探す<span>/</span>{n}</div>
@@ -1125,12 +1135,7 @@ def build_prefs():
 <p class="ledger-note">「受付終了を除いた掲載数」は、締切が過ぎたと確認できたものを除いた件数です。このうち締切まで読み取れていて「受付中」と言えるのは{p_open:,}件、残り{p_undated:,}件は自治体のページに締切が書かれておらず、<b>締切未確認</b>として掲載しています。{n}を含む地域限定の制度（国・県）は{len(pref_local(n)):,}件あります。申請の前にかならず公式ページでご確認ください。</p>
 </div>
 
-<section><div class="wrap">
- {sec_h("LOCAL","{}に限定された、受付中の制度".format(n), "全国公募ではなく、地域が限定されている制度です。競争相手が少なく、通りやすい傾向があります。")}
- {lead_cta("list") if local else ""}
- {rows(local[:20])}
- {"" if local else lead_cta("pref_empty")}
-</div></section>
+{_slot1}
 
 <section class="alt"><div class="wrap">
  <div class="sec-h"><div><span class="en">JUST ADDED</span><h2>{n}の新着</h2>
@@ -1150,7 +1155,7 @@ def build_prefs():
  <div style="padding-top:30px"><a class="more" href="{U('search/')}?pref={n}">{n}の全{len(rs):,}件を検索で見る</a></div>
 </div></section>
 
-{muni_block}
+{_slot2}
 <section class="alt"><div class="wrap">
  {sec_h("OTHER PREFECTURES","ほかの県を見る")}
  <div>{others}</div>
