@@ -795,7 +795,16 @@ def known_prefixes(muni_name, host):
     """data/municipal.json に入っている、その自治体の制度URLから区画を作る。"""
     global _KNOWN_CACHE
     if _KNOWN_CACHE is None:
-        _KNOWN_CACHE = {}
+        # ⚠️ 組み立て終わってから _KNOWN_CACHE へ入れること。
+        #    空の辞書を先に代入してから埋めると、4並列（workers=4）の他スレッドが
+        #    「None ではない」を見て読み込みを飛ばし、空か途中の辞書を受け取る。
+        #    2,882件のJSONを読むのに数十〜数百ミリ秒かかり、4スレッドはトップ
+        #    ページ取得のあとほぼ同時にここへ来るので、その窓に入る自治体が出る。
+        #    例外も出ずログにも残らないまま、シャードごとに先頭の数自治体で
+        #    区画が足されない。福岡県シャードの先頭が福岡市なら、まさにこの修正を
+        #    入れた自治体で効かなくなる。代入は不可分なので、下の形なら
+        #    2スレッドが同時に読んでも同じ完全な辞書ができるだけで実害がない。
+        tmp = {}
         try:
             with open(os.path.join(ROOT, "data", "municipal.json"), encoding="utf-8") as f:
                 d = json.load(f)
@@ -804,10 +813,11 @@ def known_prefixes(muni_name, host):
                 u = r.get("url", "")
                 if not m or not u:
                     continue
-                _KNOWN_CACHE.setdefault(m, []).append(u)
+                tmp.setdefault(m, []).append(u)
         except Exception as e:
             print(f"    既知URLの読み込みに失敗（区画は入口だけで作る）: {type(e).__name__}", flush=True)
-            _KNOWN_CACHE = {}
+            tmp = {}
+        _KNOWN_CACHE = tmp
     out = set()
     for u in _KNOWN_CACHE.get(muni_name, []):
         q = urllib.parse.urlparse(u)
