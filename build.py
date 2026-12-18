@@ -244,17 +244,9 @@ for _m in MUNI:
     # 締切の記載がないものが多く（3,267件中2,391件）、そこを open に混ぜると
     # 「受付中」が「受付終了と確認できたもの以外」という意味になってしまう。
     # 2026-12-13、外部から「受付中が事業実施期間になっている」と指摘を受けて分離した。
-    # 締切が読めないもののうち、ページ自身が「終了しました」と書いているものは
-    # 受付終了として落とす（municipal.py の looks_ended が付ける ended）。
-    #
-    # 締切を読み取れているレコードには ended を効かせない。2026-12-18 に
-    # 測ったのは「締切の記載が無い2,126件」のほうで、そこでの誤爆率しか
-    # 分かっていないため。締切が読めているページに ended を効かせると、
-    # 「令和7年度の募集は終了しました。令和8年度は…」のように前年度の
-    # 終了を書いているだけの生きた制度まで落としかねない。
+    # 締切を読み取れたものだけに open / closed を名乗らせる。
     _m["status"] = ("closed" if (_m["dl"] and _m["dl"] < TODAY)
-                    else "open" if _m["dl"]
-                    else "closed" if _m.get("ended") else "undated")
+                    else "open" if _m["dl"] else "undated")
 MUNI_RAW = MUNI
 MUNI = [m for m in MUNI if m["status"] != "closed"]
 MUNI.sort(key=lambda m: (m["dl"] or datetime.date(2099, 1, 1), -(m["max"] or 0)))
