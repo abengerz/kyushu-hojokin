@@ -244,8 +244,17 @@ for _m in MUNI:
     # 締切の記載がないものが多く（3,267件中2,391件）、そこを open に混ぜると
     # 「受付中」が「受付終了と確認できたもの以外」という意味になってしまう。
     # 2026-12-13、外部から「受付中が事業実施期間になっている」と指摘を受けて分離した。
+    # 締切が読めないもののうち、ページ自身が「終了しました」と書いているものは
+    # 受付終了として落とす（municipal.py の looks_ended が付ける ended）。
+    #
+    # 締切を読み取れているレコードには ended を効かせない。2026-12-18 に
+    # 測ったのは「締切の記載が無い2,126件」のほうで、そこでの誤爆率しか
+    # 分かっていないため。締切が読めているページに ended を効かせると、
+    # 「令和7年度の募集は終了しました。令和8年度は…」のように前年度の
+    # 終了を書いているだけの生きた制度まで落としかねない。
     _m["status"] = ("closed" if (_m["dl"] and _m["dl"] < TODAY)
-                    else "open" if _m["dl"] else "undated")
+                    else "open" if _m["dl"]
+                    else "closed" if _m.get("ended") else "undated")
 MUNI_RAW = MUNI
 MUNI = [m for m in MUNI if m["status"] != "closed"]
 MUNI.sort(key=lambda m: (m["dl"] or datetime.date(2099, 1, 1), -(m["max"] or 0)))
@@ -369,6 +378,10 @@ JS_V  = _asset_v("app.js")
 
 CORP_NAME = "株式会社アベンジャーズ"
 CORP_URL  = "https://avengerz-japan.com/"
+# バックオフィスAI診断。別ドメインの自社サービス。
+# 2026-12-18時点で検索からの流入が90日間ゼロだったので、
+# 人の来ているこのサイトから送る。効果はGA4の参照元で見る。
+SHINDAN_URL = "https://shindan.avengerz-japan.com/"
 
 MARK = ('<svg class="mark" viewBox="0 0 32 32" aria-hidden="true">'
         '<rect x="12" y="1" width="9" height="7" rx="1.6" fill="#23272F"/>'
@@ -501,6 +514,7 @@ def layout(title, desc, body, path="", extra_head="", extra_js="", data_js=False
       <li><a href="{U('guide/')}">制度ガイド</a></li>
       <li><a href="{U('permit/')}">許認可・届出ガイド</a></li>
       <li><a href="{U('experts/')}">申請支援（完全成果報酬）</a></li>
+      <li><a href="{SHINDAN_URL}" target="_blank" rel="noopener">バックオフィスAI診断</a></li>
       <li><a href="{U('about/')}">運営について</a></li>
       <li><a href="{CORP_URL}" target="_blank" rel="noopener">運営会社（{CORP_NAME}）</a></li>
       <li><a href="{U('contact/')}">お問い合わせ</a></li>
@@ -662,7 +676,10 @@ CTA = f"""<div class="cta"><div class="wrap narrow">
 <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
 <a class="btn" href="{U('contact/')}">無料で相談する</a>
 <a class="btn ghost" href="{U('experts/')}">完全成果報酬の中身を見る</a>
-</div></div></div>"""
+</div>
+<p class="cta-sub">経理や請求の手間をAIでどれだけ減らせるかは
+<a href="{SHINDAN_URL}" target="_blank" rel="noopener">バックオフィスAI診断</a>で分かります。8問2分・登録不要。</p>
+</div></div>"""
 
 # ---------------------------------------------------------------- トップページ
 def build_index():

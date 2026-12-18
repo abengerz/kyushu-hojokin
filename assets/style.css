@@ -622,3 +622,12 @@ footer.site .cp{padding-top:24px;font-size:11.5px;color:rgba(255,255,255,.38);di
 .lead-cta p{margin:0;font-size:13.5px;line-height:1.85;color:var(--ink-70);max-width:58em}
 .lead-cta b{color:var(--ink);font-weight:700}
 @media(max-width:600px){.lead-cta{padding:16px 18px}}
+
+/* 末尾CTAの下に置く、別サービスへの細い一行。
+   補助金を探しに来た人に別の話をするので、ボタンにはせず文章のままにする。
+   2026-12-18 追加。診断サイトは検索からの流入が90日間ゼロだった。 */
+.cta .cta-sub{margin:20px auto 0;max-width:54em;font-size:13px;line-height:1.95;
+  color:var(--ink-55,var(--ink-70));text-align:center}
+.cta .cta-sub a{white-space:nowrap;color:var(--ink);text-decoration:underline;text-underline-offset:3px;
+  text-decoration-thickness:1px;text-decoration-color:var(--rule)}
+.cta .cta-sub a:hover{text-decoration-color:currentColor}
