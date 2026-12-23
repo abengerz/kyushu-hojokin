@@ -64,15 +64,55 @@ def split_muni(prev, fresh):
     ここで扱うのは「今回この自治体を巡回できた」場合だけ。0件だった自治体は
     呼び出し側が前回のまま据え置く（巡回がこけただけの自治体を消さないため）。
     """
-    out, seen = [], set()
+    seen = set()
+    groups, index = [], {}      # 題名ごとのまとまり。出てきた順は保つ
     for r in fresh:
         if r["url"] in seen:        # 同じページを2回拾った場合は先勝ち
             continue
         seen.add(r["url"])
         r.pop("miss", None)
-        out.append(r)
+        k = _title_key(r.get("title"))
+        if k in index:
+            groups[index[k]].append(r)
+        else:
+            index[k] = len(groups)
+            groups.append([r])
+    out = [_fold(g) for g in groups]
     missing = [r for r in prev if r["url"] not in seen]
     return out, missing
+
+
+def _title_key(title):
+    """題名から空白を全部抜いたもの。全角スペースも str.split() が落とす。"""
+    return "".join((title or "").split())
+
+
+# 畳むときに、残すほうが空なら落とすほうからもらう値
+_FOLD_FIELDS = ("deadline", "max", "rate", "dept", "excerpt")
+
+
+def _fold(group):
+    """自治体のサイトが同じ記事を複数のパスで出していることへの対処。
+
+    八代市の /kiji00327174/ と /bousai/kiji00327174/、人吉市の /toppage/boshu/2450520 と
+    /jigyosha/nogyo_ringyo/2450520 のように、同じ記事IDに2つの入口があるCMSが多い。
+    URLが違うので別の制度として数えられ、掲載件数が水増しされる。2026-12-23時点で
+    14組28件あった。同じ自治体で題名まで一致するものが別の制度であることは、まず無い。
+
+    残すURLは、巡回でどちらを先に見つけたかに左右されないよう、短いもの→辞書順で決める。
+    run ごとに勝つURLが入れ替わると、ありもしない「増えた・消えた」が毎回出てしまう。
+    締切・上限・補助率は、片方のページにしか書かれていないことがあるのでもらっておく。
+    """
+    if len(group) == 1:
+        return group[0]
+    keep = min(group, key=lambda r: (len(r["url"]), r["url"]))
+    for r in group:
+        if r is keep:
+            continue
+        for f in _FOLD_FIELDS:
+            if not keep.get(f) and r.get(f):
+                keep[f] = r[f]
+    return keep
 
 
 def _probe(rec):
