@@ -96,18 +96,6 @@
   "muni": "福岡県"
  },
  {
-  "url": "https://www.pref.fukuoka.lg.jp/contents/machimura-r9.html",
-  "title": "第３０回まちむら交流活動企画支援事業募集を実施",
-  "max": 200000,
-  "rate": "",
-  "deadline": "令和9年2月5日",
-  "dept": "",
-  "excerpt": "各事業の取組に必要となる活動費を審査に基づき予算の範囲内で支援します。",
-  "biz_body": false,
-  "pref": "福岡県",
-  "muni": "福岡県"
- },
- {
   "url": "https://www.pref.fukuoka.lg.jp/contents/metaverse-fukuoka05.html",
   "title": "メタバース活用就労支援事業",
   "max": 0,
@@ -432,6 +420,18 @@
   "muni": "福岡県"
  },
  {
+  "url": "https://www.pref.fukuoka.lg.jp/contents/machimura-r9.html",
+  "title": "第３０回まちむら交流活動企画支援事業募集を実施",
+  "max": 200000,
+  "rate": "",
+  "deadline": "令和9年2月5日",
+  "dept": "",
+  "excerpt": "各事業の取組に必要となる活動費を審査に基づき予算の範囲内で支援します。",
+  "biz_body": false,
+  "pref": "福岡県",
+  "muni": "福岡県"
+ },
+ {
   "url": "https://www.pref.fukuoka.lg.jp/contents/machimura-r8.html",
   "title": "第２９回まちむら交流活動企画支援事業募集を実施",
   "max": 200000,
@@ -464,6 +464,54 @@
   "dept": "農山漁村振興課",
   "excerpt": "中山間地域は、本県の農林業を支える重要な地域であると共に、水源のかん養や県土の保全など、県民の安全・安心な生活に重要な役割を果たしています。",
   "biz_body": false,
+  "pref": "福岡県",
+  "muni": "福岡県"
+ },
+ {
+  "url": "https://www.pref.fukuoka.lg.jp/contents/productivity-improvement-subsidy-2025-26.html",
+  "title": "中小企業生産性向上・賃上げ緊急支援補助金 募集のご案内（令和7年12月補正分）",
+  "max": 0,
+  "rate": "3分の2",
+  "deadline": "令和8年2月24日",
+  "dept": "中小企業振興局",
+  "excerpt": "とした補助金です この度、福岡県中小企業生産性向上・賃上げ緊急支援補助金（令和7年12月補正分）の募集を以下のとおり開始します。",
+  "biz_body": true,
+  "pref": "福岡県",
+  "muni": "福岡県"
+ },
+ {
+  "url": "https://www.pref.fukuoka.lg.jp/bid-info/designer-koubo233.html",
+  "title": "（公募終了）【デザイン提案公募】令和５年度 家具ブランド力向上支援事業の委託業務に係るデザイン事業者を募集します（事業実施企業・一龍木工有限会社）",
+  "max": 0,
+  "rate": "",
+  "deadline": "令和5年9月8日",
+  "dept": "福岡県工業技術センター",
+  "excerpt": "対象者】 商品開発に係るデザインプロセスを統括できる法人または個人で、委託業務を確実に実施できる者。",
+  "biz_body": true,
+  "pref": "福岡県",
+  "muni": "福岡県"
+ },
+ {
+  "url": "https://www.pref.fukuoka.lg.jp/bid-info/designer-koubo232.html",
+  "title": "（公募終了）【デザイン提案公募】令和５年度 家具ブランド力向上支援事業の委託業務に係るデザイン事業者を募集します（事業実施企業・福山木工株式会社）",
+  "max": 0,
+  "rate": "",
+  "deadline": "令和5年9月8日",
+  "dept": "福岡県工業技術センター",
+  "excerpt": "対象者】 商品開発に係るデザインプロセスを統括できる法人または個人で、委託業務を確実に実施できる者。",
+  "biz_body": true,
+  "pref": "福岡県",
+  "muni": "福岡県"
+ },
+ {
+  "url": "https://www.pref.fukuoka.lg.jp/bid-info/designer-koubo231.html",
+  "title": "（公募終了）【デザイン提案公募】令和５年度 家具ブランド力向上支援事業の委託業務に係るデザイン事業者を募集します（事業実施企業・有限会社ヨコタウッドワーク）",
+  "max": 0,
+  "rate": "",
+  "deadline": "令和5年9月8日",
+  "dept": "福岡県工業技術センター",
+  "excerpt": "対象者】 商品開発に係るデザインプロセスを統括できる法人または個人で、委託業務を確実に実施できる者。",
+  "biz_body": true,
   "pref": "福岡県",
   "muni": "福岡県"
  },
@@ -936,18 +984,6 @@
   "muni": "佐賀県"
  },
  {
-  "url": "https://www.pref.saga.lg.jp/kiji003122148/index.html",
-  "title": "令和8年度佐賀県困窮者支援CSO物価高騰対策支援金の申請受付を開始",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和9年1月29日",
-  "dept": "",
-  "excerpt": "次に掲げる（1）から（6）の全ての要件を満たす団体が対象です。",
-  "biz_body": false,
-  "pref": "佐賀県",
-  "muni": "佐賀県"
- },
- {
   "url": "https://www.pref.saga.lg.jp/kiji003122093/index.html",
   "title": "令和8年度佐賀県子育て支援CSO物価高騰対応支援金の申請受付を開始",
   "max": 0,
@@ -955,6 +991,18 @@
   "deadline": "令和9年1月29日",
   "dept": "",
   "excerpt": "県内でコミュニティフリッジ、こども宅食及びこどもの居場所の活動をしている団体が対象です。",
+  "biz_body": false,
+  "pref": "佐賀県",
+  "muni": "佐賀県"
+ },
+ {
+  "url": "https://www.pref.saga.lg.jp/kiji003122148/index.html",
+  "title": "令和8年度佐賀県困窮者支援CSO物価高騰対策支援金の申請受付を開始",
+  "max": 0,
+  "rate": "",
+  "deadline": "令和9年1月29日",
+  "dept": "",
+  "excerpt": "次に掲げる（1）から（6）の全ての要件を満たす団体が対象です。",
   "biz_body": false,
   "pref": "佐賀県",
   "muni": "佐賀県"
@@ -1956,13 +2004,109 @@
   "muni": "大分県"
  },
  {
-  "url": "https://www.pref.oita.jp/soshiki/14270/dronehojo.html",
-  "title": "令和7年度大分県ドローン産業研究開発事業費補助金",
-  "max": 5000000,
+  "url": "https://www.pref.oita.jp/soshiki/14340/monodukuri-r8.html",
+  "title": "「令和８年度大分県ものづくり循環経済推進事業費補助金」",
+  "max": 15000000,
+  "rate": "2分の1",
+  "deadline": "令和8年5月11日",
+  "dept": "推進室",
+  "excerpt": "対象となる事業計画を募集します。",
+  "biz_body": false,
+  "pref": "大分県",
+  "muni": "大分県"
+ },
+ {
+  "url": "https://www.pref.oita.jp/soshiki/14340/greenkonbi-hozyokink2026.html",
+  "title": "グリーン・コンビナートおおいた創出事業費補助金（国補助金上乗せ）",
+  "max": 20000000,
   "rate": "3分の2",
   "deadline": "",
-  "dept": "先端技術挑戦課",
-  "excerpt": "",
+  "dept": "推進室",
+  "excerpt": "補助対象事業者 ・以下の（１）及び（２）に掲げる要件を満たすもの。",
+  "biz_body": false,
+  "pref": "大分県",
+  "muni": "大分県"
+ },
+ {
+  "url": "https://www.pref.oita.jp/soshiki/14340/chinetsuriyour7.html",
+  "title": "地熱利用設備導入支援事業費補助金",
+  "max": 33000000,
+  "rate": "",
+  "deadline": "",
+  "dept": "推進室",
+  "excerpt": "対象経費】 事業実施主体が事業を実施するのに要する経費のうち、国補助金の交付額の算定に用いられた額（補助基本額）から、国補助金の交付額を差し引いた額 （いわゆる「自己負担額」を指します。",
+  "biz_body": false,
+  "pref": "大分県",
+  "muni": "大分県"
+ },
+ {
+  "url": "https://www.pref.oita.jp/soshiki/14340/fcv-konyushien.html",
+  "title": "燃料電池自動車購入支援事業費補助金",
+  "max": 500000,
+  "rate": "",
+  "deadline": "令和9年2月26日",
+  "dept": "推進室",
+  "excerpt": "対象自動車 次の1～3の要件をすべて満たす普通自動車が対象です。",
+  "biz_body": true,
+  "pref": "大分県",
+  "muni": "大分県"
+ },
+ {
+  "url": "https://www.pref.oita.jp/soshiki/14340/fc-taxi.html",
+  "title": "燃料電池タクシー等導入支援事業費補助金",
+  "max": 1000000,
+  "rate": "",
+  "deadline": "令和9年2月26日",
+  "dept": "推進室",
+  "excerpt": "１ 以下に掲げる、全てを満たす者。",
+  "biz_body": true,
+  "pref": "大分県",
+  "muni": "大分県"
+ },
+ {
+  "url": "https://www.pref.oita.jp/soshiki/14340/fc-forklift.html",
+  "title": "燃料電池フォークリフト導入支援事業費補助金",
+  "max": 3000000,
+  "rate": "",
+  "deadline": "令和9年2月26日",
+  "dept": "推進室",
+  "excerpt": "１ 以下に掲げる、すべてを満たす者。",
+  "biz_body": true,
+  "pref": "大分県",
+  "muni": "大分県"
+ },
+ {
+  "url": "https://www.pref.oita.jp/soshiki/14340/fc-truck.html",
+  "title": "燃料電池トラック導入支援事業費補助金",
+  "max": 12000000,
+  "rate": "",
+  "deadline": "令和9年2月26日",
+  "dept": "推進室",
+  "excerpt": "１ 以下に掲げる、全てを満たす者。",
+  "biz_body": true,
+  "pref": "大分県",
+  "muni": "大分県"
+ },
+ {
+  "url": "https://www.pref.oita.jp/soshiki/14340/hydrogen-station.html",
+  "title": "水素ステーション整備事業費補助金",
+  "max": 0,
+  "rate": "",
+  "deadline": "令和9年2月26日",
+  "dept": "推進室",
+  "excerpt": "個人事業者または法人（国、独立行政法人、地方公共団体及び地方独立行政法人を除く。",
+  "biz_body": true,
+  "pref": "大分県",
+  "muni": "大分県"
+ },
+ {
+  "url": "https://www.pref.oita.jp/soshiki/14340/gxtoushi-2026.html",
+  "title": "GX投資促進補助金",
+  "max": 1000000000,
+  "rate": "3分の1",
+  "deadline": "",
+  "dept": "推進室",
+  "excerpt": "補助対象事業者 以下の（１）及び（２）に掲げる要件を満たすもの。",
   "biz_body": false,
   "pref": "大分県",
   "muni": "大分県"
@@ -2004,18 +2148,6 @@
   "muni": "大分県"
  },
  {
-  "url": "https://www.pref.oita.jp/soshiki/14340/monodukuri-r8.html",
-  "title": "「令和８年度大分県ものづくり循環経済推進事業費補助金」",
-  "max": 15000000,
-  "rate": "2分の1",
-  "deadline": "令和8年5月11日",
-  "dept": "推進室",
-  "excerpt": "対象となる事業計画を募集します。",
-  "biz_body": false,
-  "pref": "大分県",
-  "muni": "大分県"
- },
- {
   "url": "https://www.pref.oita.jp/soshiki/12370/otameshi.html",
   "title": "お試し発注支援事業",
   "max": 0,
@@ -2023,30 +2155,6 @@
   "deadline": "",
   "dept": "障害者社会参加推進室",
   "excerpt": "就労継続支援Ａ型事業所およびＢ型事業所（以下、事業所）への発注を検討している企業に対し、一般社団法人 おおいた共同受注センターが事業所とのマッチング支援を行い 、これまで発注をしたことがない業務を試行的に事業所に発注する",
-  "biz_body": false,
-  "pref": "大分県",
-  "muni": "大分県"
- },
- {
-  "url": "https://www.pref.oita.jp/soshiki/14340/greenkonbi-hozyokink2026.html",
-  "title": "グリーン・コンビナートおおいた創出事業費補助金（国補助金上乗せ）",
-  "max": 20000000,
-  "rate": "3分の2",
-  "deadline": "",
-  "dept": "推進室",
-  "excerpt": "補助対象事業者 ・以下の（１）及び（２）に掲げる要件を満たすもの。",
-  "biz_body": false,
-  "pref": "大分県",
-  "muni": "大分県"
- },
- {
-  "url": "https://www.pref.oita.jp/soshiki/14340/gxtoushi-2026.html",
-  "title": "GX投資促進補助金",
-  "max": 1000000000,
-  "rate": "3分の1",
-  "deadline": "",
-  "dept": "推進室",
-  "excerpt": "補助対象事業者 以下の（１）及び（２）に掲げる要件を満たすもの。",
   "biz_body": false,
   "pref": "大分県",
   "muni": "大分県"
@@ -2172,6 +2280,18 @@
   "muni": "大分県"
  },
  {
+  "url": "https://www.pref.oita.jp/soshiki/14270/dronehojo.html",
+  "title": "令和7年度大分県ドローン産業研究開発事業費補助金",
+  "max": 5000000,
+  "rate": "3分の2",
+  "deadline": "",
+  "dept": "先端技術挑戦課",
+  "excerpt": "",
+  "biz_body": false,
+  "pref": "大分県",
+  "muni": "大分県"
+ },
+ {
   "url": "https://www.pref.oita.jp/soshiki/13090/keidennki-hojo.html",
   "title": "募集中【おおいたグリーン事業者（脱炭素部門・サステナビリティ・リンク・ローン部門）向け】大分県商用軽電気自動車・充電設備導入支援事業費補助金",
   "max": 300000,
@@ -2228,78 +2348,6 @@
   "dept": "大分県生活環境部環境政策課",
   "excerpt": "補助対象事業等 申請方法 補助内定後の手続き 問合せ先 １．補助対象 補助の対象者は、「大分県版スマートムーブ参加企業等」です。",
   "biz_body": false,
-  "pref": "大分県",
-  "muni": "大分県"
- },
- {
-  "url": "https://www.pref.oita.jp/soshiki/14340/chinetsuriyour7.html",
-  "title": "地熱利用設備導入支援事業費補助金",
-  "max": 33000000,
-  "rate": "",
-  "deadline": "",
-  "dept": "推進室",
-  "excerpt": "対象経費】 事業実施主体が事業を実施するのに要する経費のうち、国補助金の交付額の算定に用いられた額（補助基本額）から、国補助金の交付額を差し引いた額 （いわゆる「自己負担額」を指します。",
-  "biz_body": false,
-  "pref": "大分県",
-  "muni": "大分県"
- },
- {
-  "url": "https://www.pref.oita.jp/soshiki/14340/fcv-konyushien.html",
-  "title": "燃料電池自動車購入支援事業費補助金",
-  "max": 500000,
-  "rate": "",
-  "deadline": "令和9年2月26日",
-  "dept": "推進室",
-  "excerpt": "対象自動車 次の1～3の要件をすべて満たす普通自動車が対象です。",
-  "biz_body": true,
-  "pref": "大分県",
-  "muni": "大分県"
- },
- {
-  "url": "https://www.pref.oita.jp/soshiki/14340/fc-taxi.html",
-  "title": "燃料電池タクシー等導入支援事業費補助金",
-  "max": 1000000,
-  "rate": "",
-  "deadline": "令和9年2月26日",
-  "dept": "推進室",
-  "excerpt": "１ 以下に掲げる、全てを満たす者。",
-  "biz_body": true,
-  "pref": "大分県",
-  "muni": "大分県"
- },
- {
-  "url": "https://www.pref.oita.jp/soshiki/14340/fc-forklift.html",
-  "title": "燃料電池フォークリフト導入支援事業費補助金",
-  "max": 3000000,
-  "rate": "",
-  "deadline": "令和9年2月26日",
-  "dept": "推進室",
-  "excerpt": "１ 以下に掲げる、すべてを満たす者。",
-  "biz_body": true,
-  "pref": "大分県",
-  "muni": "大分県"
- },
- {
-  "url": "https://www.pref.oita.jp/soshiki/14340/fc-truck.html",
-  "title": "燃料電池トラック導入支援事業費補助金",
-  "max": 12000000,
-  "rate": "",
-  "deadline": "令和9年2月26日",
-  "dept": "推進室",
-  "excerpt": "１ 以下に掲げる、全てを満たす者。",
-  "biz_body": true,
-  "pref": "大分県",
-  "muni": "大分県"
- },
- {
-  "url": "https://www.pref.oita.jp/soshiki/14340/hydrogen-station.html",
-  "title": "水素ステーション整備事業費補助金",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和9年2月26日",
-  "dept": "推進室",
-  "excerpt": "個人事業者または法人（国、独立行政法人、地方公共団体及び地方独立行政法人を除く。",
-  "biz_body": true,
   "pref": "大分県",
   "muni": "大分県"
  },
@@ -2916,61 +2964,13 @@
   "muni": "宮崎県"
  },
  {
-  "url": "https://www.pref.miyazaki.lg.jp/kodomo-seisaku/kyoikukosodate/kodomo/20260416095353.html",
-  "title": "令和8年度「出逢い・子育て環境づくり支援事業費補助金」活用事業の募集",
-  "max": 200000,
-  "rate": "10分の10",
-  "deadline": "令和8年4月20日",
-  "dept": "福祉保健部こども政策局",
-  "excerpt": "社会 全体で出逢い・子育てを応援する気運づくりを推進するため、企業及び団体等の多様な主体による出逢い・子育て環境づくりに資する取組を支援します。",
-  "biz_body": false,
-  "pref": "宮崎県",
-  "muni": "宮崎県"
- },
- {
-  "url": "https://www.pref.miyazaki.lg.jp/kodomo-seisaku/kyoikukosodate/kodomo/20240402092706.html",
-  "title": "【男性育児休業取得奨励金】男性の育休取得を進める企業等を応援",
+  "url": "https://www.pref.miyazaki.lg.jp/joseikatsuyaku/kurashi/jinken/20250304175553.html",
+  "title": "令和8年度分の申請受付中！女性にやさしい職場づくり応援事業（奨励金・補助金）",
   "max": 1000000,
-  "rate": "",
-  "deadline": "",
-  "dept": "福祉保健部こども政策局",
-  "excerpt": "男性の育児休業取得を促進するため、男性従業員が28日以上の育児休業を取得した中小企業等に奨励金を支給します。",
-  "biz_body": false,
-  "pref": "宮崎県",
-  "muni": "宮崎県"
- },
- {
-  "url": "https://www.pref.miyazaki.lg.jp/kodomo-seisaku/kyoikukosodate/kodomo/20260115174637.html",
-  "title": "【子ども・若者プロジェクト】宮崎県子育てにやさしいまちづくり事業補助金",
-  "max": 500000,
   "rate": "2分の1",
-  "deadline": "令和8年12月25日",
-  "dept": "福祉保健部こども政策局",
-  "excerpt": "県内での子育てのしやすさを高めていくため、子育て世帯に配慮した環境整備を行う企業等の取組に対して補助金を交付します。",
-  "biz_body": true,
-  "pref": "宮崎県",
-  "muni": "宮崎県"
- },
- {
-  "url": "https://www.pref.miyazaki.lg.jp/kodomo-seisaku/press/2026/09/20260814133347.html",
-  "title": "活用事例をご紹介！「子育てにやさしいまちづくり事業補助金」申請募集中！",
-  "max": 0,
-  "rate": "",
   "deadline": "",
-  "dept": "こども政策局こども政策課",
-  "excerpt": "「子育てにやさしいまちづくり事業補助金」を活用して、今年度子育て世帯に配慮した環境整備に取り組んだ事例を御紹介します。",
-  "biz_body": false,
-  "pref": "宮崎県",
-  "muni": "宮崎県"
- },
- {
-  "url": "https://www.pref.miyazaki.lg.jp/kankyoshinrin/kurashi/shizen/20260109141343.html",
-  "title": "令和8年度「畜産バイオマス発電設備導入事業補助金」補助事業者の公募",
-  "max": 125000000,
-  "rate": "3分の2",
-  "deadline": "令和9年3月20日",
-  "dept": "環境森林部環境森林課",
-  "excerpt": "対象経費は別添公募要領のとおりとし、国（環境省）の「地域脱炭素移行・再エネ推進交付金実施要領」定められた交付対象となる事業に限る。",
+  "dept": "宮崎県総合政策部",
+  "excerpt": "次に 掲げる全ての要件を満たす者とします。",
   "biz_body": false,
   "pref": "宮崎県",
   "muni": "宮崎県"
@@ -3564,6 +3564,66 @@
   "muni": "宮崎県"
  },
  {
+  "url": "https://www.pref.miyazaki.lg.jp/kodomo-seisaku/kyoikukosodate/kodomo/20260416095353.html",
+  "title": "令和8年度「出逢い・子育て環境づくり支援事業費補助金」活用事業の募集",
+  "max": 200000,
+  "rate": "10分の10",
+  "deadline": "令和8年4月20日",
+  "dept": "福祉保健部こども政策局",
+  "excerpt": "社会 全体で出逢い・子育てを応援する気運づくりを推進するため、企業及び団体等の多様な主体による出逢い・子育て環境づくりに資する取組を支援します。",
+  "biz_body": false,
+  "pref": "宮崎県",
+  "muni": "宮崎県"
+ },
+ {
+  "url": "https://www.pref.miyazaki.lg.jp/kodomo-seisaku/kyoikukosodate/kodomo/20240402092706.html",
+  "title": "【男性育児休業取得奨励金】男性の育休取得を進める企業等を応援",
+  "max": 1000000,
+  "rate": "",
+  "deadline": "",
+  "dept": "福祉保健部こども政策局",
+  "excerpt": "男性の育児休業取得を促進するため、男性従業員が28日以上の育児休業を取得した中小企業等に奨励金を支給します。",
+  "biz_body": false,
+  "pref": "宮崎県",
+  "muni": "宮崎県"
+ },
+ {
+  "url": "https://www.pref.miyazaki.lg.jp/kodomo-seisaku/kyoikukosodate/kodomo/20260115174637.html",
+  "title": "【子ども・若者プロジェクト】宮崎県子育てにやさしいまちづくり事業補助金",
+  "max": 500000,
+  "rate": "2分の1",
+  "deadline": "令和8年12月25日",
+  "dept": "福祉保健部こども政策局",
+  "excerpt": "県内での子育てのしやすさを高めていくため、子育て世帯に配慮した環境整備を行う企業等の取組に対して補助金を交付します。",
+  "biz_body": true,
+  "pref": "宮崎県",
+  "muni": "宮崎県"
+ },
+ {
+  "url": "https://www.pref.miyazaki.lg.jp/kodomo-seisaku/press/2026/09/20260814133347.html",
+  "title": "活用事例をご紹介！「子育てにやさしいまちづくり事業補助金」申請募集中！",
+  "max": 0,
+  "rate": "",
+  "deadline": "",
+  "dept": "こども政策局こども政策課",
+  "excerpt": "「子育てにやさしいまちづくり事業補助金」を活用して、今年度子育て世帯に配慮した環境整備に取り組んだ事例を御紹介します。",
+  "biz_body": false,
+  "pref": "宮崎県",
+  "muni": "宮崎県"
+ },
+ {
+  "url": "https://www.pref.miyazaki.lg.jp/kankyoshinrin/kurashi/shizen/20260109141343.html",
+  "title": "令和8年度「畜産バイオマス発電設備導入事業補助金」補助事業者の公募",
+  "max": 125000000,
+  "rate": "3分の2",
+  "deadline": "令和9年3月20日",
+  "dept": "環境森林部環境森林課",
+  "excerpt": "対象経費は別添公募要領のとおりとし、国（環境省）の「地域脱炭素移行・再エネ推進交付金実施要領」定められた交付対象となる事業に限る。",
+  "biz_body": false,
+  "pref": "宮崎県",
+  "muni": "宮崎県"
+ },
+ {
   "url": "https://www.pref.miyazaki.lg.jp/kanri/shigoto/kokyojigyo/20230523183205_2023_5_23.html",
   "title": "建設産業キャリアアップ支援事業",
   "max": 50000,
@@ -3895,54 +3955,6 @@
   "deadline": "令和4年12月23日",
   "dept": "保健福祉部薬務課",
   "excerpt": "対象は，鹿児島県内に所在し，令和4年10月1日現在で許可等を得ている保険薬局のうち，同年4月から9月までの間に調剤報酬等の支払対象となった調剤等を行っている保険薬局に限ります。",
-  "biz_body": false,
-  "pref": "鹿児島県",
-  "muni": "鹿児島県"
- },
- {
-  "url": "https://www.pref.kagoshima.jp/ae05/kenko-fukushi/koreisya/jigyosha/kaigojigyoshonaihoikujo.html",
-  "title": "介護事業所内保育所運営費補助事業",
-  "max": 0,
-  "rate": "3分の2",
-  "deadline": "令和8年12月11日",
-  "dept": "保健福祉部",
-  "excerpt": "介 護サービス事業所を運営する法人等（地方公共団体を除く。",
-  "biz_body": false,
-  "pref": "鹿児島県",
-  "muni": "鹿児島県"
- },
- {
-  "url": "https://www.pref.kagoshima.jp/ae05/kenko-fukushi/koreisya/zigyosya/jitumusyajosei.html",
-  "title": "【令和8年度】介護職員キャリアアップ支援事業",
-  "max": 50000,
-  "rate": "2分の1",
-  "deadline": "令和9年2月5日",
-  "dept": "児島県高齢者生き生き推進課",
-  "excerpt": "対象とする研修は、令和8年4月1日以降に開始し、令和8年度中に修了する介護員養成研修とします。",
-  "biz_body": true,
-  "pref": "鹿児島県",
-  "muni": "鹿児島県"
- },
- {
-  "url": "https://www.pref.kagoshima.jp/ae05/r8tekunoroji-/r8tekunoroji-.html",
-  "title": "【交付申請書掲載】令和8年度介護テクノロジー導入支援事業",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和8年10月14日",
-  "dept": "保健福祉部",
-  "excerpt": "対象事業者 ・介護保険法に基づくサービスを提供する全てのサービス事業所（訪問介護事業所及び居宅介護支援事業所を含む。",
-  "biz_body": false,
-  "pref": "鹿児島県",
-  "muni": "鹿児島県"
- },
- {
-  "url": "https://www.pref.kagoshima.jp/ae05/kenko-fukushi/koreisya/zigyosya/r8ritoutyuusannkann.html",
-  "title": "【募集開始】令和8年度離島・中山間地域等における介護人材確保支援事業",
-  "max": 800000,
-  "rate": "2分の1",
-  "deadline": "令和9年1月29日",
-  "dept": "保健福祉部",
-  "excerpt": "目的に行う、地域外からの就職促進や地域外での採用活動、介護従事者の資質向上の推進の取組に係る経費の一部を支援する。",
   "biz_body": false,
   "pref": "鹿児島県",
   "muni": "鹿児島県"
@@ -4471,6 +4483,54 @@
   "deadline": "",
   "dept": "",
   "excerpt": "お探しのページへご案内します！ 下の つから探したい情報、もしくは検索方法をお選びください。",
+  "biz_body": false,
+  "pref": "鹿児島県",
+  "muni": "鹿児島県"
+ },
+ {
+  "url": "https://www.pref.kagoshima.jp/ae05/kenko-fukushi/koreisya/zigyosya/jitumusyajosei.html",
+  "title": "【令和8年度】介護職員キャリアアップ支援事業",
+  "max": 50000,
+  "rate": "2分の1",
+  "deadline": "令和9年2月5日",
+  "dept": "児島県高齢者生き生き推進課",
+  "excerpt": "対象とする研修は、令和8年4月1日以降に開始し、令和8年度中に修了する介護員養成研修とします。",
+  "biz_body": true,
+  "pref": "鹿児島県",
+  "muni": "鹿児島県"
+ },
+ {
+  "url": "https://www.pref.kagoshima.jp/ae05/r8tekunoroji-/r8tekunoroji-.html",
+  "title": "【交付申請書掲載】令和8年度介護テクノロジー導入支援事業",
+  "max": 0,
+  "rate": "",
+  "deadline": "令和8年10月14日",
+  "dept": "保健福祉部",
+  "excerpt": "対象事業者 ・介護保険法に基づくサービスを提供する全てのサービス事業所（訪問介護事業所及び居宅介護支援事業所を含む。",
+  "biz_body": false,
+  "pref": "鹿児島県",
+  "muni": "鹿児島県"
+ },
+ {
+  "url": "https://www.pref.kagoshima.jp/ae05/kenko-fukushi/koreisya/zigyosya/r8ritoutyuusannkann.html",
+  "title": "【募集開始】令和8年度離島・中山間地域等における介護人材確保支援事業",
+  "max": 800000,
+  "rate": "2分の1",
+  "deadline": "令和9年1月29日",
+  "dept": "保健福祉部",
+  "excerpt": "目的に行う、地域外からの就職促進や地域外での採用活動、介護従事者の資質向上の推進の取組に係る経費の一部を支援する。",
+  "biz_body": false,
+  "pref": "鹿児島県",
+  "muni": "鹿児島県"
+ },
+ {
+  "url": "https://www.pref.kagoshima.jp/ae05/kenko-fukushi/koreisya/jigyosha/kaigojigyoshonaihoikujo.html",
+  "title": "介護事業所内保育所運営費補助事業",
+  "max": 0,
+  "rate": "3分の2",
+  "deadline": "令和8年12月11日",
+  "dept": "保健福祉部",
+  "excerpt": "介 護サービス事業所を運営する法人等（地方公共団体を除く。",
   "biz_body": false,
   "pref": "鹿児島県",
   "muni": "鹿児島県"
@@ -6780,6 +6840,18 @@
   "muni": "直方市"
  },
  {
+  "url": "https://www.city.iizuka.lg.jp/soshiki/19/25365.html",
+  "title": "農業物価高騰対策支援金",
+  "max": 0,
+  "rate": "",
+  "deadline": "令和9年2月4日",
+  "dept": "",
+  "excerpt": "​以下の要件を満たす農業者及び畜産業者が対象となります。",
+  "biz_body": false,
+  "pref": "福岡県",
+  "muni": "飯塚市"
+ },
+ {
   "url": "https://www.city.iizuka.lg.jp/soshiki/19/21780.html",
   "title": "農林業に関する農林水産省・福岡県・飯塚市の補助事業",
   "max": 0,
@@ -6864,6 +6936,54 @@
   "muni": "飯塚市"
  },
  {
+  "url": "https://www.city.iizuka.lg.jp/soshiki/19/12375.html",
+  "title": "有害鳥獣被害防止対策事業費補助金",
+  "max": 150000,
+  "rate": "2分の1",
+  "deadline": "",
+  "dept": "経済部",
+  "excerpt": "対象者（下記の項目すべてに該当する方） 飯塚市に居住していること。",
+  "biz_body": false,
+  "pref": "福岡県",
+  "muni": "飯塚市"
+ },
+ {
+  "url": "https://www.city.iizuka.lg.jp/site/jigyousyashien/1928.html",
+  "title": "水田農業担い手機械導入支援事業",
+  "max": 0,
+  "rate": "3分の1",
+  "deadline": "令和8年7月31日",
+  "dept": "経済部",
+  "excerpt": "補助率：補助対象経費の3分の1以内が福岡県より、6分の1以内が飯塚市より補助",
+  "biz_body": true,
+  "pref": "福岡県",
+  "muni": "飯塚市"
+ },
+ {
+  "url": "https://www.city.iizuka.lg.jp/site/jigyousyashien/2114.html",
+  "title": "新規就農者育成総合対策のうち経営発展支援事業",
+  "max": 10000000,
+  "rate": "",
+  "deadline": "",
+  "dept": "経済部",
+  "excerpt": "対象者は上限500万円 交付要件（以下要件を全て満たす必要があります） 事業実施の年度又は前年度に農業経営を開始し、独立・自営就農をしている又はする予定であること。",
+  "biz_body": false,
+  "pref": "福岡県",
+  "muni": "飯塚市"
+ },
+ {
+  "url": "https://www.city.iizuka.lg.jp/site/jigyousyashien/2391.html",
+  "title": "新規就農者等支援事業",
+  "max": 0,
+  "rate": "",
+  "deadline": "",
+  "dept": "経済部",
+  "excerpt": "目的として、「新規就農者等支援事業補助金交付要綱」を平成26年10月31日に定め、新規就農者に対する支援事業を行うこととしました。",
+  "biz_body": false,
+  "pref": "福岡県",
+  "muni": "飯塚市"
+ },
+ {
   "url": "https://www.city.iizuka.lg.jp/soshiki/18/1136.html",
   "title": "観光イベント開催補助金",
   "max": 0,
@@ -6895,54 +7015,6 @@
   "deadline": "",
   "dept": "経済部",
   "excerpt": "対象となる利子補給金等 飯塚市新規創業支援資金融資制度にかかる利子補給金等の一部を補助いたします。",
-  "biz_body": false,
-  "pref": "福岡県",
-  "muni": "飯塚市"
- },
- {
-  "url": "https://www.city.iizuka.lg.jp/site/jigyousyashien/2114.html",
-  "title": "新規就農者育成総合対策のうち経営発展支援事業",
-  "max": 10000000,
-  "rate": "",
-  "deadline": "",
-  "dept": "経済部",
-  "excerpt": "対象者は上限500万円 交付要件（以下要件を全て満たす必要があります） 事業実施の年度又は前年度に農業経営を開始し、独立・自営就農をしている又はする予定であること。",
-  "biz_body": false,
-  "pref": "福岡県",
-  "muni": "飯塚市"
- },
- {
-  "url": "https://www.city.iizuka.lg.jp/soshiki/19/12375.html",
-  "title": "有害鳥獣被害防止対策事業費補助金",
-  "max": 150000,
-  "rate": "2分の1",
-  "deadline": "",
-  "dept": "経済部",
-  "excerpt": "対象者（下記の項目すべてに該当する方） 飯塚市に居住していること。",
-  "biz_body": false,
-  "pref": "福岡県",
-  "muni": "飯塚市"
- },
- {
-  "url": "https://www.city.iizuka.lg.jp/site/jigyousyashien/1928.html",
-  "title": "水田農業担い手機械導入支援事業",
-  "max": 0,
-  "rate": "3分の1",
-  "deadline": "令和8年7月31日",
-  "dept": "経済部",
-  "excerpt": "補助率：補助対象経費の3分の1以内が福岡県より、6分の1以内が飯塚市より補助",
-  "biz_body": true,
-  "pref": "福岡県",
-  "muni": "飯塚市"
- },
- {
-  "url": "https://www.city.iizuka.lg.jp/site/jigyousyashien/2391.html",
-  "title": "新規就農者等支援事業",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "経済部",
-  "excerpt": "目的として、「新規就農者等支援事業補助金交付要綱」を平成26年10月31日に定め、新規就農者に対する支援事業を行うこととしました。",
   "biz_body": false,
   "pref": "福岡県",
   "muni": "飯塚市"
@@ -7092,13 +7164,13 @@
   "muni": "飯塚市"
  },
  {
-  "url": "https://www.city.yanagawa.fukuoka.jp/sangyo/shokoshinko/yushi-josei/14180.html",
-  "title": "小規模事業者経営改善資金（マル経融資）への利子補給",
+  "url": "https://www.city.yanagawa.fukuoka.jp/sangyo/shokoshinko/12707.html",
+  "title": "申請受付期間延長「オープンカンパニー等支援事業補助金」",
   "max": 100000,
-  "rate": "",
-  "deadline": "令和9年3月31日",
+  "rate": "1/2",
+  "deadline": "令和9年1月29日",
   "dept": "ブランド振興課",
-  "excerpt": "次のいずれにも該当する事業者が対象となります。",
+  "excerpt": "対象経費の1/2を補助（千円未満切捨て） 補助上限 中小企業者10万円 ／ 商工会および商工会議所20万円 対象経費 のぼりや看板、チラシ、パンフレットなどの作成。",
   "biz_body": true,
   "pref": "福岡県",
   "muni": "柳川市"
@@ -7112,6 +7184,18 @@
   "dept": "企業誘致推進課",
   "excerpt": "創業を行おうとする者又は創業後5年未満の者で、下記（ア）（イ）をともに満たすもの。",
   "biz_body": false,
+  "pref": "福岡県",
+  "muni": "柳川市"
+ },
+ {
+  "url": "https://www.city.yanagawa.fukuoka.jp/sangyo/shokoshinko/yushi-josei/14180.html",
+  "title": "小規模事業者経営改善資金（マル経融資）への利子補給",
+  "max": 100000,
+  "rate": "",
+  "deadline": "令和9年3月31日",
+  "dept": "ブランド振興課",
+  "excerpt": "次のいずれにも該当する事業者が対象となります。",
+  "biz_body": true,
   "pref": "福岡県",
   "muni": "柳川市"
  },
@@ -7176,13 +7260,13 @@
   "muni": "柳川市"
  },
  {
-  "url": "https://www.city.yanagawa.fukuoka.jp/sangyo/shokoshinko/12707.html",
-  "title": "企業と地域住民の交流を支援します「オープンカンパニー等支援事業補助金」",
-  "max": 100000,
+  "url": "https://www.city.yanagawa.fukuoka.jp/sangyo/shokoshinko/kigyo-sogyo/shokoshinko_20180322.html",
+  "title": "新規創業者支援事業補助金",
+  "max": 500000,
   "rate": "1/2",
-  "deadline": "令和9年3月31日",
-  "dept": "ブランド振興課",
-  "excerpt": "対象経費の1/2を補助（千円未満切捨て） 補助上限 中小企業者10万円 ／ 商工会および商工会議所20万円 対象経費 のぼりや看板、チラシ、パンフレットなどの作成。",
+  "deadline": "",
+  "dept": "企業誘致推進課",
+  "excerpt": "対象に、その経費の一部を補助します。",
   "biz_body": true,
   "pref": "福岡県",
   "muni": "柳川市"
@@ -7208,18 +7292,6 @@
   "dept": "企業誘致推進課",
   "excerpt": "対象賃料） 100,000円 × 1/2 ＝50,000円（補助額） (2)入居時のオフィス改修費1/2補助(1回限り・補助上限100万円) 事業所に必要となる建物改修費(消費税除く。",
   "biz_body": false,
-  "pref": "福岡県",
-  "muni": "柳川市"
- },
- {
-  "url": "https://www.city.yanagawa.fukuoka.jp/sangyo/shokoshinko/kigyo-sogyo/shokoshinko_20180322.html",
-  "title": "新規創業者支援事業補助金",
-  "max": 500000,
-  "rate": "1/2",
-  "deadline": "",
-  "dept": "企業誘致推進課",
-  "excerpt": "対象に、その経費の一部を補助します。",
-  "biz_body": true,
   "pref": "福岡県",
   "muni": "柳川市"
  },
@@ -7644,18 +7716,6 @@
   "muni": "大川市"
  },
  {
-  "url": "https://www.city.okawa.lg.jp/s039/010/010/120/20230511174612.html",
-  "title": "令和8年度大川市がんばる農業支援事業（園芸施設整備支援事業）",
-  "max": 1500000,
-  "rate": "1/3",
-  "deadline": "",
-  "dept": "農業水産課",
-  "excerpt": "対象作物は、いちご、アスパラガス、青ネギ、いちじく、花き、い草のほか、販売目的の園芸作物とします。",
-  "biz_body": false,
-  "pref": "福岡県",
-  "muni": "大川市"
- },
- {
   "url": "https://www.city.okawa.lg.jp/s012/010/010/010/20150121110802.html",
   "title": "まちづくり支援金",
   "max": 100000,
@@ -7723,6 +7783,18 @@
   "deadline": "令和9年2月28日",
   "dept": "インテリア課",
   "excerpt": "対象は新たに取り組む事業で令和9年2月28日までに完了するものとします。",
+  "biz_body": false,
+  "pref": "福岡県",
+  "muni": "大川市"
+ },
+ {
+  "url": "https://www.city.okawa.lg.jp/s039/010/010/120/20230511174612.html",
+  "title": "令和8年度大川市がんばる農業支援事業（園芸施設整備支援事業）",
+  "max": 1500000,
+  "rate": "1/3",
+  "deadline": "",
+  "dept": "農業水産課",
+  "excerpt": "対象作物は、いちご、アスパラガス、青ネギ、いちじく、花き、い草のほか、販売目的の園芸作物とします。",
   "biz_body": false,
   "pref": "福岡県",
   "muni": "大川市"
@@ -9612,30 +9684,6 @@
   "muni": "朝倉市"
  },
  {
-  "url": "https://www.city.miyama.lg.jp/s006/kurashi/230/20210506151716.html",
-  "title": "出会い・結婚サポート事業補助金",
-  "max": 150000,
-  "rate": "",
-  "deadline": "",
-  "dept": "企画部",
-  "excerpt": "目的としたイベント等に対し、事業費の一部を補助します。",
-  "biz_body": false,
-  "pref": "福岡県",
-  "muni": "みやま市"
- },
- {
-  "url": "https://www.city.miyama.lg.jp/s034/kanko/030/040/010/20200106220000.html",
-  "title": "事業所新設補助金（旧みやま市移住定住起業支援補助金）制度",
-  "max": 200000,
-  "rate": "2分の1",
-  "deadline": "",
-  "dept": "環境経済部",
-  "excerpt": "対象に費用の一部を補助する制度を設けています。",
-  "biz_body": true,
-  "pref": "福岡県",
-  "muni": "みやま市"
- },
- {
   "url": "https://www.city.miyama.lg.jp/s031/hozyokin/010/20260319142950.html",
   "title": "ゼロカーボン推進事業補助金",
   "max": 20000,
@@ -9667,6 +9715,30 @@
   "deadline": "令和8年11月30日",
   "dept": "環境経済部",
   "excerpt": "みやま市に事業所を有する中小企業者（個人事業者含む） 補助対象設備 みやま市内の事業所（事務所や店舗、工場など）にある既存設備を新しい設備に交換することが対象です。",
+  "biz_body": true,
+  "pref": "福岡県",
+  "muni": "みやま市"
+ },
+ {
+  "url": "https://www.city.miyama.lg.jp/s006/kurashi/230/20210506151716.html",
+  "title": "出会い・結婚サポート事業補助金",
+  "max": 150000,
+  "rate": "",
+  "deadline": "",
+  "dept": "企画部",
+  "excerpt": "目的としたイベント等に対し、事業費の一部を補助します。",
+  "biz_body": false,
+  "pref": "福岡県",
+  "muni": "みやま市"
+ },
+ {
+  "url": "https://www.city.miyama.lg.jp/s034/kanko/030/040/010/20200106220000.html",
+  "title": "事業所新設補助金（旧みやま市移住定住起業支援補助金）制度",
+  "max": 200000,
+  "rate": "2分の1",
+  "deadline": "",
+  "dept": "環境経済部",
+  "excerpt": "対象に費用の一部を補助する制度を設けています。",
   "biz_body": true,
   "pref": "福岡県",
   "muni": "みやま市"
@@ -10200,6 +10272,18 @@
   "muni": "志免町"
  },
  {
+  "url": "https://www.town.shime.lg.jp/soshiki/5/jidousyajikohigaisyasien.html",
+  "title": "（国土交通省事業）自動車事故被害者に対する支援制度",
+  "max": 0,
+  "rate": "",
+  "deadline": "",
+  "dept": "福祉課",
+  "excerpt": "国土交通省は、独立行政法人自動車事故対策機構（NASVA)と協力して、自動車事故を原因として介護を必要とする重度後遺障害者の方々とそのご家族の経済的・精神的負担の軽減を図るために、様々な支援を行っています。",
+  "biz_body": false,
+  "pref": "福岡県",
+  "muni": "志免町"
+ },
+ {
   "url": "https://www.town.shime.lg.jp/soshiki/21/sougyousien.html",
   "title": "創業支援事業計画の認定",
   "max": 0,
@@ -10219,18 +10303,6 @@
   "deadline": "",
   "dept": "社会教育課",
   "excerpt": "対象として開催されるもの ・オリンピック、各種世界選手権などの国際大会 ※ただし、中体連・インターハイなど、学校体育連盟等が主催または共催する大会は除く。",
-  "biz_body": false,
-  "pref": "福岡県",
-  "muni": "志免町"
- },
- {
-  "url": "https://www.town.shime.lg.jp/soshiki/5/jidousyajikohigaisyasien.html",
-  "title": "（国土交通省事業）自動車事故被害者に対する支援制度",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "福祉課",
-  "excerpt": "国土交通省は、独立行政法人自動車事故対策機構（NASVA)と協力して、自動車事故を原因として介護を必要とする重度後遺障害者の方々とそのご家族の経済的・精神的負担の軽減を図るために、様々な支援を行っています。",
   "biz_body": false,
   "pref": "福岡県",
   "muni": "志免町"
@@ -12384,42 +12456,6 @@
   "muni": "佐賀市"
  },
  {
-  "url": "https://www.city.saga.lg.jp/kurashi/community/5/2/7794.html",
-  "title": "PAPA STEP（パパステップ）奨励金～男性従業員が育児休業を取得した事業所に\"育児休業取得促進奨励金\"を交付",
-  "max": 100000,
-  "rate": "",
-  "deadline": "令和8年4月1日",
-  "dept": "政策推進部",
-  "excerpt": "対象です 通算14日以上の育児休業を取得している場合は、佐賀県が実施する奨励金（SAGA PAPA育休アシスト奨励金）も申請できます。",
-  "biz_body": false,
-  "pref": "佐賀県",
-  "muni": "佐賀市"
- },
- {
-  "url": "https://www.city.saga.lg.jp/sangyo-machizukuri/norinsuisan/1/2/8044.html",
-  "title": "経営発展支援事業の概要について（新規就農者育成総合対策）",
-  "max": 10000000,
-  "rate": "1/3",
-  "deadline": "",
-  "dept": "農林水産部",
-  "excerpt": "対象者は上限500万円）に対し、県が1/4上限、国が県の2倍（1/2上限）助成するものです。",
-  "biz_body": false,
-  "pref": "佐賀県",
-  "muni": "佐賀市"
- },
- {
-  "url": "https://www.city.saga.lg.jp/sangyo-machizukuri/sangyo-rodo/1/2/2420.html",
-  "title": "創業資金利子助成補助金",
-  "max": 500000,
-  "rate": "",
-  "deadline": "",
-  "dept": "経済部",
-  "excerpt": "以下の要件に該当する事が必要です。",
-  "biz_body": false,
-  "pref": "佐賀県",
-  "muni": "佐賀市"
- },
- {
   "url": "https://www.city.saga.lg.jp/sangyo-machizukuri/sangyo-rodo/1/2/6932.html",
   "title": "企業改革支援事業~働きやすい、働きがいのある職場づくりを支援します！~",
   "max": 0,
@@ -12456,6 +12492,18 @@
   "muni": "佐賀市"
  },
  {
+  "url": "https://www.city.saga.lg.jp/sangyo-machizukuri/sangyo-rodo/1/2/2420.html",
+  "title": "創業資金利子助成補助金",
+  "max": 500000,
+  "rate": "",
+  "deadline": "",
+  "dept": "経済部",
+  "excerpt": "以下の要件に該当する事が必要です。",
+  "biz_body": false,
+  "pref": "佐賀県",
+  "muni": "佐賀市"
+ },
+ {
   "url": "https://www.city.saga.lg.jp/sangyo-machizukuri/sangyo-rodo/1/4/2414.html",
   "title": "地場産品支援事業費補助金について（需要開拓事業・新商品等開発事業・知的財産権取得事業）",
   "max": 150000,
@@ -12476,6 +12524,90 @@
   "dept": "経済部",
   "excerpt": "対象経費の2分の1以内 補助対象経費の2分の1以内 上限額 補助限度額15万円 補助限度額10万円 募集期間 随時 （注意）予算の上限に達し次第、予告なく受付を終了することがあります。",
   "biz_body": true,
+  "pref": "佐賀県",
+  "muni": "佐賀市"
+ },
+ {
+  "url": "https://www.city.saga.lg.jp/kanko/oyakudachijoho/1/8535.html",
+  "title": "柳町・松原エリアイベント募集中 (佐賀市柳町・松原エリア公募型滞在回遊促進イベント事業費補助金）",
+  "max": 500000,
+  "rate": "2/3",
+  "deadline": "令和9年1月31日",
+  "dept": "経済部",
+  "excerpt": "柳町エリアを中心に、佐賀市歴史民俗館等の施設を主な拠点として、会場内外での同線設計や情報提示等を工夫し、周辺施設への立ち寄りや回遊につながる企画内容のイベントを企画・実施できる地域事業者や市民団体等",
+  "biz_body": false,
+  "pref": "佐賀県",
+  "muni": "佐賀市"
+ },
+ {
+  "url": "https://www.city.saga.lg.jp/sangyo-machizukuri/sangyo-rodo/1/2/1/6933.html",
+  "title": "【受付再開】令和8年度佐賀市デジタル技術導入支援事業補助金",
+  "max": 500000,
+  "rate": "2分の1",
+  "deadline": "令和9年3月1日",
+  "dept": "経済部",
+  "excerpt": "本事業では、市内の中小企業者がデジタル技術を活用し、生産性向上に取り組むための導入を支援します。",
+  "biz_body": true,
+  "pref": "佐賀県",
+  "muni": "佐賀市"
+ },
+ {
+  "url": "https://www.city.saga.lg.jp/sangyo-machizukuri/norinsuisan/1/1/1/index.html",
+  "title": "助成制度（補助金・交付金）",
+  "max": 0,
+  "rate": "",
+  "deadline": "令和8年11月27日",
+  "dept": "",
+  "excerpt": "",
+  "biz_body": false,
+  "pref": "佐賀県",
+  "muni": "佐賀市"
+ },
+ {
+  "url": "https://www.city.saga.lg.jp/sangyo-machizukuri/norinsuisan/1/2/8044.html",
+  "title": "経営発展支援事業の概要について（新規就農者育成総合対策）",
+  "max": 10000000,
+  "rate": "1/3",
+  "deadline": "",
+  "dept": "農林水産部",
+  "excerpt": "対象者は上限500万円）に対し、県が1/4上限、国が県の2倍（1/2上限）助成するものです。",
+  "biz_body": false,
+  "pref": "佐賀県",
+  "muni": "佐賀市"
+ },
+ {
+  "url": "https://www.city.saga.lg.jp/sangyo-machizukuri/norinsuisan/1/3/3583.html",
+  "title": "令和8年度『佐賀市地域資源活用推進事業費補助金』",
+  "max": 300000,
+  "rate": "1/2",
+  "deadline": "",
+  "dept": "農林水産部",
+  "excerpt": "原材料費（自らの農林水産物等に係るものは除く。",
+  "biz_body": false,
+  "pref": "佐賀県",
+  "muni": "佐賀市"
+ },
+ {
+  "url": "https://www.city.saga.lg.jp/shisei/sagashioshiru/2/3/8189.html",
+  "title": "令和8年度さが未来アシスト事業費補助金",
+  "max": 2000000,
+  "rate": "2分の1",
+  "deadline": "",
+  "dept": "の責任者及び担当者の所属部",
+  "excerpt": "目的に、県が交付する補助金です。",
+  "biz_body": false,
+  "pref": "佐賀県",
+  "muni": "佐賀市"
+ },
+ {
+  "url": "https://www.city.saga.lg.jp/kurashi/community/5/2/7794.html",
+  "title": "PAPA STEP（パパステップ）奨励金～男性従業員が育児休業を取得した事業所に\"育児休業取得促進奨励金\"を交付",
+  "max": 100000,
+  "rate": "",
+  "deadline": "令和8年4月1日",
+  "dept": "政策推進部",
+  "excerpt": "対象です 通算14日以上の育児休業を取得している場合は、佐賀県が実施する奨励金（SAGA PAPA育休アシスト奨励金）も申請できます。",
+  "biz_body": false,
   "pref": "佐賀県",
   "muni": "佐賀市"
  },
@@ -12564,18 +12696,6 @@
   "muni": "佐賀市"
  },
  {
-  "url": "https://www.city.saga.lg.jp/sangyo-machizukuri/norinsuisan/1/1/1/index.html",
-  "title": "助成制度（補助金・交付金）",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和8年11月27日",
-  "dept": "",
-  "excerpt": "",
-  "biz_body": false,
-  "pref": "佐賀県",
-  "muni": "佐賀市"
- },
- {
   "url": "https://www.city.saga.lg.jp/bosai-anzen/bosai/5/2982.html",
   "title": "火事・水害被害者の支援制度",
   "max": 0,
@@ -12583,18 +12703,6 @@
   "deadline": "",
   "dept": "保健福祉部",
   "excerpt": "火災や水害により、居住している住宅が半壊以上の被害を被った方に見舞金をお渡しする制度です。",
-  "biz_body": false,
-  "pref": "佐賀県",
-  "muni": "佐賀市"
- },
- {
-  "url": "https://www.city.saga.lg.jp/shisei/sagashioshiru/2/3/8189.html",
-  "title": "令和8年度さが未来アシスト事業費補助金",
-  "max": 2000000,
-  "rate": "2分の1",
-  "deadline": "",
-  "dept": "の責任者及び担当者の所属部",
-  "excerpt": "目的に、県が交付する補助金です。",
   "biz_body": false,
   "pref": "佐賀県",
   "muni": "佐賀市"
@@ -13164,6 +13272,30 @@
   "muni": "小城市"
  },
  {
+  "url": "https://www.city.ogi.lg.jp/main/15569.html",
+  "title": "資源物回収活動に対する補助金",
+  "max": 0,
+  "rate": "",
+  "deadline": "令和8年11月30日",
+  "dept": "",
+  "excerpt": "対象資源物「雑紙」の補助金額を引き上げる改正を行いました。",
+  "biz_body": false,
+  "pref": "佐賀県",
+  "muni": "小城市"
+ },
+ {
+  "url": "http://www.city.ogi.lg.jp/main/20851.html",
+  "title": "子育て支援制度",
+  "max": 0,
+  "rate": "",
+  "deadline": "",
+  "dept": "",
+  "excerpt": "下記のページで小城市の子育てや教育に関する取組や支援制度を紹介しています。",
+  "biz_body": false,
+  "pref": "佐賀県",
+  "muni": "小城市"
+ },
+ {
   "url": "https://www.city.ogi.lg.jp/main/34084.html",
   "title": "男女共同参画推進事業補助金活用リーフレット",
   "max": 0,
@@ -13183,30 +13315,6 @@
   "deadline": "令和8年11月30日",
   "dept": "",
   "excerpt": "対象経費の 10分の8以内 くわしくは補助金交付要綱 （WORD：24.3KB） / （PDF：176.7KB） をご覧ください。",
-  "biz_body": false,
-  "pref": "佐賀県",
-  "muni": "小城市"
- },
- {
-  "url": "http://www.city.ogi.lg.jp/main/20851.html",
-  "title": "子育て支援制度",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "下記のページで小城市の子育てや教育に関する取組や支援制度を紹介しています。",
-  "biz_body": false,
-  "pref": "佐賀県",
-  "muni": "小城市"
- },
- {
-  "url": "https://www.city.ogi.lg.jp/main/15569.html",
-  "title": "資源物回収活動に対する補助金",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和8年11月30日",
-  "dept": "",
-  "excerpt": "対象資源物「雑紙」の補助金額を引き上げる改正を行いました。",
   "biz_body": false,
   "pref": "佐賀県",
   "muni": "小城市"
@@ -14268,6 +14376,102 @@
   "muni": "玄海町"
  },
  {
+  "url": "https://www.town.arita.lg.jp/kiji0033117/index.html",
+  "title": "住民主体の通いの場事業補助金",
+  "max": 0,
+  "rate": "",
+  "deadline": "",
+  "dept": "",
+  "excerpt": "対象団体や補助金対象経費など詳しくはお問い合わせください。",
+  "biz_body": false,
+  "pref": "佐賀県",
+  "muni": "有田町"
+ },
+ {
+  "url": "https://www.town.arita.lg.jp/kiji0033627/index.html",
+  "title": "陶土値上げ分に対する助成について（有田町陶土値上対策支援事業）",
+  "max": 0,
+  "rate": "",
+  "deadline": "令和9年1月29日",
+  "dept": "",
+  "excerpt": "概要） 趣旨 令和7年8月からの陶磁器原材料の陶石や陶土代の値上げを受けて、有田町では昨年に引き続き、窯業関係者の負担軽減のため「有田町陶土値上対策支援事業」を実施します。",
+  "biz_body": false,
+  "pref": "佐賀県",
+  "muni": "有田町"
+ },
+ {
+  "url": "https://www.town.arita.lg.jp/kiji0033745/index.html",
+  "title": "SAGAゼロカーボン加速化事業補助金",
+  "max": 350000,
+  "rate": "3分の1",
+  "deadline": "令和8年10月30日",
+  "dept": "",
+  "excerpt": "目的として、補助金を交付します。",
+  "biz_body": false,
+  "pref": "佐賀県",
+  "muni": "有田町"
+ },
+ {
+  "url": "https://www.town.arita.lg.jp/kiji003330/index.html",
+  "title": "さが出会いサポートセンター利用促進補助金",
+  "max": 0,
+  "rate": "",
+  "deadline": "",
+  "dept": "",
+  "excerpt": "佐賀県は、独身男女の1対1の出会いを支援するために、「さが出会いサポートセンター」を設置し、会員制のお見合い実施、結婚の相談、婚活情報の提供等を行っています。",
+  "biz_body": false,
+  "pref": "佐賀県",
+  "muni": "有田町"
+ },
+ {
+  "url": "https://www.town.arita.lg.jp/kiji0033904/index.html",
+  "title": "令和8年度佐賀県固定電話機設置補助事業」が実施されます",
+  "max": 12000,
+  "rate": "1/2",
+  "deadline": "令和9年1月31日",
+  "dept": "",
+  "excerpt": "佐賀県内に住民票がある方で、令和 8 年 7 月 1 日以降に佐賀県内の店舗で補助対象機器を購入・設置した方 ※インターネット通販による購入は本補助金交付の対象外です。",
+  "biz_body": true,
+  "pref": "佐賀県",
+  "muni": "有田町"
+ },
+ {
+  "url": "https://www.town.arita.lg.jp/kiji00322/index.html",
+  "title": "介護職員等就職支援補助金",
+  "max": 0,
+  "rate": "",
+  "deadline": "",
+  "dept": "",
+  "excerpt": "​・有田町内で初めて介護に従事している方 ・町外事業所からの転職等で町内事業所において介護に従事している方 ※同じ事業所で2年以上従事する誓約書の提出が必要です。",
+  "biz_body": true,
+  "pref": "佐賀県",
+  "muni": "有田町"
+ },
+ {
+  "url": "https://www.town.arita.lg.jp/kiji0033278/index.html",
+  "title": "歴まち再生ファンド事業助成金",
+  "max": 0,
+  "rate": "",
+  "deadline": "",
+  "dept": "",
+  "excerpt": "対象事業 都市利便増進協定に基づく、以下に掲げる施設の整備に係る事業及び当該事業と関連して一体不可分なソフト事業（人件費、賃借料その他の経営的な経費を充てて行うものを除く。",
+  "biz_body": false,
+  "pref": "佐賀県",
+  "muni": "有田町"
+ },
+ {
+  "url": "https://www.town.arita.lg.jp/kiji0032361/index.html",
+  "title": "宅地開発の補助を行います（有田町宅地開発事業費補助金）",
+  "max": 5000000,
+  "rate": "",
+  "deadline": "",
+  "dept": "",
+  "excerpt": "本事業は、定住化の誘導、人口流出の抑制を図るため、住宅用地の開発と住宅団地内の公共施設の整備を促進することを目的とし、予算の範囲内において、補助を行うものです。",
+  "biz_body": false,
+  "pref": "佐賀県",
+  "muni": "有田町"
+ },
+ {
   "url": "https://www.town.arita.lg.jp/kiji0032023/index.html",
   "title": "中小企業振興資金の貸付に対する利子補給を実施",
   "max": 0,
@@ -14396,102 +14600,6 @@
   "dept": "",
   "excerpt": "対象期間 補助金交付決定の日(令和8年9月上旬)～令和9年2月28日 ※上記期間外の事業、経費については対象外となります。",
   "biz_body": true,
-  "pref": "佐賀県",
-  "muni": "有田町"
- },
- {
-  "url": "https://www.town.arita.lg.jp/kiji0033627/index.html",
-  "title": "陶土値上げ分に対する助成について（有田町陶土値上対策支援事業）",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和9年1月29日",
-  "dept": "",
-  "excerpt": "概要） 趣旨 令和7年8月からの陶磁器原材料の陶石や陶土代の値上げを受けて、有田町では昨年に引き続き、窯業関係者の負担軽減のため「有田町陶土値上対策支援事業」を実施します。",
-  "biz_body": false,
-  "pref": "佐賀県",
-  "muni": "有田町"
- },
- {
-  "url": "https://www.town.arita.lg.jp/kiji0033117/index.html",
-  "title": "住民主体の通いの場事業補助金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "対象団体や補助金対象経費など詳しくはお問い合わせください。",
-  "biz_body": false,
-  "pref": "佐賀県",
-  "muni": "有田町"
- },
- {
-  "url": "https://www.town.arita.lg.jp/kiji0033745/index.html",
-  "title": "SAGAゼロカーボン加速化事業補助金",
-  "max": 350000,
-  "rate": "3分の1",
-  "deadline": "令和8年10月30日",
-  "dept": "",
-  "excerpt": "目的として、補助金を交付します。",
-  "biz_body": false,
-  "pref": "佐賀県",
-  "muni": "有田町"
- },
- {
-  "url": "https://www.town.arita.lg.jp/kiji003330/index.html",
-  "title": "さが出会いサポートセンター利用促進補助金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "佐賀県は、独身男女の1対1の出会いを支援するために、「さが出会いサポートセンター」を設置し、会員制のお見合い実施、結婚の相談、婚活情報の提供等を行っています。",
-  "biz_body": false,
-  "pref": "佐賀県",
-  "muni": "有田町"
- },
- {
-  "url": "https://www.town.arita.lg.jp/kiji0033904/index.html",
-  "title": "令和8年度佐賀県固定電話機設置補助事業」が実施されます",
-  "max": 12000,
-  "rate": "1/2",
-  "deadline": "令和9年1月31日",
-  "dept": "",
-  "excerpt": "佐賀県内に住民票がある方で、令和 8 年 7 月 1 日以降に佐賀県内の店舗で補助対象機器を購入・設置した方 ※インターネット通販による購入は本補助金交付の対象外です。",
-  "biz_body": true,
-  "pref": "佐賀県",
-  "muni": "有田町"
- },
- {
-  "url": "https://www.town.arita.lg.jp/kiji00322/index.html",
-  "title": "介護職員等就職支援補助金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "​・有田町内で初めて介護に従事している方 ・町外事業所からの転職等で町内事業所において介護に従事している方 ※同じ事業所で2年以上従事する誓約書の提出が必要です。",
-  "biz_body": true,
-  "pref": "佐賀県",
-  "muni": "有田町"
- },
- {
-  "url": "https://www.town.arita.lg.jp/kiji0033278/index.html",
-  "title": "歴まち再生ファンド事業助成金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "対象事業 都市利便増進協定に基づく、以下に掲げる施設の整備に係る事業及び当該事業と関連して一体不可分なソフト事業（人件費、賃借料その他の経営的な経費を充てて行うものを除く。",
-  "biz_body": false,
-  "pref": "佐賀県",
-  "muni": "有田町"
- },
- {
-  "url": "https://www.town.arita.lg.jp/kiji0032361/index.html",
-  "title": "宅地開発の補助を行います（有田町宅地開発事業費補助金）",
-  "max": 5000000,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "本事業は、定住化の誘導、人口流出の抑制を図るため、住宅用地の開発と住宅団地内の公共施設の整備を促進することを目的とし、予算の範囲内において、補助を行うものです。",
-  "biz_body": false,
   "pref": "佐賀県",
   "muni": "有田町"
  },
@@ -14916,6 +15024,18 @@
   "muni": "太良町"
  },
  {
+  "url": "https://www.city.nagasaki.lg.jp/page/97974.html",
+  "title": "ながさきスポーツ・文化活動支援事業費補助金",
+  "max": 3500,
+  "rate": "",
+  "deadline": "令和8年12月28日",
+  "dept": "教育委員会学校教育部",
+  "excerpt": "市立小中学校に在籍し、スポーツや音楽・舞踊・書道などの文化・芸術活動を部活動や各種教室などで行っている児童・生徒の保護者 ※学習塾等は含まれません。",
+  "biz_body": false,
+  "pref": "長崎県",
+  "muni": "長崎市"
+ },
+ {
   "url": "https://www.city.nagasaki.lg.jp/page/58237.html",
   "title": "【受付中_市内中小企業者対象】外国人材受入・定着促進補助金",
   "max": 500000,
@@ -15300,6 +15420,18 @@
   "muni": "佐世保市"
  },
  {
+  "url": "https://www.city.sasebo.lg.jp/keizai/syouko/miryokuaruhojyokin.html",
+  "title": "【補助金】魅力ある商店街創出支援事業補助金",
+  "max": 10000000,
+  "rate": "3分の1",
+  "deadline": "",
+  "dept": "経済部商工労働課",
+  "excerpt": "人々が集い魅力にあふれた商店街を創出するための事業等に取り組む商工会議所又は市内の商店街で組織する事業協同組合等に対し、それらの事業に要する経費の一部を補助するものです。",
+  "biz_body": false,
+  "pref": "長崎県",
+  "muni": "佐世保市"
+ },
+ {
   "url": "https://www.city.sasebo.lg.jp/keizai/syouko/hojyokin.html",
   "title": "補助金(国)の公募期間",
   "max": 0,
@@ -15394,18 +15526,6 @@
   "biz_body": false,
   "pref": "長崎県",
   "muni": "佐世保市"
- },
- {
-  "url": "https://www.city.shimabara.lg.jp/page21021.html",
-  "title": "長崎県中小・小規模事業者 賃上げ緊急支援金特設WEBサイト",
-  "max": 150000,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "対象外となる要件について 2026年6月12日 本支援金の特徴 事業者の皆様がスムーズに支援を受けられるよう、 シンプルな要件と迅速な振込体制を整えています。",
-  "biz_body": true,
-  "pref": "長崎県",
-  "muni": "島原市"
  },
  {
   "url": "https://www.city.shimabara.lg.jp/page21022.html",
@@ -15512,6 +15632,18 @@
   "dept": "",
   "excerpt": "概要を簡単に紹介しています。",
   "biz_body": false,
+  "pref": "長崎県",
+  "muni": "島原市"
+ },
+ {
+  "url": "https://www.city.shimabara.lg.jp/page21021.html",
+  "title": "長崎県中小・小規模事業者 賃上げ緊急支援金特設WEBサイト",
+  "max": 150000,
+  "rate": "",
+  "deadline": "",
+  "dept": "",
+  "excerpt": "対象外となる要件について 2026年6月12日 本支援金の特徴 事業者の皆様がスムーズに支援を受けられるよう、 シンプルな要件と迅速な振込体制を整えています。",
+  "biz_body": true,
   "pref": "長崎県",
   "muni": "島原市"
  },
@@ -15696,13 +15828,25 @@
   "muni": "大村市"
  },
  {
-  "url": "https://www.city.omura.nagasaki.jp/kankyouseisaku/kurashi/kankyo/ondanka/carbon.html",
-  "title": "カーボンニュートラルに向けた各種補助金など",
+  "url": "https://www.city.omura.nagasaki.jp/genkiseisaku/kurashi/shiminkyodo/shiminkyodo/nanden/nandenr9/index.html",
+  "title": "令和9年度なんでんかんでんチャレンジ40助成金",
   "max": 0,
   "rate": "",
   "deadline": "",
-  "dept": "市民環境部環境保全課",
-  "excerpt": "本市では、令和5年2月に「ゼロカーボンシティ宣言」を行い、2050（令和32）年度までに二酸化炭素排出量の実質ゼロを目指しています。",
+  "dept": "市民環境部地域げんき課",
+  "excerpt": "",
+  "biz_body": false,
+  "pref": "長崎県",
+  "muni": "大村市"
+ },
+ {
+  "url": "https://www.city.omura.nagasaki.jp/genkiseisaku/kurashi/shiminkyodo/nanden.html",
+  "title": "なんでんかんでんチャレンジ40助成金事業",
+  "max": 0,
+  "rate": "",
+  "deadline": "",
+  "dept": "",
+  "excerpt": "",
   "biz_body": false,
   "pref": "長崎県",
   "muni": "大村市"
@@ -15864,25 +16008,13 @@
   "muni": "大村市"
  },
  {
-  "url": "https://www.city.omura.nagasaki.jp/genkiseisaku/kurashi/shiminkyodo/nanden.html",
-  "title": "なんでんかんでんチャレンジ40助成金事業",
+  "url": "https://www.city.omura.nagasaki.jp/kankyouseisaku/kurashi/kankyo/ondanka/carbon.html",
+  "title": "カーボンニュートラルに向けた各種補助金など",
   "max": 0,
   "rate": "",
   "deadline": "",
-  "dept": "",
-  "excerpt": "",
-  "biz_body": false,
-  "pref": "長崎県",
-  "muni": "大村市"
- },
- {
-  "url": "https://www.city.omura.nagasaki.jp/genkiseisaku/kurashi/shiminkyodo/shiminkyodo/nanden/nandenr8/index.html",
-  "title": "令和8年度なんでんかんでんチャレンジ40助成金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "市民環境部地域げんき課",
-  "excerpt": "",
+  "dept": "市民環境部環境保全課",
+  "excerpt": "本市では、令和5年2月に「ゼロカーボンシティ宣言」を行い、2050（令和32）年度までに二酸化炭素排出量の実質ゼロを目指しています。",
   "biz_body": false,
   "pref": "長崎県",
   "muni": "大村市"
@@ -17004,6 +17136,18 @@
   "muni": "雲仙市"
  },
  {
+  "url": "https://www.city.unzen.nagasaki.jp/kiji0038798/index.html",
+  "title": "スポーツ・文化活動支援事業費補助金",
+  "max": 2000,
+  "rate": "",
+  "deadline": "令和9年1月8日",
+  "dept": "",
+  "excerpt": "目的として、「雲仙市スポーツ・文化活動支援事業費補助金」を交付いたします。",
+  "biz_body": false,
+  "pref": "長崎県",
+  "muni": "雲仙市"
+ },
+ {
   "url": "https://www.city.unzen.nagasaki.jp/kiji0031223/index.html",
   "title": "公共土木事業補助金",
   "max": 0,
@@ -18072,6 +18216,18 @@
   "muni": "熊本市"
  },
  {
+  "url": "https://www.city.kumamoto.jp/kiji00368286/index.html",
+  "title": "指定介護予防支援事業所（令和9年6月1日指定予定）の指定申請",
+  "max": 0,
+  "rate": "",
+  "deadline": "令和9年2月12日",
+  "dept": "介護事業指導課",
+  "excerpt": "目的の記載があるかを確認します。",
+  "biz_body": false,
+  "pref": "熊本県",
+  "muni": "熊本市"
+ },
+ {
   "url": "https://www.city.kumamoto.jp/list04196.html",
   "title": "事業者向け支援制度",
   "max": 0,
@@ -18648,7 +18804,19 @@
   "muni": "熊本市"
  },
  {
-  "url": "https://www.city.yatsushiro.lg.jp/bousai/kiji00327174/index.html",
+  "url": "https://www.city.yatsushiro.lg.jp/kiji00327069/index.html",
+  "title": "【対象融資期間を延長します】令和8年熊本地震に伴う八代市中小企業等利子補給補助金",
+  "max": 200000,
+  "rate": "全額",
+  "deadline": "令和9年3月31日",
+  "dept": "",
+  "excerpt": "対象期間を、令和９年３月３１日まで延長します。",
+  "biz_body": false,
+  "pref": "熊本県",
+  "muni": "八代市"
+ },
+ {
+  "url": "https://www.city.yatsushiro.lg.jp/kiji00327174/index.html",
   "title": "令和8年熊本地震に係る「くまもと事業者再出発支援補助金」※現地サポートセンターも開設されております※",
   "max": 300000000,
   "rate": "3/4",
@@ -18756,18 +18924,6 @@
   "muni": "八代市"
  },
  {
-  "url": "https://www.city.yatsushiro.lg.jp/kiji00327069/index.html",
-  "title": "令和8年熊本地震に伴う八代市中小企業等利子補給補助金",
-  "max": 200000,
-  "rate": "10/10",
-  "deadline": "令和8年12月31日",
-  "dept": "",
-  "excerpt": "対象要件等の詳細については、決定次第、改めてお知らせします。",
-  "biz_body": true,
-  "pref": "熊本県",
-  "muni": "八代市"
- },
- {
   "url": "https://www.city.yatsushiro.lg.jp/kiji00326955/index.html",
   "title": "被災状況に応じて支援制度をご案内するサイト「八代市被災者支援ワンストップセンター」を開設しました",
   "max": 0,
@@ -18788,6 +18944,18 @@
   "dept": "危機管理課",
   "excerpt": "対象経費の3分の2の補助を行っております。",
   "biz_body": false,
+  "pref": "熊本県",
+  "muni": "八代市"
+ },
+ {
+  "url": "https://www.city.yatsushiro.lg.jp/bousai/kiji00327174/index.html",
+  "title": "令和8年熊本地震に係る「くまもと事業者再出発支援補助金」※現地サポートセンターも開設されております※",
+  "max": 300000000,
+  "rate": "3/4",
+  "deadline": "",
+  "dept": "",
+  "excerpt": "熊本県では、令和8年熊本地震により被災した事業者の事業再建を支援するため、令和8年10月19日（月曜日）から、「現地サポートセンター」を開設します。現地サポートセンターでは、「くまもと事業者再出発支援補助金」をはじめ、中",
+  "biz_body": true,
   "pref": "熊本県",
   "muni": "八代市"
  },
@@ -20217,7 +20385,8 @@
   "excerpt": "令和８年７月２８日に発生しました令和８年熊本地震に伴う支援制度を一覧化いたしました。",
   "biz_body": false,
   "pref": "熊本県",
-  "muni": "菊池市"
+  "muni": "菊池市",
+  "miss": 1
  },
  {
   "url": "https://www.city.kikuchi.lg.jp/article/view/1222/13248.html",
@@ -20229,7 +20398,8 @@
   "excerpt": "目的として、本補助金交付要綱を制定しています。",
   "biz_body": false,
   "pref": "熊本県",
-  "muni": "菊池市"
+  "muni": "菊池市",
+  "miss": 1
  },
  {
   "url": "https://www.city.uto.lg.jp/article/list/1191.html",
@@ -21804,6 +21974,18 @@
   "muni": "和水町"
  },
  {
+  "url": "https://www.town.nagomi.lg.jp/soshiki/jyuminkankyo/kurashi/3_113/",
+  "title": "水質浄化器具設置補助金",
+  "max": 27000,
+  "rate": "1/3",
+  "deadline": "",
+  "dept": "住民環境課",
+  "excerpt": "目的として、硝酸性窒素及び大腸菌等並びに有機フッ素化合物を除去する器具を購入するために要する費用に対し補助金を交付します。",
+  "biz_body": false,
+  "pref": "熊本県",
+  "muni": "和水町"
+ },
+ {
   "url": "https://www.town.nagomi.lg.jp/chousei/chiikidukuri/chiikikankei/17732934327045/",
   "title": "令和8年度地域づくり活動支援補助金",
   "max": 0,
@@ -21823,18 +22005,6 @@
   "deadline": "",
   "dept": "総務課",
   "excerpt": "認定特定非営利活動法人日本防災士機構（以下「機構」という。",
-  "biz_body": false,
-  "pref": "熊本県",
-  "muni": "和水町"
- },
- {
-  "url": "https://www.town.nagomi.lg.jp/soshiki/jyuminkankyo/kurashi/3_113/",
-  "title": "水質浄化器具設置補助金",
-  "max": 27000,
-  "rate": "1/3",
-  "deadline": "",
-  "dept": "住民環境課",
-  "excerpt": "目的として、硝酸性窒素及び大腸菌等並びに有機フッ素化合物を除去する器具を購入するために要する費用に対し補助金を交付します。",
   "biz_body": false,
   "pref": "熊本県",
   "muni": "和水町"
@@ -22077,7 +22247,8 @@
   "excerpt": "〇補助対象者（以下の要件を満たす者） ・申請時において児童生徒及びその保護者が南小国町に3か月以上住民票を有する者。",
   "biz_body": false,
   "pref": "熊本県",
-  "muni": "南小国町"
+  "muni": "南小国町",
+  "miss": 1
  },
  {
   "url": "https://www.town.kumamoto-oguni.lg.jp/sdgsmiraitoshi/sdgs_kakusyujigyo",
@@ -22188,18 +22359,6 @@
   "muni": "産山村"
  },
  {
-  "url": "https://www.vill.nishihara.kumamoto.jp/kiji0032066/index.html",
-  "title": "【事業者向け】西原村燃料等高騰対策中小企業緊急支援金",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和9年1月29日",
-  "dept": "",
-  "excerpt": "次の すべての要件 を満たす方が対象となります • 現に西原村内に本店、事業所等が所在し、村内で事業を営んでいる中小企業基本法に規定する会社及び個人事業主であること。",
-  "biz_body": true,
-  "pref": "熊本県",
-  "muni": "西原村"
- },
- {
   "url": "https://www.vill.nishihara.kumamoto.jp/kiji0031771/index.html",
   "title": "公共交通運転手就業支援金",
   "max": 0,
@@ -22208,6 +22367,18 @@
   "dept": "",
   "excerpt": "対象に支援金を交付します 西原村では、公共交通等の運転手を確保し、村内公共交通を維持するとともに、村内への移住、就業を促進するために支援金を交付します。",
   "biz_body": false,
+  "pref": "熊本県",
+  "muni": "西原村"
+ },
+ {
+  "url": "https://www.vill.nishihara.kumamoto.jp/kiji0032066/index.html",
+  "title": "【事業者向け】西原村燃料等高騰対策中小企業緊急支援金",
+  "max": 0,
+  "rate": "",
+  "deadline": "令和9年1月29日",
+  "dept": "",
+  "excerpt": "次の すべての要件 を満たす方が対象となります • 現に西原村内に本店、事業所等が所在し、村内で事業を営んでいる中小企業基本法に規定する会社及び個人事業主であること。",
+  "biz_body": true,
   "pref": "熊本県",
   "muni": "西原村"
  },
@@ -22704,18 +22875,6 @@
   "muni": "益城町"
  },
  {
-  "url": "https://www.town.mashiki.lg.jp/kiji0038290/index.html",
-  "title": "令和8年度 熊本県保育士等への巡回支援事業報告会",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和8年12月18日",
-  "dept": "子ども未来課",
-  "excerpt": "熊本県では、保育の質の向上に向けた取組みの一環として、「熊本県保育士への巡回支援事業報告会」を実施します。",
-  "biz_body": false,
-  "pref": "熊本県",
-  "muni": "益城町"
- },
- {
   "url": "https://www.town.mashiki.lg.jp/kiji0037626/index.html",
   "title": "つなぐ補助金",
   "max": 300000,
@@ -22968,6 +23127,18 @@
   "muni": "甲佐町"
  },
  {
+  "url": "https://www.town.kumamoto-yamato.lg.jp/kiji00310707/index.html",
+  "title": "事業所改修等支援事業補助金について（商工観光課）",
+  "max": 750000,
+  "rate": "1/2",
+  "deadline": "",
+  "dept": "",
+  "excerpt": "目的として、事業所の改修、空き家活用、起業等に係る経費の一部を支援します。",
+  "biz_body": false,
+  "pref": "熊本県",
+  "muni": "山都町"
+ },
+ {
   "url": "https://www.town.kumamoto-yamato.lg.jp/list00335.html",
   "title": "企業誘致・支援制度",
   "max": 0,
@@ -23155,18 +23326,6 @@
   "deadline": "",
   "dept": "林業振興課",
   "excerpt": "対象事業 対象事業は、1)林業従事者就業環境整備事業、2)森林環境負荷低減事業、3)作業道等整備事業の3事業です。",
-  "biz_body": false,
-  "pref": "熊本県",
-  "muni": "山都町"
- },
- {
-  "url": "https://www.town.kumamoto-yamato.lg.jp/kiji00310474/index.html",
-  "title": "受付中 山都町事業所改修等支援事業補助金について（商工観光課）",
-  "max": 750000,
-  "rate": "1/2",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "目的として、事業所の改修、空き家活用、起業等に係る経費の一部を支援します。",
   "biz_body": false,
   "pref": "熊本県",
   "muni": "山都町"
@@ -23383,6 +23542,18 @@
   "deadline": "",
   "dept": "",
   "excerpt": "対象外となりますので、条件等の詳細及び補助対象に該当するか事前にお問い合わせください。",
+  "biz_body": true,
+  "pref": "熊本県",
+  "muni": "芦北町"
+ },
+ {
+  "url": "https://www.town.ashikita.lg.jp/chosei/soshiki/shokoka/2131283",
+  "title": "令和８年度芦北町災害時特別資金利子補給補助金",
+  "max": 80000000,
+  "rate": "",
+  "deadline": "令和8年7月28日",
+  "dept": "商工観光課商工振興係",
+  "excerpt": "対象業種であること 補助額等 補助額：毎年1月1日から12月31日までに取扱金融機関に対して支払う利子の合計額。",
   "biz_body": true,
   "pref": "熊本県",
   "muni": "芦北町"
@@ -24756,18 +24927,6 @@
   "muni": "日田市"
  },
  {
-  "url": "https://www.city.hita.oita.jp/soshiki/21/15968.html",
-  "title": "省エネ家電購入費補助金",
-  "max": 50000,
-  "rate": "3分の1",
-  "deadline": "令和8年6月26日",
-  "dept": "環境課",
-  "excerpt": "対象外） 購入する家電は、国、地方公共団体等による他の補助金を受けていないこと※補助対象経費（家電本体価格）への「ひたpay」の利用はできません。",
-  "biz_body": false,
-  "pref": "大分県",
-  "muni": "日田市"
- },
- {
   "url": "https://www.city.hita.oita.jp/site/jyougesuidou/list39-123.html",
   "title": "減免・補助制度",
   "max": 0,
@@ -24775,6 +24934,18 @@
   "deadline": "",
   "dept": "",
   "excerpt": "",
+  "biz_body": false,
+  "pref": "大分県",
+  "muni": "日田市"
+ },
+ {
+  "url": "https://www.city.hita.oita.jp/soshiki/21/15968.html",
+  "title": "省エネ家電購入費補助金",
+  "max": 50000,
+  "rate": "3分の1",
+  "deadline": "令和8年6月26日",
+  "dept": "環境課",
+  "excerpt": "対象外） 購入する家電は、国、地方公共団体等による他の補助金を受けていないこと※補助対象経費（家電本体価格）への「ひたpay」の利用はできません。",
   "biz_body": false,
   "pref": "大分県",
   "muni": "日田市"
@@ -26520,18 +26691,6 @@
   "muni": "宮崎市"
  },
  {
-  "url": "https://www.city.miyazaki.miyazaki.jp/education/board_of_education/404332.html",
-  "title": "令和8年度宮崎市グローバルチャレンジ支援事業「個人海外留学支援」連携事業者募集",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和8年7月23日",
-  "dept": "",
-  "excerpt": "宮崎市は、国際社会に貢献できるグローバル人材の育成を図るため、海外留学にチャレンジする子どもたちを「グローバルチャレンジ支援事業」として支援します。",
-  "biz_body": false,
-  "pref": "宮崎県",
-  "muni": "宮崎市"
- },
- {
   "url": "https://www.city.miyazaki.miyazaki.jp/culture/art/419566.html",
   "title": "令和9年度宮崎市地域文化活動補助金",
   "max": 200000,
@@ -26791,18 +26950,6 @@
   "deadline": "",
   "dept": "保育課",
   "excerpt": "社会福祉法人が国、県または市の施設整備補助金を活用し整備する場合の建設工事については、令和7年2月1日から次の取り扱いとします。",
-  "biz_body": false,
-  "pref": "宮崎県",
-  "muni": "都城市"
- },
- {
-  "url": "https://www.city.miyakonojo.miyazaki.jp/soshiki/20/62225.html",
-  "title": "令和8年度都城市中山間地域等出店支援事業費補助金を交付",
-  "max": 3000000,
-  "rate": "2分の1",
-  "deadline": "令和9年1月29日",
-  "dept": "地域振興課",
-  "excerpt": "対象エリア 都城市中山間地域等振興計画（令和5年4月策定）に定める次の地区に支援を行います。",
   "biz_body": false,
   "pref": "宮崎県",
   "muni": "都城市"
@@ -27420,6 +27567,18 @@
   "muni": "日向市"
  },
  {
+  "url": "https://www.hyugacity.jp/kiji0031299/index.html",
+  "title": "【日向市プロ人材活用支援事業】課題解決に取り組む事業者のプロジェクト状況を紹介",
+  "max": 0,
+  "rate": "",
+  "deadline": "",
+  "dept": "業務の可視化と標準化が課",
+  "excerpt": "目的とした「日向市プロ人材活用支援事業」を実施しています。",
+  "biz_body": false,
+  "pref": "宮崎県",
+  "muni": "日向市"
+ },
+ {
   "url": "https://www.hyugacity.jp/kiji0031182/index.html",
   "title": "【参加事業者を募集】副業プロ人材マッチング支援事業",
   "max": 0,
@@ -27432,14 +27591,14 @@
   "muni": "日向市"
  },
  {
-  "url": "https://www.hyugacity.jp/kiji0031299/index.html",
-  "title": "【日向市プロ人材活用支援事業】課題解決に取り組む事業者のプロジェクト状況を紹介",
+  "url": "https://www.hyugacity.jp/kiji0031340/index.html",
+  "title": "【参加事業者募集】日向市プロ人材活用支援事業",
   "max": 0,
   "rate": "",
-  "deadline": "",
-  "dept": "業務の可視化と標準化が課",
-  "excerpt": "目的とした「日向市プロ人材活用支援事業」を実施しています。",
-  "biz_body": false,
+  "deadline": "令和8年6月9日",
+  "dept": "",
+  "excerpt": "対象者として認定された事業者は、経営課題の抽出からマッチング、事業フォローまで、専門家による伴走支援を受けることで、『プロ人材』を活用した経営課題の解決に繋げます。",
+  "biz_body": true,
   "pref": "宮崎県",
   "muni": "日向市"
  },
@@ -27464,18 +27623,6 @@
   "dept": "",
   "excerpt": "日向市中心市街地の空き店舗の有効活用を促進し、賑わいと活気ある商店街づくりを図るため、中心市街地の空き店舗に出店する事業者等に対し、「日向市中心市街地空き店舗対策事業補助金」を交付します。活用してよかったことや、中心市街",
   "biz_body": false,
-  "pref": "宮崎県",
-  "muni": "日向市"
- },
- {
-  "url": "https://www.hyugacity.jp/kiji0031340/index.html",
-  "title": "【参加事業者募集】日向市プロ人材活用支援事業",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和8年6月9日",
-  "dept": "",
-  "excerpt": "対象者として認定された事業者は、経営課題の抽出からマッチング、事業フォローまで、専門家による伴走支援を受けることで、『プロ人材』を活用した経営課題の解決に繋げます。",
-  "biz_body": true,
   "pref": "宮崎県",
   "muni": "日向市"
  },
@@ -29004,18 +29151,6 @@
   "muni": "鹿児島市"
  },
  {
-  "url": "https://www.city.kagoshima.lg.jp/san-seisaku/haccp.html",
-  "title": "～水産加工品の輸出を目指す事業者の皆様へ～輸出向けHACCP等対応施設整備や機器導入に関する補助事業",
-  "max": 0,
-  "rate": "2分の1",
-  "deadline": "",
-  "dept": "産業局産業振興部産業政策課",
-  "excerpt": "輸出向けHACCP等の認定・認証の取得による輸出先国の規制等への対応（交付率2分の1）に必要となる施設や機器の整備を支援します。",
-  "biz_body": false,
-  "pref": "鹿児島県",
-  "muni": "鹿児島市"
- },
- {
   "url": "https://www.city.kagoshima.lg.jp/kosodate/kosodate/hoikusho/hoikusho/hoikusihojosyourei.html",
   "title": "補助金・奨励金",
   "max": 0,
@@ -29071,6 +29206,18 @@
   "deadline": "",
   "dept": "こども未来局",
   "excerpt": "本市内の保育所等（私立保育所・認定こども園・小規模保育事業所）に保育士等として新たに就職した方に奨励金を交付します。",
+  "biz_body": false,
+  "pref": "鹿児島県",
+  "muni": "鹿児島市"
+ },
+ {
+  "url": "https://www.city.kagoshima.lg.jp/san-seisaku/haccp.html",
+  "title": "～水産加工品の輸出を目指す事業者の皆様へ～輸出向けHACCP等対応施設整備や機器導入に関する補助事業",
+  "max": 0,
+  "rate": "2分の1",
+  "deadline": "",
+  "dept": "産業局産業振興部産業政策課",
+  "excerpt": "輸出向けHACCP等の認定・認証の取得による輸出先国の規制等への対応（交付率2分の1）に必要となる施設や機器の整備を支援します。",
   "biz_body": false,
   "pref": "鹿児島県",
   "muni": "鹿児島市"
@@ -29456,18 +29603,6 @@
   "dept": "鹿屋市産業交流部産業政策課",
   "excerpt": "対象要件 〇対象業種：製造業、流通業、情報通信業、研究開発施設 〇立地区域：工場適地・産業導入地区・重点促進区域など 〇その他 市と立地協定を締結すること。",
   "biz_body": false,
-  "pref": "鹿児島県",
-  "muni": "鹿屋市"
- },
- {
-  "url": "https://www.city.kanoya.lg.jp/youchichousei/daikukaku.html",
-  "title": "農地の大区画化を検討されている方へ（大区画化等加速化支援事業）",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "鹿屋市農林水産部農地整備課",
-  "excerpt": "地域計画に位置付けられた農業法人、認定農業者、認定新規就農者、集落営農組織など 内容 農地の区画拡大（畦畔除去・段差解消）を定額で支援します。",
-  "biz_body": true,
   "pref": "鹿児島県",
   "muni": "鹿屋市"
  },
@@ -31458,7 +31593,7 @@
   "rate": "",
   "deadline": "",
   "dept": "",
-  "excerpt": "ページ番号：C001292 更新日： 2026年12月22日",
+  "excerpt": "ページ番号：C001292 更新日： 2026年12月23日",
   "biz_body": false,
   "pref": "鹿児島県",
   "muni": "南さつま市"
@@ -31734,7 +31869,7 @@
   "rate": "",
   "deadline": "令和9年2月26日",
   "dept": "",
-  "excerpt": "ページ番号：C002817 更新日： 2026年12月22日",
+  "excerpt": "ページ番号：C002817 更新日： 2026年12月23日",
   "biz_body": false,
   "pref": "鹿児島県",
   "muni": "南さつま市"
@@ -32268,18 +32403,6 @@
   "muni": "奄美市"
  },
  {
-  "url": "https://www.city.amami.lg.jp/kankyo/shigenbutsujyunkankatsudou.html",
-  "title": "資源物循環活動助成金",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和8年5月25日",
-  "dept": "市民環境部環境対策課",
-  "excerpt": "目的とせず、各家庭から排出される 古紙類 を回収し、業者へ引き渡す活動です。",
-  "biz_body": false,
-  "pref": "鹿児島県",
-  "muni": "奄美市"
- },
- {
   "url": "https://www.city.amami.lg.jp/kenko/boshi/enpou.html",
   "title": "遠方の分娩に係る支援助成金交付事業",
   "max": 9800,
@@ -32408,6 +32531,18 @@
   "dept": "保健福祉部福祉政策課",
   "excerpt": "奄美市では、食材費の高騰により、運営に大きな影響を受けている障害福祉サービス事業所・施設等の事業継続を支援するため、奄美市障害福祉サービス事業所・施設等食材費高騰対策支援金を交付いたします。",
   "biz_body": true,
+  "pref": "鹿児島県",
+  "muni": "奄美市"
+ },
+ {
+  "url": "https://www.city.amami.lg.jp/kankyo/shigenbutsujyunkankatsudou.html",
+  "title": "資源物循環活動助成金",
+  "max": 0,
+  "rate": "",
+  "deadline": "令和8年5月25日",
+  "dept": "市民環境部環境対策課",
+  "excerpt": "目的とせず、各家庭から排出される 古紙類 を回収し、業者へ引き渡す活動です。",
+  "biz_body": false,
   "pref": "鹿児島県",
   "muni": "奄美市"
  },
@@ -33588,6 +33723,18 @@
   "muni": "東串良町"
  },
  {
+  "url": "https://www.town.kinko.lg.jp/minsei-s/dengen08.html",
+  "title": "令和8年度電源立地地域対策補助金事業",
+  "max": 0,
+  "rate": "",
+  "deadline": "",
+  "dept": "江町役場田代支所住民生活課",
+  "excerpt": "（三面張水路工1,500×1,000L＝11m、L型水路工1,500×1,000L＝16m、断面移行部水路工1,500×1,000L＝29m）",
+  "biz_body": false,
+  "pref": "鹿児島県",
+  "muni": "錦江町"
+ },
+ {
   "url": "https://www.town.kinko.lg.jp/minsei-s/dengen07.html",
   "title": "令和7年度電源立地地域対策補助金事業",
   "max": 0,
@@ -33864,54 +34011,6 @@
   "muni": "屋久島町"
  },
  {
-  "url": "https://www.vill.yamato.lg.jp/hoken/kurashi/joseikin3.html",
-  "title": "ファミリー・サポート・センター利用料等助成金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "は大和村保健福祉課",
-  "excerpt": "利用料及び交通費の助成を受けることができるのは、利用会員のうち次のいずれかに該当する世帯に属する方となります。",
-  "biz_body": false,
-  "pref": "鹿児島県",
-  "muni": "大和村"
- },
- {
-  "url": "https://www.vill.yamato.lg.jp/kikaku/kurashi/syussann-kosodate/shinkokikin.html",
-  "title": "振興基金利子補給金",
-  "max": 0,
-  "rate": "10％",
-  "deadline": "",
-  "dept": "大和村役場企画観光課",
-  "excerpt": "利子補給金を受けることができるのは以下のいずれかに該当する場合です。",
-  "biz_body": false,
-  "pref": "鹿児島県",
-  "muni": "大和村"
- },
- {
-  "url": "https://www.vill.yamato.lg.jp/hpkanri/kurashi/shussan/josesedo/index.html",
-  "title": "助成制度・補助金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "",
-  "biz_body": false,
-  "pref": "鹿児島県",
-  "muni": "大和村"
- },
- {
-  "url": "https://www.vill.yamato.lg.jp/sangyosinko/kurashi/sangyo-shigoto/shogyo/r6stepup.html",
-  "title": "起業創業ステップアップ助成金事業",
-  "max": 1000000,
-  "rate": "2分の1",
-  "deadline": "令和8年6月26日",
-  "dept": "大和村役場産業振興課",
-  "excerpt": "目的として、大和村起業創業ステップアップ助成金事業を実施いたします。",
-  "biz_body": true,
-  "pref": "鹿児島県",
-  "muni": "大和村"
- },
- {
   "url": "https://www.vill.yamato.lg.jp/kikaku/kurashi/iju/jyoseiseido/shinchiku.html",
   "title": "新築住宅助成金",
   "max": 0,
@@ -33936,6 +34035,54 @@
   "muni": "大和村"
  },
  {
+  "url": "https://www.vill.yamato.lg.jp/sangyosinko/kurashi/sangyo-shigoto/shogyo/r6stepup.html",
+  "title": "起業創業ステップアップ助成金事業",
+  "max": 1000000,
+  "rate": "2分の1",
+  "deadline": "令和8年6月26日",
+  "dept": "大和村役場産業振興課",
+  "excerpt": "目的として、大和村起業創業ステップアップ助成金事業を実施いたします。",
+  "biz_body": true,
+  "pref": "鹿児島県",
+  "muni": "大和村"
+ },
+ {
+  "url": "https://www.vill.yamato.lg.jp/sangyosinko/kurashi/sangyo-shigoto/shogyo/rishihokyu.html",
+  "title": "振興基金利子補給金",
+  "max": 0,
+  "rate": "10％",
+  "deadline": "",
+  "dept": "大和村役場産業振興課",
+  "excerpt": "利子補給金を受けることができるのは以下のいずれかに該当する場合です。",
+  "biz_body": false,
+  "pref": "鹿児島県",
+  "muni": "大和村"
+ },
+ {
+  "url": "https://www.vill.yamato.lg.jp/hpkanri/kurashi/shussan/josesedo/index.html",
+  "title": "助成制度・補助金",
+  "max": 0,
+  "rate": "",
+  "deadline": "",
+  "dept": "",
+  "excerpt": "",
+  "biz_body": false,
+  "pref": "鹿児島県",
+  "muni": "大和村"
+ },
+ {
+  "url": "https://www.vill.yamato.lg.jp/hoken/kurashi/joseikin3.html",
+  "title": "ファミリー・サポート・センター利用料等助成金",
+  "max": 0,
+  "rate": "",
+  "deadline": "",
+  "dept": "は大和村保健福祉課",
+  "excerpt": "利用料及び交通費の助成を受けることができるのは、利用会員のうち次のいずれかに該当する世帯に属する方となります。",
+  "biz_body": false,
+  "pref": "鹿児島県",
+  "muni": "大和村"
+ },
+ {
   "url": "https://www.vill.yamato.lg.jp/jumin/kurashi/kankyo/gomi/gesuido/shiyoryo.html",
   "title": "助成金と使用料",
   "max": 0,
@@ -33948,12 +34095,12 @@
   "muni": "大和村"
  },
  {
-  "url": "https://www.vill.yamato.lg.jp/sangyosinko/kurashi/sangyo-shigoto/shogyo/rishihokyu.html",
+  "url": "https://www.vill.yamato.lg.jp/kikaku/kurashi/syussann-kosodate/shinkokikin.html",
   "title": "振興基金利子補給金",
   "max": 0,
   "rate": "10％",
   "deadline": "",
-  "dept": "大和村役場産業振興課",
+  "dept": "大和村役場企画観光課",
   "excerpt": "利子補給金を受けることができるのは以下のいずれかに該当する場合です。",
   "biz_body": false,
   "pref": "鹿児島県",
@@ -33984,6 +34131,18 @@
   "muni": "瀬戸内町"
  },
  {
+  "url": "https://www.town.setouchi.lg.jp/syokoukoutu/shakenkousouryouhojo.html",
+  "title": "島外車検車両航送料対策補助金",
+  "max": 0,
+  "rate": "",
+  "deadline": "",
+  "dept": "瀬戸内町商工交通課",
+  "excerpt": "対象外 新規購入・修理・買い替え・譲渡・廃車等の自動車検査以外の目的で航送する車両 特殊手荷物に分類される二輪の小型自動車 車検の結果、廃車になった場合は、町民生活課へご確認ください。",
+  "biz_body": false,
+  "pref": "鹿児島県",
+  "muni": "瀬戸内町"
+ },
+ {
   "url": "https://www.town.setouchi.lg.jp/shinkou/shuurakushien.html",
   "title": "集落等支援対策強化事業補助金",
   "max": 300000,
@@ -34003,18 +34162,6 @@
   "deadline": "",
   "dept": "瀬戸内町総務企画課企画係",
   "excerpt": "本事業活用にて空き家を改修し、集落運営により移住者等の受入れを行っている集落をご紹介します。",
-  "biz_body": false,
-  "pref": "鹿児島県",
-  "muni": "瀬戸内町"
- },
- {
-  "url": "https://www.town.setouchi.lg.jp/syokoukoutu/shakenkousouryouhojo.html",
-  "title": "島外車検車両航送料対策補助金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "瀬戸内町商工交通課",
-  "excerpt": "対象外 新規購入・修理・買い替え・譲渡・廃車等の自動車検査以外の目的で航送する車両 特殊手荷物に分類される二輪の小型自動車 車検の結果、廃車になった場合は、町民生活課へご確認ください。",
   "biz_body": false,
   "pref": "鹿児島県",
   "muni": "瀬戸内町"
@@ -34344,6 +34491,18 @@
   "muni": "知名町"
  },
  {
+  "url": "https://www.town.china.lg.jp/kosodate-kyoiku/ikuji/3411.html",
+  "title": "地域子どもの生活支援事業",
+  "max": 420000,
+  "rate": "",
+  "deadline": "令和9年1月8日",
+  "dept": "子育て支援課",
+  "excerpt": "対象団体 補助金の交付の対象となる団体は、以下のすべてに該当する必要があります。",
+  "biz_body": false,
+  "pref": "鹿児島県",
+  "muni": "知名町"
+ },
+ {
   "url": "https://www.town.china.lg.jp/chosei/gyosei-unei/2/2254.html",
   "title": "先導的官民連携支援事業の成果品",
   "max": 0,
@@ -34404,37 +34563,13 @@
   "muni": "那覇市"
  },
  {
-  "url": "https://www.city.naha.okinawa.jp/business/koyou-syuurou/1003546/1011751.html",
-  "title": "令和8年度なはし外国人材受入環境整備支援助成金",
-  "max": 100000,
-  "rate": "2/3",
-  "deadline": "令和9年1月29日",
-  "dept": "経済観光部",
-  "excerpt": "対象経費は募集要項をご覧ください。",
-  "biz_body": false,
-  "pref": "沖縄県",
-  "muni": "那覇市"
- },
- {
-  "url": "https://www.city.naha.okinawa.jp/business/koyou-syuurou/1003550/1007179.html",
-  "title": "高度IT資格取得等支援事業補助金",
-  "max": 1000000,
-  "rate": "2分の1",
-  "deadline": "令和8年12月28日",
-  "dept": "経済観光部",
-  "excerpt": "次に掲げる要件を全て満たすものであること。",
-  "biz_body": false,
-  "pref": "沖縄県",
-  "muni": "那覇市"
- },
- {
-  "url": "https://www.city.naha.okinawa.jp/business/sangyou/1003586/1003611.html",
-  "title": "令和8年度 那覇市地域商店街等支援事業",
-  "max": 0,
+  "url": "https://www.city.naha.okinawa.jp/business/kigyouricchi/1003642/1003677.html",
+  "title": "事業に関する支援・助成制度",
+  "max": 3000000,
   "rate": "",
-  "deadline": "令和8年11月20日",
+  "deadline": "",
   "dept": "経済観光部",
-  "excerpt": "那覇市の中心市街地以外の商店街等における課題の解決に向けて、商店街等が行う創意工夫された取り組みに対し、補助金を交付する事業です。",
+  "excerpt": "目的とし、市内に事務所等を設置した者（「企業等」）に助成金を交付します。",
   "biz_body": false,
   "pref": "沖縄県",
   "muni": "那覇市"
@@ -34447,54 +34582,6 @@
   "deadline": "令和8年11月20日",
   "dept": "経済観光部",
   "excerpt": "本市の中心市街地の核ともいえるマチグヮーは戦後、まちの活力として地域経済の発展に大きく貢献してきました。",
-  "biz_body": false,
-  "pref": "沖縄県",
-  "muni": "那覇市"
- },
- {
-  "url": "https://www.city.naha.okinawa.jp/business/sangyou/1003586/1012764.html",
-  "title": "令和8年度 首里城復興応援支援事業補助金",
-  "max": 0,
-  "rate": "2分の1",
-  "deadline": "",
-  "dept": "経済観光部",
-  "excerpt": "次に掲げる要件をすべて満たすものであること。",
-  "biz_body": true,
-  "pref": "沖縄県",
-  "muni": "那覇市"
- },
- {
-  "url": "https://www.city.naha.okinawa.jp/business/sangyou/1003612/1003617.html",
-  "title": "離島漁業再生支援事業",
-  "max": 8140000,
-  "rate": "",
-  "deadline": "",
-  "dept": "経済観光部",
-  "excerpt": "対象漁業世帯数 63世帯 補助金交付額 8,352千円 取り組みの内容 （1）漁場の生産力工場に関する取組 産卵場・育成場の整備 浮漁礁（パヤオ）1基を設置しました。",
-  "biz_body": false,
-  "pref": "沖縄県",
-  "muni": "那覇市"
- },
- {
-  "url": "https://www.city.naha.okinawa.jp/business/kigyouricchi/1003640/1012326.html",
-  "title": "令和8年度 那覇市企業立地促進奨励助成金（なはし先進的産業立地促進事業奨励助成金）",
-  "max": 1000000,
-  "rate": "",
-  "deadline": "令和8年12月28日",
-  "dept": "経済観光部",
-  "excerpt": "対象事業を始める場合のみとする。",
-  "biz_body": true,
-  "pref": "沖縄県",
-  "muni": "那覇市"
- },
- {
-  "url": "https://www.city.naha.okinawa.jp/business/kigyouricchi/1003642/1003677.html",
-  "title": "事業に関する支援・助成制度",
-  "max": 3000000,
-  "rate": "",
-  "deadline": "",
-  "dept": "経済観光部",
-  "excerpt": "目的とし、市内に事務所等を設置した者（「企業等」）に助成金を交付します。",
   "biz_body": false,
   "pref": "沖縄県",
   "muni": "那覇市"
@@ -34531,6 +34618,78 @@
   "deadline": "令和9年1月29日",
   "dept": "経済観光部",
   "excerpt": "概要書（記入例） （PDF 123.6 KB） （第6号様式）参加実績書（記入例） （PDF 88.9 KB） ※商談会出展前に以下の添付ファイルを必ずご確認ください。",
+  "biz_body": true,
+  "pref": "沖縄県",
+  "muni": "那覇市"
+ },
+ {
+  "url": "https://www.city.naha.okinawa.jp/business/koyou-syuurou/1003546/1011751.html",
+  "title": "令和8年度なはし外国人材受入環境整備支援助成金",
+  "max": 100000,
+  "rate": "2/3",
+  "deadline": "令和9年1月29日",
+  "dept": "経済観光部",
+  "excerpt": "対象経費は募集要項をご覧ください。",
+  "biz_body": false,
+  "pref": "沖縄県",
+  "muni": "那覇市"
+ },
+ {
+  "url": "https://www.city.naha.okinawa.jp/business/koyou-syuurou/1003550/1007179.html",
+  "title": "高度IT資格取得等支援事業補助金",
+  "max": 1000000,
+  "rate": "2分の1",
+  "deadline": "令和8年12月28日",
+  "dept": "経済観光部",
+  "excerpt": "次に掲げる要件を全て満たすものであること。",
+  "biz_body": false,
+  "pref": "沖縄県",
+  "muni": "那覇市"
+ },
+ {
+  "url": "https://www.city.naha.okinawa.jp/business/sangyou/1003586/1003611.html",
+  "title": "令和8年度 那覇市地域商店街等支援事業",
+  "max": 0,
+  "rate": "",
+  "deadline": "令和8年11月20日",
+  "dept": "経済観光部",
+  "excerpt": "那覇市の中心市街地以外の商店街等における課題の解決に向けて、商店街等が行う創意工夫された取り組みに対し、補助金を交付する事業です。",
+  "biz_body": false,
+  "pref": "沖縄県",
+  "muni": "那覇市"
+ },
+ {
+  "url": "https://www.city.naha.okinawa.jp/business/sangyou/1003586/1012764.html",
+  "title": "令和8年度 首里城復興応援支援事業補助金",
+  "max": 0,
+  "rate": "2分の1",
+  "deadline": "",
+  "dept": "経済観光部",
+  "excerpt": "次に掲げる要件をすべて満たすものであること。",
+  "biz_body": true,
+  "pref": "沖縄県",
+  "muni": "那覇市"
+ },
+ {
+  "url": "https://www.city.naha.okinawa.jp/business/sangyou/1003612/1003617.html",
+  "title": "離島漁業再生支援事業",
+  "max": 8140000,
+  "rate": "",
+  "deadline": "",
+  "dept": "経済観光部",
+  "excerpt": "対象漁業世帯数 63世帯 補助金交付額 8,352千円 取り組みの内容 （1）漁場の生産力工場に関する取組 産卵場・育成場の整備 浮漁礁（パヤオ）1基を設置しました。",
+  "biz_body": false,
+  "pref": "沖縄県",
+  "muni": "那覇市"
+ },
+ {
+  "url": "https://www.city.naha.okinawa.jp/business/kigyouricchi/1003640/1012326.html",
+  "title": "令和8年度 那覇市企業立地促進奨励助成金（なはし先進的産業立地促進事業奨励助成金）",
+  "max": 1000000,
+  "rate": "",
+  "deadline": "令和8年12月28日",
+  "dept": "経済観光部",
+  "excerpt": "対象事業を始める場合のみとする。",
   "biz_body": true,
   "pref": "沖縄県",
   "muni": "那覇市"
@@ -35923,6 +36082,18 @@
   "deadline": "令和8年9月1日",
   "dept": "経済産業部産業政策課",
   "excerpt": "目的に「施工管理技士育成確保支援事業」を実施します。",
+  "biz_body": false,
+  "pref": "沖縄県",
+  "muni": "うるま市"
+ },
+ {
+  "url": "https://www.city.uruma.lg.jp/1008003000/contents/p000048.html",
+  "title": "令和8年度うるま市畜産業経営安定支援事業",
+  "max": 7000000,
+  "rate": "",
+  "deadline": "令和8年9月1日",
+  "dept": "農林水産部生産振興課",
+  "excerpt": "目的について 国際情勢の影響による飼料価格高騰が続いているため、経営安定化を目的とした 家畜飼料に係る経費の一部 を補助します。",
   "biz_body": false,
   "pref": "沖縄県",
   "muni": "うるま市"
@@ -37716,18 +37887,6 @@
   "muni": "伊是名村"
  },
  {
-  "url": "https://www.town.kumejima.okinawa.jp/docs/2026121500012/",
-  "title": "【募集】自主的な島づくり活動への助成金「離島人材育成基金助成事業」",
-  "max": 1000000,
-  "rate": "5分の4",
-  "deadline": "令和10年2月29日",
-  "dept": "企画財政課",
-  "excerpt": "目的として設置した「離島人材育成基金」の運用益により毎年実施しています。",
-  "biz_body": false,
-  "pref": "沖縄県",
-  "muni": "久米島町"
- },
- {
   "url": "https://www.town.kumejima.okinawa.jp/docs/2026011300012/",
   "title": "沖縄県離島特産品マーケティング支援事業 募集",
   "max": 0,
@@ -37867,6 +38026,18 @@
   "deadline": "令和4年7月29日",
   "dept": "商工観光課",
   "excerpt": "コロナ禍前（R1年）の年間収入額 1千万円以上 1千万円未満 給付額 上限60万円 ※但し、減収額が給付額上限を下回った場合、 減収分の給付となります。",
+  "biz_body": false,
+  "pref": "沖縄県",
+  "muni": "久米島町"
+ },
+ {
+  "url": "https://www.town.kumejima.okinawa.jp/docs/2026121500012/",
+  "title": "【募集】自主的な島づくり活動への助成金「離島人材育成基金助成事業」",
+  "max": 1000000,
+  "rate": "5分の4",
+  "deadline": "令和10年2月29日",
+  "dept": "企画財政課",
+  "excerpt": "目的として設置した「離島人材育成基金」の運用益により毎年実施しています。",
   "biz_body": false,
   "pref": "沖縄県",
   "muni": "久米島町"
@@ -38047,6 +38218,18 @@
   "deadline": "令和9年1月15日",
   "dept": "熊本県商工労働部",
   "excerpt": "目的として、「被災商店街等再建支援事業（商店街災害復旧事業）」について公募（申請書受付）を開始します。",
+  "biz_body": false,
+  "pref": "熊本県",
+  "muni": "熊本県"
+ },
+ {
+  "url": "https://www.pref.kumamoto.jp/site/kaigo/274313.html",
+  "title": "【R9年1月29日（金曜日）正午提出締切】令和8年度（2026年度）熊本県外国人介護人材住居借上支援事業費補助金を募集",
+  "max": 200000,
+  "rate": "",
+  "deadline": "",
+  "dept": "",
+  "excerpt": "目的に、介護保険施設等を運営する法人が、雇用する外国人介護人材に対し住居を借り上げる際に、借り上げにかかる経費の一部（居住する外国人介護人材の自己負担額）を支援いたします。",
   "biz_body": false,
   "pref": "熊本県",
   "muni": "熊本県"
