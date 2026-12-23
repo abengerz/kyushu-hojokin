@@ -9792,30 +9792,6 @@
   "muni": "みやま市"
  },
  {
-  "url": "https://www.city.itoshima.lg.jp/s017/010/010/010/090/yatinsien/20260303175337.html",
-  "title": "保育士等の家賃支援補助金の対象を市外の賃貸住宅にも拡大しました",
-  "max": 20000,
-  "rate": "1/2",
-  "deadline": "令和9年3月19日",
-  "dept": "子ども教育部",
-  "excerpt": "対象を市外の賃貸住宅にも拡大しました 更新日：2026年12月7日 糸島市では、市内の認可保育所等で働く保育士・保育教諭の経済的負担を軽減するため、家賃の一部を補助しています。",
-  "biz_body": false,
-  "pref": "福岡県",
-  "muni": "糸島市"
- },
- {
-  "url": "https://www.city.itoshima.lg.jp/li/kurashi/010/020/060/index.html",
-  "title": "子ども・子育て支援制度",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "",
-  "biz_body": false,
-  "pref": "福岡県",
-  "muni": "糸島市"
- },
- {
   "url": "https://www.city.itoshima.lg.jp/s045/010/080/020/070/20241217085238.html",
   "title": "「学生がチャレンジできるまち」 学生アイディア社会実装補助金 研究成果報告会",
   "max": 0,
@@ -9864,6 +9840,18 @@
   "muni": "糸島市"
  },
  {
+  "url": "https://www.city.itoshima.lg.jp/li/kurashi/010/020/060/index.html",
+  "title": "子ども・子育て支援制度",
+  "max": 0,
+  "rate": "",
+  "deadline": "",
+  "dept": "",
+  "excerpt": "",
+  "biz_body": false,
+  "pref": "福岡県",
+  "muni": "糸島市"
+ },
+ {
   "url": "https://www.city.itoshima.lg.jp/s017/010/010/010/090/20260624085229.html",
   "title": "よかとこ糸島 保育士就職サポート給付金",
   "max": 0,
@@ -9871,6 +9859,18 @@
   "deadline": "令和8年6月30日",
   "dept": "子ども教育部",
   "excerpt": "対象施設へ新たに就職した保育士等に基本給付金10万円を支給し、さらに一定の要件を満たし、市内に居住する方には加算給付金10万円を支給します。",
+  "biz_body": false,
+  "pref": "福岡県",
+  "muni": "糸島市"
+ },
+ {
+  "url": "https://www.city.itoshima.lg.jp/s017/010/010/010/090/yatinsien/20260303175337.html",
+  "title": "保育士等の家賃支援補助金の対象を市外の賃貸住宅にも拡大しました",
+  "max": 20000,
+  "rate": "1/2",
+  "deadline": "令和9年3月19日",
+  "dept": "子ども教育部",
+  "excerpt": "対象を市外の賃貸住宅にも拡大しました 更新日：2026年12月7日 糸島市では、市内の認可保育所等で働く保育士・保育教諭の経済的負担を軽減するため、家賃の一部を補助しています。",
   "biz_body": false,
   "pref": "福岡県",
   "muni": "糸島市"
@@ -15624,6 +15624,18 @@
   "muni": "諫早市"
  },
  {
+  "url": "https://www.city.isahaya.nagasaki.jp/soshiki/15/14720.html",
+  "title": "いさはやシニアおでかけ支援事業",
+  "max": 5000,
+  "rate": "",
+  "deadline": "",
+  "dept": "地域福祉課",
+  "excerpt": "対象に、外出機会を増やし社会参加や健康増進を促すことを目的に、上限5,000円分の交通費の助成を行います。",
+  "biz_body": false,
+  "pref": "長崎県",
+  "muni": "諫早市"
+ },
+ {
   "url": "https://www.city.isahaya.nagasaki.jp/life/1/5/29/",
   "title": "リフォーム・住宅補助制度",
   "max": 0,
@@ -15667,18 +15679,6 @@
   "deadline": "",
   "dept": "生涯学習課",
   "excerpt": "諫早の子どもたちには、たくましい人間になってほしい。 豊かな感性をもち、自らの力で生きようとする心を育ててほしい。 諫早市は、そんな思いから、子どもの体験活動に力を入れています。 恵まれた自然、青少年自然の家、こどもの城",
-  "biz_body": false,
-  "pref": "長崎県",
-  "muni": "諫早市"
- },
- {
-  "url": "https://www.city.isahaya.nagasaki.jp/soshiki/15/14720.html",
-  "title": "いさはやシニアおでかけ支援事業",
-  "max": 5000,
-  "rate": "",
-  "deadline": "",
-  "dept": "地域福祉課",
-  "excerpt": "対象に、外出機会を増やし社会参加や健康増進を促すことを目的に、上限5,000円分の交通費の助成を行います。",
   "biz_body": false,
   "pref": "長崎県",
   "muni": "諫早市"
@@ -16975,6 +16975,18 @@
   "deadline": "",
   "dept": "農林水産部",
   "excerpt": "目的に、農林道および用排水路等の新設、改良等の工事を関係者で施工する場合、資材費等を市が助成する制度です。",
+  "biz_body": false,
+  "pref": "長崎県",
+  "muni": "雲仙市"
+ },
+ {
+  "url": "https://www.city.unzen.nagasaki.jp/kiji0038081/index.html",
+  "title": "【令和9年1月実施分】農業次世代人材投資事業（経営開始型）・経営開始資金・経営発展支援事業にかかる就農状況報告",
+  "max": 0,
+  "rate": "",
+  "deadline": "",
+  "dept": "",
+  "excerpt": "対象になっている人への連絡になります。",
   "biz_body": false,
   "pref": "長崎県",
   "muni": "雲仙市"
@@ -18634,18 +18646,6 @@
   "biz_body": true,
   "pref": "熊本県",
   "muni": "熊本市"
- },
- {
-  "url": "https://www.city.yatsushiro.lg.jp/kiji00325773/index.html",
-  "title": "住宅向けＬＥＤ照明設備買換え支援補助金",
-  "max": 30000,
-  "rate": "2分の1",
-  "deadline": "令和9年1月15日",
-  "dept": "",
-  "excerpt": "対象となるＬＥＤ照明設備 以下のすべてを満たすものが補助の対象です。",
-  "biz_body": false,
-  "pref": "熊本県",
-  "muni": "八代市"
  },
  {
   "url": "https://www.city.yatsushiro.lg.jp/bousai/kiji00327174/index.html",
@@ -34824,6 +34824,30 @@
   "muni": "石垣市"
  },
  {
+  "url": "https://www.city.urasoe.lg.jp/doc/6397ca1102d21b5de7635315/",
+  "title": "28＞うらそえ物価高対策支援金【一律支援型】",
+  "max": 100000,
+  "rate": "",
+  "deadline": "令和5年2月28日",
+  "dept": "そえ物価高対策支援金事務局",
+  "excerpt": "【R4.12.28】 売上減少の対象要件を削除しました。 【R5.1.11】 Q&Aを公開しました。 【R5.2.1】 名称を「一律支援型」に設定しました。 【R5.2.1】 新たに運送事業者向けの「運送業支援型」を新設",
+  "biz_body": true,
+  "pref": "沖縄県",
+  "muni": "浦添市"
+ },
+ {
+  "url": "https://www.city.urasoe.lg.jp/doc/63d7644602d21b5de7679c16/",
+  "title": "28＞うらそえ物価高対策支援金【運送業支援型】",
+  "max": 50000,
+  "rate": "",
+  "deadline": "令和5年2月28日",
+  "dept": "そえ物価高対策支援金事務局",
+  "excerpt": "概要パンフ） うらそえ物価高対策支援金交付規程 （様式第４号）支給決定通知書 （様式第５号）申請取下書 （様式第６号）不支給決定通知書 は、一律支援型と共通の様式です。",
+  "biz_body": true,
+  "pref": "沖縄県",
+  "muni": "浦添市"
+ },
+ {
   "url": "https://www.city.urasoe.lg.jp/doc/609e76203d59ae2434bfdeb7/",
   "title": "農水産業等事業継続支援金",
   "max": 0,
@@ -34892,30 +34916,6 @@
   "dept": "",
   "excerpt": "「うちの会社でも外国人の雇用はできる？」「求人票の書き方は？」",
   "biz_body": false,
-  "pref": "沖縄県",
-  "muni": "浦添市"
- },
- {
-  "url": "https://www.city.urasoe.lg.jp/doc/6397ca1102d21b5de7635315/",
-  "title": "28＞うらそえ物価高対策支援金【一律支援型】",
-  "max": 100000,
-  "rate": "",
-  "deadline": "令和5年2月28日",
-  "dept": "そえ物価高対策支援金事務局",
-  "excerpt": "【R4.12.28】 売上減少の対象要件を削除しました。 【R5.1.11】 Q&Aを公開しました。 【R5.2.1】 名称を「一律支援型」に設定しました。 【R5.2.1】 新たに運送事業者向けの「運送業支援型」を新設",
-  "biz_body": true,
-  "pref": "沖縄県",
-  "muni": "浦添市"
- },
- {
-  "url": "https://www.city.urasoe.lg.jp/doc/63d7644602d21b5de7679c16/",
-  "title": "28＞うらそえ物価高対策支援金【運送業支援型】",
-  "max": 50000,
-  "rate": "",
-  "deadline": "令和5年2月28日",
-  "dept": "そえ物価高対策支援金事務局",
-  "excerpt": "概要パンフ） うらそえ物価高対策支援金交付規程 （様式第４号）支給決定通知書 （様式第５号）申請取下書 （様式第６号）不支給決定通知書 は、一律支援型と共通の様式です。",
-  "biz_body": true,
   "pref": "沖縄県",
   "muni": "浦添市"
  },
@@ -35904,18 +35904,6 @@
   "muni": "うるま市"
  },
  {
-  "url": "https://www.city.uruma.lg.jp/1007001000/contents/p000090.html",
-  "title": "施工管理技士育成確保支援事業",
-  "max": 100000,
-  "rate": "",
-  "deadline": "令和8年9月1日",
-  "dept": "経済産業部産業政策課",
-  "excerpt": "目的に「施工管理技士育成確保支援事業」を実施します。",
-  "biz_body": false,
-  "pref": "沖縄県",
-  "muni": "うるま市"
- },
- {
   "url": "https://www.city.uruma.lg.jp/1007001000/contents/p000081.html",
   "title": "従業員成長応援支援金事業",
   "max": 100000,
@@ -35924,6 +35912,18 @@
   "dept": "経済産業部産業政策課",
   "excerpt": "目的として、事業者が負担する経営上で必要となる各種資格、免許および技能等の習得に要する受験・受講の経費に対して、 予算の範囲内において 支援金を給付する。",
   "biz_body": true,
+  "pref": "沖縄県",
+  "muni": "うるま市"
+ },
+ {
+  "url": "https://www.city.uruma.lg.jp/1007001000/contents/p000090.html",
+  "title": "施工管理技士育成確保支援事業",
+  "max": 100000,
+  "rate": "",
+  "deadline": "令和8年9月1日",
+  "dept": "経済産業部産業政策課",
+  "excerpt": "目的に「施工管理技士育成確保支援事業」を実施します。",
+  "biz_body": false,
   "pref": "沖縄県",
   "muni": "うるま市"
  },
