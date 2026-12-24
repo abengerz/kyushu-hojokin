@@ -11904,7 +11904,7 @@
   "muni": "福智町"
  },
  {
-  "url": "https://www.town.fukuchi.lg.jp/soshiki/juutaku/aaaaa123/jutakuhojokin/index.html",
+  "url": "https://www.town.fukuchi.lg.jp/kurashi/sumai/sumai/4292.html",
   "title": "住宅関係補助金",
   "max": 0,
   "rate": "",
@@ -11922,18 +11922,6 @@
   "rate": "",
   "deadline": "",
   "dept": "防災管財課",
-  "excerpt": "",
-  "biz_body": false,
-  "pref": "福岡県",
-  "muni": "福智町"
- },
- {
-  "url": "https://www.town.fukuchi.lg.jp/kurashi/sumai/sumai/4292.html",
-  "title": "住宅関係補助金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
   "excerpt": "",
   "biz_body": false,
   "pref": "福岡県",
@@ -19284,13 +19272,13 @@
   "muni": "荒尾市"
  },
  {
-  "url": "https://www.city.minamata.lg.jp/kiji0033415/index.html",
+  "url": "https://www.city.minamata.lg.jp/kiji0031146/index.html",
   "title": "企画旅行等誘致推進助成金",
-  "max": 0,
+  "max": 2000,
   "rate": "",
   "deadline": "令和9年1月29日",
   "dept": "",
-  "excerpt": "水俣市の観光振興や経済発展に効果が見込まれる企画旅行等の誘致を推進するため、水俣市への企画旅行等を実施する旅行業者や合宿、コンベンション等を実施する方に対して、助成金を交付します。",
+  "excerpt": "水俣市の観光振興や経済発展に効果が見込まれる企画旅行等の誘致を推進するため、水俣市への企画旅行等を実施した旅行業者に対し、助成金を交付します。",
   "biz_body": false,
   "pref": "熊本県",
   "muni": "水俣市"
@@ -19652,18 +19640,6 @@
   "dept": "",
   "excerpt": "対象燃油 A重油 軽油 ただし、漁船登録の燃料として使用するもので、水俣市漁業協同組合から購入するものに限ります。",
   "biz_body": true,
-  "pref": "熊本県",
-  "muni": "水俣市"
- },
- {
-  "url": "https://www.city.minamata.lg.jp/kiji0031146/index.html",
-  "title": "企画旅行等誘致推進助成金",
-  "max": 2000,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "水俣市の観光振興や経済発展に効果が見込まれる企画旅行等の誘致を推進するため、水俣市への企画旅行等を実施した旅行業者に対し、助成金を交付します。",
-  "biz_body": false,
   "pref": "熊本県",
   "muni": "水俣市"
  },
@@ -20268,7 +20244,7 @@
   "muni": "菊池市"
  },
  {
-  "url": "https://www.city.kikuchi.lg.jp/article/view/1447/13248.html",
+  "url": "https://www.city.kikuchi.lg.jp/article/view/1222/13248.html",
   "title": "【補助金】菊池市副業人材活用マッチング事業費補助金",
   "max": 200000,
   "rate": "3分の2",
@@ -20323,18 +20299,6 @@
   "deadline": "",
   "dept": "担当部",
   "excerpt": "対象外となりますので、ご注意ください。",
-  "biz_body": false,
-  "pref": "熊本県",
-  "muni": "菊池市"
- },
- {
-  "url": "https://www.city.kikuchi.lg.jp/article/view/1222/13248.html",
-  "title": "【補助金】菊池市副業人材活用マッチング事業費補助金",
-  "max": 200000,
-  "rate": "3分の2",
-  "deadline": "令和8年4月1日",
-  "dept": "担当部",
-  "excerpt": "目的として、本補助金交付要綱を制定しています。",
   "biz_body": false,
   "pref": "熊本県",
   "muni": "菊池市"
@@ -22644,7 +22608,7 @@
   "muni": "嘉島町"
  },
  {
-  "url": "https://www.town.kumamoto-kashima.lg.jp/q/aview/279/4298.html",
+  "url": "https://www.town.kumamoto-kashima.lg.jp/q/aview/105/4298.html",
   "title": "指定介護予防支援事業所(令和6年4月1日以降指定予定)の指定申請",
   "max": 0,
   "rate": "",
@@ -22675,18 +22639,6 @@
   "deadline": "",
   "dept": "は企画情報課",
   "excerpt": "各項目を入力の上、フォームの真下にある「入力確認」ボタンを押して送信内容の確認画面へ進んでください。",
-  "biz_body": false,
-  "pref": "熊本県",
-  "muni": "嘉島町"
- },
- {
-  "url": "https://www.town.kumamoto-kashima.lg.jp/q/aview/105/4298.html",
-  "title": "指定介護予防支援事業所(令和6年4月1日以降指定予定)の指定申請",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "は企画情報課",
-  "excerpt": "令和6年4月1日から介護保険法の改正により、指定居宅介護支援事業所による指定介護予防支援事業所の指定を受けることが可能となりました。つきましては、令和6年4月1日以降指定にかかる指定介護予防支援の指定申請の事前受付を次の",
   "biz_body": false,
   "pref": "熊本県",
   "muni": "嘉島町"
@@ -23760,7 +23712,7 @@
   "muni": "湯前町"
  },
  {
-  "url": "https://www.town.yunomae.lg.jp/dynamic/hpkiji/pub/List.aspx?c_id=3&class_set_id=1&class_id=314",
+  "url": "https://www.town.yunomae.lg.jp/list00314.html",
   "title": "手続き・補助金ナビ",
   "max": 0,
   "rate": "",
@@ -23815,18 +23767,6 @@
   "deadline": "",
   "dept": "",
   "excerpt": "下記の事業は、「熊本県企業局水力発電所リニューアルに係る地元振興支援事業交付金」を活用して建てられました。",
-  "biz_body": false,
-  "pref": "熊本県",
-  "muni": "湯前町"
- },
- {
-  "url": "https://www.town.yunomae.lg.jp/list00314.html",
-  "title": "手続き・補助金ナビ",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "",
   "biz_body": false,
   "pref": "熊本県",
   "muni": "湯前町"
@@ -32532,7 +32472,7 @@
   "muni": "奄美市"
  },
  {
-  "url": "https://www.city.minamikyushu.lg.jp/ijuteijusite/otokuniijusuru/11167.html",
+  "url": "https://www.city.minamikyushu.lg.jp/shigoto_sangyo/koyo_shugyo/11168.html",
   "title": "若者の地元就職を手厚くサポートします！【南九州市新規卒業者等地元就職奨励金】",
   "max": 0,
   "rate": "",
@@ -32695,18 +32635,6 @@
   "deadline": "",
   "dept": "こども未来課",
   "excerpt": "子育てに関する相談を、オンラインで対応できるようになりました。",
-  "biz_body": false,
-  "pref": "鹿児島県",
-  "muni": "南九州市"
- },
- {
-  "url": "https://www.city.minamikyushu.lg.jp/shigoto_sangyo/koyo_shugyo/11168.html",
-  "title": "若者の地元就職を手厚くサポートします！【南九州市新規卒業者等地元就職奨励金】",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和10年6月30日",
-  "dept": "南九州市みらい創生課",
-  "excerpt": "奨励金を受け取るための3つの条件 以下、1～3の要件を全て満たす方が奨励金の申請を行うことができます。",
   "biz_body": false,
   "pref": "鹿児島県",
   "muni": "南九州市"
@@ -33996,12 +33924,12 @@
   "muni": "大和村"
  },
  {
-  "url": "https://www.vill.yamato.lg.jp/sangyosinko/kurashi/sangyo-shigoto/shogyo/rishihokyu.html",
+  "url": "https://www.vill.yamato.lg.jp/kikaku/kurashi/syussann-kosodate/shinkokikin.html",
   "title": "振興基金利子補給金",
   "max": 0,
   "rate": "10％",
   "deadline": "",
-  "dept": "大和村役場産業振興課",
+  "dept": "大和村役場企画観光課",
   "excerpt": "利子補給金を受けることができるのは以下のいずれかに該当する場合です。",
   "biz_body": false,
   "pref": "鹿児島県",
@@ -34039,18 +33967,6 @@
   "deadline": "",
   "dept": "大和村役場住民税務課",
   "excerpt": "※助成金について改正を行い、 令和6年4 月1日 より適用いたします。",
-  "biz_body": false,
-  "pref": "鹿児島県",
-  "muni": "大和村"
- },
- {
-  "url": "https://www.vill.yamato.lg.jp/kikaku/kurashi/syussann-kosodate/shinkokikin.html",
-  "title": "振興基金利子補給金",
-  "max": 0,
-  "rate": "10％",
-  "deadline": "",
-  "dept": "大和村役場企画観光課",
-  "excerpt": "利子補給金を受けることができるのは以下のいずれかに該当する場合です。",
   "biz_body": false,
   "pref": "鹿児島県",
   "muni": "大和村"
@@ -34824,7 +34740,7 @@
   "muni": "石垣市"
  },
  {
-  "url": "https://www.city.ishigaki.okinawa.jp/kurashi_gyosei/kosodate_kyoiku/gakko/2610.html",
+  "url": "https://www.city.ishigaki.okinawa.jp/soshiki/ikiiki/kateikyouikusien/index.html",
   "title": "家庭教育支援事業",
   "max": 0,
   "rate": "",
@@ -34903,18 +34819,6 @@
   "deadline": "",
   "dept": "企画部",
   "excerpt": "目的として、平成29年度に創設されました。",
-  "biz_body": false,
-  "pref": "沖縄県",
-  "muni": "石垣市"
- },
- {
-  "url": "https://www.city.ishigaki.okinawa.jp/soshiki/ikiiki/kateikyouikusien/index.html",
-  "title": "家庭教育支援事業",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "",
   "biz_body": false,
   "pref": "沖縄県",
   "muni": "石垣市"

@@ -64,22 +64,34 @@ def split_muni(prev, fresh):
     ここで扱うのは「今回この自治体を巡回できた」場合だけ。0件だった自治体は
     呼び出し側が前回のまま据え置く（巡回がこけただけの自治体を消さないため）。
     """
-    seen = set()
-    groups, index = [], {}      # 題名ごとのまとまり。出てきた順は保つ
+    seen, uniq = set(), []
     for r in fresh:
         if r["url"] in seen:        # 同じページを2回拾った場合は先勝ち
             continue
         seen.add(r["url"])
         r.pop("miss", None)
+        uniq.append(r)
+    out = fold_by_title(uniq)
+    missing = [r for r in prev if r["url"] not in seen]
+    return out, missing
+
+
+def fold_by_title(records):
+    """同じ自治体の中で、題名が一致するものを1件に畳む。出てきた順は保つ。
+
+    畳んだ結果は「そのまとまりで最初に出てきた位置」に置く。build.py が
+    municipal.json の並び順をそのままサイトに出すので、ここで順番を
+    変えると中身が同じでもページの表示順が入れ替わってしまう。
+    """
+    groups, index = [], {}
+    for r in records:
         k = _title_key(r.get("title"))
         if k in index:
             groups[index[k]].append(r)
         else:
             index[k] = len(groups)
             groups.append([r])
-    out = [_fold(g) for g in groups]
-    missing = [r for r in prev if r["url"] not in seen]
-    return out, missing
+    return [_fold(g) for g in groups]
 
 
 def _title_key(title):
@@ -225,6 +237,19 @@ def main():
             by_muni[r["muni"]].append(dict(r, miss=m))
             carried += 1
 
+    # 前回ぶんを戻したあとに、もう一度だけ題名で畳む。split_muni の畳み込みは
+    # 「今回拾った分」の中だけで効くので、同じ記事に入口が2つある自治体では、
+    # 今回Aで見つかり前回Bだったときに B が recheck で生き返って二重に残る。
+    # 巡回のたびにどちらを先に見つけるかが変わるので、2026-12-23に0組へ掃除した
+    # ものが翌日の巡回で8組もどっていた。ここに置くと、今回巡回できなかった
+    # 自治体（前回のまま据え置き）のぶんも次の合流で掃除される。
+    folded = 0
+    for muni, rs in by_muni.items():
+        if len(rs) > 1:
+            kept = fold_by_title(rs)
+            folded += len(rs) - len(kept)
+            by_muni[muni] = kept
+
     # 並べ替えない。前回のファイルの自治体順をそのまま保ち、新しい自治体だけ
     # 後ろに足す（municipal.py の単体実行と同じ）。build.py は municipal.json の
     # 並び順をそのまま県ページ・市区町村ページ・sitemap に反映するので、
@@ -244,7 +269,8 @@ def main():
     if missing_all:
         print("  うち生きていた: {}件（復活）／無くなっていた: {}件／"
               "確認できず据え置き: {}件".format(len(alive), len(gone), carried))
-    print("\n住民・個人向けとして除外: {}件".format(len(dropped)))
+    print("\n同じ記事の二重計上として畳んだ: {}件".format(folded))
+    print("住民・個人向けとして除外: {}件".format(len(dropped)))
     print("合計 {}件 / {}自治体 → data/municipal.json".format(len(out), len(by_muni)))
     print("  今回の巡回で更新: {}自治体".format(len(touched)))
     if stale:
