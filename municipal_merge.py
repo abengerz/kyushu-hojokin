@@ -243,12 +243,14 @@ def main():
     # 巡回のたびにどちらを先に見つけるかが変わるので、2026-12-23に0組へ掃除した
     # ものが翌日の巡回で8組もどっていた。ここに置くと、今回巡回できなかった
     # 自治体（前回のまま据え置き）のぶんも次の合流で掃除される。
+    # 変数名に注意: kept は上で取った「前回の自治体名」の控えで、下の据え置き
+    # 判定に使う。ここで使い回すと set() にかけたとき dict が入って落ちる。
     folded = 0
     for muni, rs in by_muni.items():
         if len(rs) > 1:
-            kept = fold_by_title(rs)
-            folded += len(rs) - len(kept)
-            by_muni[muni] = kept
+            uniq = fold_by_title(rs)
+            folded += len(rs) - len(uniq)
+            by_muni[muni] = uniq
 
     # 並べ替えない。前回のファイルの自治体順をそのまま保ち、新しい自治体だけ
     # 後ろに足す（municipal.py の単体実行と同じ）。build.py は municipal.json の
