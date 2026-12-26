@@ -676,6 +676,44 @@ CTA = f"""<div class="cta"><div class="wrap narrow">
 <a href="{SHINDAN_URL}" target="_blank" rel="noopener">バックオフィスAI診断</a>で分かります。8問2分・登録不要。</p>
 </div></div>"""
 
+def shindan_sec(where, alt=True):
+    """補助金ナビから診断サイトへ送る導線。県ページと市区町村ページの本文に置く。
+
+    なぜ本文の中なのか（2026-12-26 に実測して決めた）:
+      - 診断サイトの検索順位は3.4位・4.5位で、上位には出ている。それでも
+        90日で表示9回・クリック3回しかない。順位ではなく、狙っている語を
+        誰も検索していないため（拾えた語は「bpo 無料 診断」と「むけai」だけ）。
+      - 一方この補助金ナビには28日で142セッション、うち検索から103来ている。
+      - それなのに診断の42セッションのうち41が診断サイトを直接の入口にしていて、
+        こちらから渡っている人がほぼいなかった。
+      - リンク自体は前からあるが、末尾CTAの中の一行だけだった。そこは
+        ページの91%地点で、到達するのは11%（2026-12-17 実測）。
+      そこで、検索で人が着地する県・市区町村ページの、一覧を読み終えた位置に置く。
+      ページ上部は申請支援（成果報酬）の導線なので、そこは取り合わない。
+
+    utm を付ける理由: 同じ測定IDの別サブドメインなので、何も付けないと
+    内部の行き来が参照元なしになり、この導線が効いたのかを後から確かめられない。
+    campaign に置き場所を入れてあるので、県と市区町村のどちらが効いたかも分かる。
+    """
+    url = (SHINDAN_URL + "?utm_source=hojokin&utm_medium=internal"
+           "&utm_campaign=" + where)
+    head = sec_h(
+        "BEFORE YOU APPLY",
+        "設備やソフトを入れる前に、どの事務を手放すかを決める",
+        "補助金でシステムを導入しても、入力・確認・転記といった事務が"
+        "そのまま残ることがあります。どの制度に申請するかより先に、"
+        "自社のどこをAIに任せられるかを決めておくほうが、"
+        "申請書に書く導入の目的もはっきりします。")
+    _cls = ' class="alt"' if alt else ''
+    return (f'<section{_cls}><div class="wrap">{head}'
+            f'<div class="lead-cta"><p>8つの質問に答えると、いまのAI活用度と、'
+            f'どの業務をいくらで任せられるかが出ます。'
+            f'<b>8問・2分、登録は要りません。</b></p>'
+            f'<a class="more" href="{url}" target="_blank" rel="noopener">'
+            f'バックオフィスAI診断を受ける</a></div>'
+            f'</div></section>')
+
+
 # ---------------------------------------------------------------- トップページ
 def build_index():
     near = sorted([r for r in OPEN if r["dl"]], key=lambda r: r["dl"])[:8]
@@ -1161,6 +1199,8 @@ def build_prefs():
 </div>
 
 {_slot1}
+
+{shindan_sec("pref", alt=True)}
 
 <section class="alt"><div class="wrap">
  <div class="sec-h"><div><span class="en">JUST ADDED</span><h2>{n}の新着</h2>
@@ -2703,11 +2743,19 @@ def build_municipal():
                          rows(jg[:10]), "h2"))
         secs.append(("FAQ", f"{name}の補助金について、よくある質問", "", faq_html, "h2"))
         secs.append(("NEARBY", f"{pref}のほかの自治体", "", (others or "—") + pref_more, "h2"))
-        sec_html = ""
+        # 制度一覧（最初のセクション）を読み終えた直後に診断への導線を挟む。
+        # 末尾 CTA の位置はページの91%地点で、到達するのは11%しかいない。
+        # 縞模様（alt）は通し番号ではなく積んだ数で数える。間に1枚入るので、
+        # _i のままだと導線の次のセクションと色が続いてしまう。
+        sec_html, _n = "", 0
         for _i, (_en, _h, _p, _c, _tag) in enumerate(secs):
-            _cls = ' class="alt"' if _i % 2 else ''
+            _cls = ' class="alt"' if _n % 2 else ''
             sec_html += (f'<section{_cls}><div class="wrap">'
                          + sec_h(_en, _h, _p, tag=_tag) + _c + '</div></section>')
+            _n += 1
+            if _i == 0:
+                sec_html += shindan_sec("muni", alt=bool(_n % 2))
+                _n += 1
         body = (f'<div class="wrap"><div class="crumbs"><a href="{U()}">ホーム</a><span>/</span>'
                 f'<a href="{U("muni/")}">市区町村の独自制度</a><span>/</span>{name}</div></div>'
                 + sec_html + CTA)
