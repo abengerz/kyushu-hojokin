@@ -96,6 +96,18 @@
   "muni": "福岡県"
  },
  {
+  "url": "https://www.pref.fukuoka.lg.jp/contents/gijutsu-internship.html",
+  "title": "長期有償型インターンシップ受入支援補助金",
+  "max": 50000,
+  "rate": "2分の1",
+  "deadline": "令和9年2月12日",
+  "dept": "商工政策課",
+  "excerpt": "長期有償型インターンシップに係る賃金の総支給額 詳細は、 交付要綱 [PDFファイル／316KB] をご参照ください。",
+  "biz_body": true,
+  "pref": "福岡県",
+  "muni": "福岡県"
+ },
+ {
   "url": "https://www.pref.fukuoka.lg.jp/contents/metaverse-fukuoka05.html",
   "title": "メタバース活用就労支援事業",
   "max": 0,
@@ -367,18 +379,6 @@
   "deadline": "令和8年12月25日",
   "dept": "商工政策課",
   "excerpt": "目的に、県内企業が工場の製造現場を一般公開し、見学や体験を通じてものづくりの魅力や技術を伝える取組み「オープンファクトリー」に取り組む際にかかる費用の一部を補助します。",
-  "biz_body": true,
-  "pref": "福岡県",
-  "muni": "福岡県"
- },
- {
-  "url": "https://www.pref.fukuoka.lg.jp/contents/gijutsu-internship.html",
-  "title": "長期有償型インターンシップ受入支援補助金",
-  "max": 50000,
-  "rate": "2分の1",
-  "deadline": "令和9年2月12日",
-  "dept": "商工政策課",
-  "excerpt": "長期有償型インターンシップに係る賃金の総支給額 詳細は、 交付要綱 [PDFファイル／316KB] をご参照ください。",
   "biz_body": true,
   "pref": "福岡県",
   "muni": "福岡県"
@@ -2952,6 +2952,18 @@
   "muni": "宮崎県"
  },
  {
+  "url": "https://www.pref.miyazaki.lg.jp/dorohozen/kurashi/shakaikiban/20220601163628.html",
+  "title": "「みやざきの道」愛護ボランティア支援事業",
+  "max": 0,
+  "rate": "",
+  "deadline": "",
+  "dept": "県土整備部道路保全課",
+  "excerpt": "対象となる団体 自治会、学校、道路愛護団体及び商工会等の団体 企業又はその従業員で構成される団体 活動種類及び支援内容 本事業には、美化活動、草刈り活動、アダプト活動の3種類があります。",
+  "biz_body": false,
+  "pref": "宮崎県",
+  "muni": "宮崎県"
+ },
+ {
   "url": "https://www.pref.miyazaki.lg.jp/miyazaki-sugi/shigoto/ringyo/20261117135527.html",
   "title": "令和8年度製材品梱包資材高騰対策緊急支援事業",
   "max": 0,
@@ -5436,6 +5448,18 @@
   "muni": "北九州市"
  },
  {
+  "url": "https://www.city.kitakyushu.lg.jp/business/menu03_00224.html",
+  "title": "マーケットインプロダクト創造支援及び販路拡大支援事業",
+  "max": 0,
+  "rate": "",
+  "deadline": "",
+  "dept": "",
+  "excerpt": "",
+  "biz_body": false,
+  "pref": "福岡県",
+  "muni": "北九州市"
+ },
+ {
   "url": "https://www.city.kitakyushu.lg.jp/contents/10700170.html",
   "title": "中小企業人材確保支援助成金",
   "max": 400000,
@@ -5468,18 +5492,6 @@
   "dept": "",
   "excerpt": "支援額 1事業者あたり10万円 対象者 市内中小企業者等 （注）個人事業主も対象です（農林水産業者も含みます）。",
   "biz_body": true,
-  "pref": "福岡県",
-  "muni": "北九州市"
- },
- {
-  "url": "https://www.city.kitakyushu.lg.jp/business/menu03_00224.html",
-  "title": "マーケットインプロダクト創造支援及び販路拡大支援事業",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "",
-  "biz_body": false,
   "pref": "福岡県",
   "muni": "北九州市"
  },
@@ -9984,6 +9996,18 @@
   "muni": "糸島市"
  },
  {
+  "url": "https://www.city.itoshima.lg.jp/s033/010/020/20260828154631.html",
+  "title": "公募展等への支援について（糸島市公募展支援事業）",
+  "max": 0,
+  "rate": "",
+  "deadline": "令和9年3月31日",
+  "dept": "地域振興部",
+  "excerpt": "文化芸術に係る市民公募展又は発表イベント（以下「公募展等」という。",
+  "biz_body": false,
+  "pref": "福岡県",
+  "muni": "糸島市"
+ },
+ {
   "url": "https://www.city.itoshima.lg.jp/s047/020/010/160/300/20260302130717.html",
   "title": "令和8年度糸島市地域連携にぎわい創出事業補助金",
   "max": 1000000,
@@ -10159,18 +10183,6 @@
   "deadline": "令和8年9月8日",
   "dept": "地域振興部",
   "excerpt": "対象事業者 糸島市内に所在する、又は糸島市内に主たる活動の拠点をおくもので、次の要件の いずれかに該当 する団体（法人格の有無は問いません。",
-  "biz_body": false,
-  "pref": "福岡県",
-  "muni": "糸島市"
- },
- {
-  "url": "https://www.city.itoshima.lg.jp/s033/010/020/20260828154631.html",
-  "title": "公募展等への支援について（糸島市公募展支援事業）",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和9年3月31日",
-  "dept": "地域振興部",
-  "excerpt": "文化芸術に係る市民公募展又は発表イベント（以下「公募展等」という。",
   "biz_body": false,
   "pref": "福岡県",
   "muni": "糸島市"
@@ -14280,13 +14292,13 @@
   "muni": "玄海町"
  },
  {
-  "url": "https://www.town.genkai.lg.jp/soshiki/19/93610.html",
-  "title": "令和8年度玄海町まちづくり活性化促進事業補助金の募集を",
-  "max": 2000000,
-  "rate": "90％",
-  "deadline": "令和8年12月25日",
+  "url": "https://www.town.genkai.lg.jp/site/kankou/93558.html",
+  "title": "令和8年度玄海町地域イベント事業費補助金の募集を開始",
+  "max": 300000,
+  "rate": "100％",
+  "deadline": "令和9年2月26日",
   "dept": "企画商工課",
-  "excerpt": "対象となりません 本町から他の制度による補助金等を受けている団体 本補助金を過去3回受けた方または団体 対象経費、補助率等 対象経費 事業の内容に応じて判断します。",
+  "excerpt": "講師謝金等報償費、旅費、食糧費、消耗品費、燃料費、印刷製本費、保険料、通信費、備品費、委託料、使用料及び賃借料 等 ※イベントの内容に応じて個別に判断します。",
   "biz_body": false,
   "pref": "佐賀県",
   "muni": "玄海町"
@@ -14311,18 +14323,6 @@
   "deadline": "",
   "dept": "企画商工課",
   "excerpt": "概要及び事業評価報告書は下記のとおりです。",
-  "biz_body": false,
-  "pref": "佐賀県",
-  "muni": "玄海町"
- },
- {
-  "url": "https://www.town.genkai.lg.jp/site/kankou/93558.html",
-  "title": "令和8年度玄海町地域イベント事業費補助金の募集を開始",
-  "max": 300000,
-  "rate": "100％",
-  "deadline": "令和9年2月26日",
-  "dept": "企画商工課",
-  "excerpt": "講師謝金等報償費、旅費、食糧費、消耗品費、燃料費、印刷製本費、保険料、通信費、備品費、委託料、使用料及び賃借料 等 ※イベントの内容に応じて個別に判断します。",
   "biz_body": false,
   "pref": "佐賀県",
   "muni": "玄海町"
@@ -15444,18 +15444,6 @@
   "muni": "佐世保市"
  },
  {
-  "url": "https://www.city.sasebo.lg.jp/keizai/syouko/nisikyuusyuusasebo.html",
-  "title": "西九州させぼ広域都市圏内就職促進事業費補助金",
-  "max": 300000,
-  "rate": "3分の1",
-  "deadline": "",
-  "dept": "経済部商工労働課",
-  "excerpt": "目的として、若者と企業の多様な接点を創出するためのイベント等にご利用いただけます。",
-  "biz_body": true,
-  "pref": "長崎県",
-  "muni": "佐世保市"
- },
- {
   "url": "https://www.city.sasebo.lg.jp/keizai/syouko/505senntan.html",
   "title": "令和8年度先端設備等導入促進事業補助金の申請募集",
   "max": 5000000,
@@ -15488,6 +15476,18 @@
   "dept": "子ども発達センター",
   "excerpt": "平日：9時～16時（水曜日だけ17時まで） 日曜日・祝日：10時～16時 対象者：0歳～未就学の乳幼児とその保護者 休館日：土曜日・年末年始 予約はいりません。",
   "biz_body": false,
+  "pref": "長崎県",
+  "muni": "佐世保市"
+ },
+ {
+  "url": "https://www.city.sasebo.lg.jp/keizai/syouko/nisikyuusyuusasebo.html",
+  "title": "西九州させぼ広域都市圏内就職促進事業費補助金",
+  "max": 300000,
+  "rate": "3分の1",
+  "deadline": "",
+  "dept": "経済部商工労働課",
+  "excerpt": "目的として、若者と企業の多様な接点を創出するためのイベント等にご利用いただけます。",
+  "biz_body": true,
   "pref": "長崎県",
   "muni": "佐世保市"
  },
@@ -19500,18 +19500,6 @@
   "muni": "水俣市"
  },
  {
-  "url": "https://www.city.minamata.lg.jp/kiji0033620/index.html",
-  "title": "事業者の皆さまの事業承継を応援します！（水俣市活力ある地域商工業創造事業補助金）",
-  "max": 500000,
-  "rate": "3分の2",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "以下の(1)及び(2)すべての要件を満たす方となります。",
-  "biz_body": false,
-  "pref": "熊本県",
-  "muni": "水俣市"
- },
- {
   "url": "https://www.city.minamata.lg.jp/kiji0031891/index.html",
   "title": "令和8年度 商店街等組織地域活性化事業支援補助金",
   "max": 200000,
@@ -19532,6 +19520,18 @@
   "dept": "",
   "excerpt": "対象となる事業の事業計画策定に係る支援を受けること。",
   "biz_body": true,
+  "pref": "熊本県",
+  "muni": "水俣市"
+ },
+ {
+  "url": "https://www.city.minamata.lg.jp/kiji0033620/index.html",
+  "title": "事業者の皆さまの事業承継を応援します！（水俣市活力ある地域商工業創造事業補助金）",
+  "max": 500000,
+  "rate": "3分の2",
+  "deadline": "",
+  "dept": "",
+  "excerpt": "以下の(1)及び(2)すべての要件を満たす方となります。",
+  "biz_body": false,
   "pref": "熊本県",
   "muni": "水俣市"
  },
@@ -23148,18 +23148,6 @@
   "muni": "山都町"
  },
  {
-  "url": "https://www.town.kumamoto-yamato.lg.jp/kiji00310976/index.html",
-  "title": "販路開拓事業補助金について（商工観光課）】",
-  "max": 200000,
-  "rate": "4/5",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "目的】 自社商品等及びサービスの販路拡大の推進による地域経済の活性化に資することを目的として、県外での物産展を通して新たに販路の拡大等を行うことに要する費用の一部を補助します。",
-  "biz_body": true,
-  "pref": "熊本県",
-  "muni": "山都町"
- },
- {
   "url": "https://www.town.kumamoto-yamato.lg.jp/kiji00310624/index.html",
   "title": "グリーストラップ清掃費補助金の早めの申請をお願いします。（環境水道課）】",
   "max": 0,
@@ -23287,6 +23275,18 @@
   "deadline": "",
   "dept": "",
   "excerpt": "目的】 自社商品等及びサービスの販路拡大の推進による地域経済の活性化に資することを目的として、インターネットを通して新たに販路の 拡大等を行うことに要する費用の一部を補助します。",
+  "biz_body": true,
+  "pref": "熊本県",
+  "muni": "山都町"
+ },
+ {
+  "url": "https://www.town.kumamoto-yamato.lg.jp/kiji00310976/index.html",
+  "title": "販路開拓事業補助金について（商工観光課）】",
+  "max": 200000,
+  "rate": "4/5",
+  "deadline": "",
+  "dept": "",
+  "excerpt": "目的】 自社商品等及びサービスの販路拡大の推進による地域経済の活性化に資することを目的として、県外での物産展を通して新たに販路の拡大等を行うことに要する費用の一部を補助します。",
   "biz_body": true,
   "pref": "熊本県",
   "muni": "山都町"
@@ -27780,6 +27780,18 @@
   "muni": "西都市"
  },
  {
+  "url": "https://www.city.saito.lg.jp/kurashi/hojokin/7_9",
+  "title": "電気柵などの補助金希望申請受付",
+  "max": 100000,
+  "rate": "2分の1",
+  "deadline": "",
+  "dept": "農林課",
+  "excerpt": "対象経費の2分の1以内（上限10万円） ※補助対象経費にはそれぞれ上限額があります。",
+  "biz_body": true,
+  "pref": "宮崎県",
+  "muni": "西都市"
+ },
+ {
   "url": "https://www.city.saito.lg.jp/kurashi/hojokin/post_1818",
   "title": "地場産業販路拡大事業補助金",
   "max": 250000,
@@ -27888,18 +27900,6 @@
   "muni": "西都市"
  },
  {
-  "url": "https://www.city.saito.lg.jp/kurashi/hojokin/post_2100",
-  "title": "地域農業構造転換支援事業について（今年度最後！！）",
-  "max": 30000000,
-  "rate": "3/10",
-  "deadline": "",
-  "dept": "西都市農林課",
-  "excerpt": "将来像が明確化された地域計画の早期実現を後押しするため、担い手の農地引受力の向上等に必要な農業用機械・施設の導入及び農業用機械のリース導入を支援します。",
-  "biz_body": false,
-  "pref": "宮崎県",
-  "muni": "西都市"
- },
- {
   "url": "https://www.city.saito.lg.jp/kurashi/hojokin/post_202611171012-copy-1794960751",
   "title": "テレビ放送受信料補助金",
   "max": 0,
@@ -27907,18 +27907,6 @@
   "deadline": "令和9年1月29日",
   "dept": "担当部",
   "excerpt": "市ではテレビジョン放送受信料補助区域（下図の枠線内の区域）の世帯に対し",
-  "biz_body": false,
-  "pref": "宮崎県",
-  "muni": "西都市"
- },
- {
-  "url": "https://www.city.saito.lg.jp/kurashi/hojokin/3_24",
-  "title": "【第５期申請】西都市創業等支援事業補助金",
-  "max": 0,
-  "rate": "3分の2",
-  "deadline": "令和8年12月25日",
-  "dept": "担当部",
-  "excerpt": "対象となる補助事業者 以下の（１）から（６）すべてに該当すること。",
   "biz_body": false,
   "pref": "宮崎県",
   "muni": "西都市"
@@ -27955,6 +27943,18 @@
   "deadline": "",
   "dept": "担当部",
   "excerpt": "市では、事業承継やM&A（第三者承継）を予定されている方に対して、補助金を交付します。",
+  "biz_body": false,
+  "pref": "宮崎県",
+  "muni": "西都市"
+ },
+ {
+  "url": "https://www.city.saito.lg.jp/sangyo/nogyo/post_2100",
+  "title": "地域農業構造転換支援事業について（今年度最後！！）",
+  "max": 30000000,
+  "rate": "3/10",
+  "deadline": "",
+  "dept": "西都市農林課",
+  "excerpt": "将来像が明確化された地域計画の早期実現を後押しするため、担い手の農地引受力の向上等に必要な農業用機械・施設の導入及び農業用機械のリース導入を支援します。",
   "biz_body": false,
   "pref": "宮崎県",
   "muni": "西都市"
