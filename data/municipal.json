@@ -180,18 +180,6 @@
   "muni": "福岡県"
  },
  {
-  "url": "https://www.pref.fukuoka.lg.jp/contents/syoukeishien-ma-hojo.html",
-  "title": "Ｍ＆Ａに係る諸費用を補助します（中小企業のＭ＆Ａによる事業承継支援補助金のご案内）",
-  "max": 500000,
-  "rate": "1/2",
-  "deadline": "令和8年6月30日",
-  "dept": "",
-  "excerpt": "対象期間内に事業譲渡した県内中小企業または県内中小企業から事業を譲り受けた者が支払うＭ＆Ａに伴い発生する諸費用（仲介手数料、企業価値算定費用等）を補助します。",
-  "biz_body": false,
-  "pref": "福岡県",
-  "muni": "福岡県"
- },
- {
   "url": "https://www.pref.fukuoka.lg.jp/contents/greenasia-setsubitousi.html",
   "title": "令和8年度福岡県グリーンアジア国際戦略総合特区 中小企業設備投資促進事業（補助金）",
   "max": 4000000,
@@ -15864,18 +15852,6 @@
   "muni": "大村市"
  },
  {
-  "url": "https://www.city.omura.nagasaki.jp/kankyouseisaku/kurashi/kankyo/ondanka/carbon.html",
-  "title": "カーボンニュートラルに向けた各種補助金など",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "市民環境部環境保全課",
-  "excerpt": "本市では、令和5年2月に「ゼロカーボンシティ宣言」を行い、2050（令和32）年度までに二酸化炭素排出量の実質ゼロを目指しています。",
-  "biz_body": false,
-  "pref": "長崎県",
-  "muni": "大村市"
- },
- {
   "url": "https://www.city.omura.nagasaki.jp/kankou/kanko/joho/other/shugakuryokohojokin.html",
   "title": "修学旅行誘致事業費補助金",
   "max": 0,
@@ -16027,6 +16003,18 @@
   "deadline": "",
   "dept": "地域生活支援センター",
   "excerpt": "大村市社会福祉協議会内の「地域生活支援センターラフ・ラム」では、障害のある人やその家族または介護者のための総合相談窓口を設けています。 日常的な相談への対応や、地域交流活動などを行うことにより、社会復帰と自立および社会参",
+  "biz_body": false,
+  "pref": "長崎県",
+  "muni": "大村市"
+ },
+ {
+  "url": "https://www.city.omura.nagasaki.jp/kankyouseisaku/kurashi/kankyo/ondanka/carbon.html",
+  "title": "カーボンニュートラルに向けた各種補助金など",
+  "max": 0,
+  "rate": "",
+  "deadline": "",
+  "dept": "市民環境部環境保全課",
+  "excerpt": "本市では、令和5年2月に「ゼロカーボンシティ宣言」を行い、2050（令和32）年度までに二酸化炭素排出量の実質ゼロを目指しています。",
   "biz_body": false,
   "pref": "長崎県",
   "muni": "大村市"
@@ -19008,6 +18996,18 @@
   "muni": "人吉市"
  },
  {
+  "url": "https://www.city.hitoyoshi.lg.jp/jigyosha/nogyo_ringyo/2492247",
+  "title": "【熊本県】令和7年8月豪雨に係る「被災中小企業者再建支援補助金」交付申請期限",
+  "max": 0,
+  "rate": "",
+  "deadline": "令和8年11月30日",
+  "dept": "",
+  "excerpt": "対象者の皆さまは、申請及び提出漏れが無いようご注意ください。",
+  "biz_body": false,
+  "pref": "熊本県",
+  "muni": "人吉市"
+ },
+ {
   "url": "https://www.city.hitoyoshi.lg.jp/toppage/kurashi_nav/nav_hojyokin/32686",
   "title": "商店街活性化事業補助金",
   "max": 0,
@@ -19015,18 +19015,6 @@
   "deadline": "",
   "dept": "経済部",
   "excerpt": "対象団体 補助対象となる団体は、以下の要件を全て満たす団体となります。",
-  "biz_body": false,
-  "pref": "熊本県",
-  "muni": "人吉市"
- },
- {
-  "url": "https://www.city.hitoyoshi.lg.jp/toppage/kurashi_nav/nav_hojyokin/2492247",
-  "title": "【熊本県】令和7年8月豪雨に係る「被災中小企業者再建支援補助金」交付申請期限",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和8年11月30日",
-  "dept": "",
-  "excerpt": "対象者の皆さまは、申請及び提出漏れが無いようご注意ください。",
   "biz_body": false,
   "pref": "熊本県",
   "muni": "人吉市"
@@ -19860,18 +19848,6 @@
   "muni": "山鹿市"
  },
  {
-  "url": "https://www.city.yamaga.kumamoto.jp/kiji0033329/index.html",
-  "title": "集出荷施設等コスト高騰対策支援事業",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和8年12月25日",
-  "dept": "",
-  "excerpt": "1 事業の内容 電気代・燃油代（動力光熱費）の高騰を受けている、野菜果樹等の集出荷施設や米麦大豆の共同乾燥施設等の管理者等に対し、高騰した動力光熱費を助成します。",
-  "biz_body": false,
-  "pref": "熊本県",
-  "muni": "山鹿市"
- },
- {
   "url": "https://www.city.yamaga.kumamoto.jp/kiji003262/index.html",
   "title": "創業支援事業",
   "max": 0,
@@ -20352,13 +20328,13 @@
   "muni": "菊池市"
  },
  {
-  "url": "https://www.city.uto.lg.jp/article/view/1321/16936.html",
-  "title": "【国補助事業】小規模事業者持続化補助金＜一般型 災害支援枠（令和8年熊本地震）＞",
-  "max": 2000000,
-  "rate": "定額",
-  "deadline": "令和9年1月12日",
+  "url": "https://www.city.uto.lg.jp/article/view/1018/17115.html",
+  "title": "【あじさいの湯】被災者への入浴支援事業",
+  "max": 0,
+  "rate": "",
+  "deadline": "",
   "dept": "担当部",
-  "excerpt": "熊本県に所在する令和８年熊本地震により被害を受けた小規模事業者および一定要件を満たす特定非営利活動法人（以下「小規模事業者等」という。",
+  "excerpt": "対象に無料入浴サービスを実施しており、あじさいの湯も協力施設となります。",
   "biz_body": false,
   "pref": "熊本県",
   "muni": "宇土市"
@@ -20383,6 +20359,18 @@
   "deadline": "",
   "dept": "担当部",
   "excerpt": "目的とした研修を受けることに対する支援を行います。",
+  "biz_body": false,
+  "pref": "熊本県",
+  "muni": "宇土市"
+ },
+ {
+  "url": "https://www.city.uto.lg.jp/article/view/1321/16936.html",
+  "title": "【国補助事業】小規模事業者持続化補助金＜一般型 災害支援枠（令和8年熊本地震）＞",
+  "max": 2000000,
+  "rate": "定額",
+  "deadline": "令和9年1月12日",
+  "dept": "担当部",
+  "excerpt": "熊本県に所在する令和８年熊本地震により被害を受けた小規模事業者および一定要件を満たす特定非営利活動法人（以下「小規模事業者等」という。",
   "biz_body": false,
   "pref": "熊本県",
   "muni": "宇土市"
@@ -20527,18 +20515,6 @@
   "deadline": "",
   "dept": "担当部",
   "excerpt": "熊本県では、令和8年熊本地震により被災された中小企業者等の事業再建を後押しするため、施設・設備の復旧を支援する「くまもと事業者再出発支援補助金」の申請受付を行っています。 10月19日（月曜日）から、被害の大きかった3地",
-  "biz_body": false,
-  "pref": "熊本県",
-  "muni": "宇土市"
- },
- {
-  "url": "https://www.city.uto.lg.jp/article/view/1307/17115.html",
-  "title": "【あじさいの湯】被災者への入浴支援事業",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "担当部",
-  "excerpt": "対象に無料入浴サービスを実施しており、あじさいの湯も協力施設となります。",
   "biz_body": false,
   "pref": "熊本県",
   "muni": "宇土市"
@@ -38196,30 +38172,6 @@
   "muni": "熊本県"
  },
  {
-  "url": "https://www.pref.kumamoto.jp/soshiki/32/256576.html",
-  "title": "令和7年度熊本県介護施設等に対するサービス継続支援事業補助金",
-  "max": 18000,
-  "rate": "",
-  "deadline": "令和8年3月6日",
-  "dept": "高齢者支援課",
-  "excerpt": "対象に食料品の購入費等に対する支援を行う。",
-  "biz_body": false,
-  "pref": "熊本県",
-  "muni": "熊本県"
- },
- {
-  "url": "https://www.pref.kumamoto.jp/soshiki/61/280961.html",
-  "title": "令和8年熊本地震に係る「くまもと事業者再出発支援補助金」の交付申請手続き",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和9年3月15日",
-  "dept": "商工振興金融課",
-  "excerpt": "概要、留意点等）(R8.11.25更新） （PDFファイル：2.16MB） 車両の取扱い （PDFファイル：201KB） ※申請前に必ずご一読ください。",
-  "biz_body": false,
-  "pref": "熊本県",
-  "muni": "熊本県"
- },
- {
   "url": "https://www.pref.kumamoto.jp/soshiki/32/284834.html",
   "title": "令和8年度（2026年度）熊本県介護テクノロジー定着支援事業費補助金の交付申請",
   "max": 0,
@@ -38311,6 +38263,18 @@
   "deadline": "",
   "dept": "高齢者支援課",
   "excerpt": "対象施設及び補助率一覧表 （PDFファイル：126KB） ○対象金額（★1、★2両方） 災害復旧協議額一件につき80万円以上 （※対象金額は保険で対応される分を控除した金額です。",
+  "biz_body": false,
+  "pref": "熊本県",
+  "muni": "熊本県"
+ },
+ {
+  "url": "https://www.pref.kumamoto.jp/soshiki/61/280961.html",
+  "title": "令和8年熊本地震に係る「くまもと事業者再出発支援補助金」の交付申請手続き",
+  "max": 0,
+  "rate": "",
+  "deadline": "令和9年3月15日",
+  "dept": "商工振興金融課",
+  "excerpt": "概要、留意点等）(R8.11.25更新） （PDFファイル：2.16MB） 車両の取扱い （PDFファイル：201KB） ※申請前に必ずご一読ください。",
   "biz_body": false,
   "pref": "熊本県",
   "muni": "熊本県"
@@ -38640,18 +38604,6 @@
   "muni": "熊本県"
  },
  {
-  "url": "https://www.pref.kumamoto.jp/site/kaigo/274313.html",
-  "title": "【R9年1月29日（金曜日）正午提出締切】令和8年度（2026年度）熊本県外国人介護人材住居借上支援事業費補助金を募集",
-  "max": 200000,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "目的に、介護保険施設等を運営する法人が、雇用する外国人介護人材に対し住居を借り上げる際に、借り上げにかかる経費の一部（居住する外国人介護人材の自己負担額）を支援いたします。",
-  "biz_body": false,
-  "pref": "熊本県",
-  "muni": "熊本県"
- },
- {
   "url": "https://www.pref.kumamoto.jp/soshiki/53/242872.html",
   "title": "サーキュラーエコノミー相談・マッチング支援制度",
   "max": 0,
@@ -38659,6 +38611,30 @@
   "deadline": "",
   "dept": "循環社会推進課",
   "excerpt": "サーキュラーエコノミー相談・マッチング支援制度チラシ （PDFファイル：5.63MB）",
+  "biz_body": false,
+  "pref": "熊本県",
+  "muni": "熊本県"
+ },
+ {
+  "url": "https://www.pref.kumamoto.jp/soshiki/32/256576.html",
+  "title": "令和7年度熊本県介護施設等に対するサービス継続支援事業補助金",
+  "max": 18000,
+  "rate": "",
+  "deadline": "令和8年3月6日",
+  "dept": "高齢者支援課",
+  "excerpt": "対象に食料品の購入費等に対する支援を行う。",
+  "biz_body": false,
+  "pref": "熊本県",
+  "muni": "熊本県"
+ },
+ {
+  "url": "https://www.pref.kumamoto.jp/site/kaigo/274313.html",
+  "title": "【R9年1月29日（金曜日）正午提出締切】令和8年度（2026年度）熊本県外国人介護人材住居借上支援事業費補助金を募集",
+  "max": 200000,
+  "rate": "",
+  "deadline": "",
+  "dept": "",
+  "excerpt": "目的に、介護保険施設等を運営する法人が、雇用する外国人介護人材に対し住居を借り上げる際に、借り上げにかかる経費の一部（居住する外国人介護人材の自己負担額）を支援いたします。",
   "biz_body": false,
   "pref": "熊本県",
   "muni": "熊本県"
