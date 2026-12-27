@@ -2609,7 +2609,19 @@ def build_municipal():
         # （沖縄で /pref/ 17.8位・/muni/ 21.8位、熊本で 10.9位・11.4位）。
         # 見出しを「県が実施している制度」に寄せて、県ページと狙いを分ける。
         is_pref = (name == pref)
-        disp = f"{pref}が実施している補助金・助成金一覧" if is_pref else f"{pref}{name}の補助金・助成金一覧"
+        # ⚠️ 2026-12-27 h1 も題名に合わせた。12/20（52856a2）に題名から「一覧」を
+        #    落としたのに、h1 は「熊本県八代市の補助金・助成金一覧」のまま残して
+        #    いた。そのせいで Google が検索結果の題名を h1 のほうに差し替えていた。
+        #    12/27 に実地確認：豊見城市・名護市・熊本市・伊是名村が h1 そのままの
+        #    文字列で出ており、説明文だけ新しいものが出ていた（題名タグは無視
+        #    されていた）。落としたはずの「一覧」が h1 経由で戻ってきていた。
+        #    どちらが使われても同じ文言になるよう、h1 を題名と同じ語・同じ並びに
+        #    する。更新日は入れない（画面に出す見出しとしては読みにくい）。
+        #    県名はパンくずに移した。h1 の先頭4文字を市区町村名に明け渡すため。
+        disp = (f"{pref}が実施する補助金・助成金 {len(ms)}件" if is_pref and ms
+                else f"{pref}が実施する補助金・助成金" if is_pref
+                else f"{name}の補助金・助成金 事業者向け{len(ms)}件" if ms
+                else f"{name}の補助金・助成金")
         n_dated = len([m for m in ms if m["dl"]])
         # ここから下はすべて収集済みデータの集計。書き足した説明文は一つもない。
         mcat = collections.Counter()
@@ -2756,8 +2768,14 @@ def build_municipal():
             if _i == 0:
                 sec_html += shindan_sec("muni", alt=bool(_n % 2))
                 _n += 1
+        # h1 から県名を外したぶん、県はパンくずで示す（県そのもののページでは
+        # 「熊本県 / 熊本県」になるので置かない）。
+        _pcrumb = ("" if is_pref else
+                   f'<a href="{U("pref/" + PREF_BY_NAME[pref][0] + "/")}">{pref}</a>'
+                   f'<span>/</span>')
         body = (f'<div class="wrap"><div class="crumbs"><a href="{U()}">ホーム</a><span>/</span>'
-                f'<a href="{U("muni/")}">市区町村の独自制度</a><span>/</span>{name}</div></div>'
+                f'<a href="{U("muni/")}">市区町村の独自制度</a><span>/</span>'
+                f'{_pcrumb}{name}</div></div>'
                 + sec_html + CTA)
         # 検索での見え方（2026-12-16 に Search Console の実データを見て直した）。
         #   /muni/yatsushiro-shi/  259表示 / クリック2 / CTR 0.8% / 平均 8.1位
@@ -2836,8 +2854,10 @@ def build_municipal():
                      if ploc else "")
                   + f"。{_dl_s}全件に{name}の公式ページへのリンクつき、{TODAY_MD}更新。"),
             body, f"muni/{slug}/",
-            schema=ld_list(crumbs_ld([("ホーム", U()), ("市区町村の独自制度", U("muni/")),
-                                      (name, U("muni/" + slug + "/"))])
+            schema=ld_list(crumbs_ld([("ホーム", U()), ("市区町村の独自制度", U("muni/"))]
+                                     + ([] if is_pref else
+                                        [(pref, U("pref/" + PREF_BY_NAME[pref][0] + "/"))])
+                                     + [(name, U("muni/" + slug + "/"))])
                            + items_ld(disp,
                                       [(m["title"], m["url"]) for m in ms])
                            + faq_ld(faq))))
