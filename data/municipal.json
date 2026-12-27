@@ -6888,54 +6888,6 @@
   "muni": "飯塚市"
  },
  {
-  "url": "https://www.city.iizuka.lg.jp/soshiki/9/19292.html",
-  "title": "安全・安心まちづくり団体支援事業補助金",
-  "max": 50000,
-  "rate": "",
-  "deadline": "令和8年6月19日",
-  "dept": "総務部",
-  "excerpt": "対象団体 市民が自主的に組織する団体(ボランティア団体、自治会、PTA、NPO法人等を含む)であって、地域の安全・安心まちづくりの推進に係る活動を行うもの。",
-  "biz_body": false,
-  "pref": "福岡県",
-  "muni": "飯塚市"
- },
- {
-  "url": "https://www.city.iizuka.lg.jp/soshiki/19/25365.html",
-  "title": "農業物価高騰対策支援金",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和9年2月4日",
-  "dept": "",
-  "excerpt": "​以下の要件を満たす農業者及び畜産業者が対象となります。",
-  "biz_body": false,
-  "pref": "福岡県",
-  "muni": "飯塚市"
- },
- {
-  "url": "https://www.city.iizuka.lg.jp/soshiki/26/2318.html",
-  "title": "ごみネット等購入費補助金制度",
-  "max": 3000,
-  "rate": "",
-  "deadline": "",
-  "dept": "市民環境部",
-  "excerpt": "対象となるごみネット等 以下の項目を満たすごみネット等は補助金の交付対象となります。",
-  "biz_body": false,
-  "pref": "福岡県",
-  "muni": "飯塚市"
- },
- {
-  "url": "https://www.city.iizuka.lg.jp/soshiki/15/2048.html",
-  "title": "協働のまちづくり応援補助金",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和8年9月30日",
-  "dept": "",
-  "excerpt": "「チャレンジing事業」は、市民活動団体及び地域活動団体が実施する不特定かつ多数のものの利益となる先駆的なまちづくり事業に要する経費について、市民活動の活性化及び市民自身の手による地域に密着した公共サービスの充実を図るこ",
-  "biz_body": false,
-  "pref": "福岡県",
-  "muni": "飯塚市"
- },
- {
   "url": "https://www.city.iizuka.lg.jp/soshiki/18/1136.html",
   "title": "観光イベント開催補助金",
   "max": 0,
@@ -7056,6 +7008,30 @@
   "muni": "飯塚市"
  },
  {
+  "url": "https://www.city.iizuka.lg.jp/soshiki/19/25365.html",
+  "title": "農業物価高騰対策支援金",
+  "max": 0,
+  "rate": "",
+  "deadline": "令和9年2月4日",
+  "dept": "",
+  "excerpt": "​以下の要件を満たす農業者及び畜産業者が対象となります。",
+  "biz_body": false,
+  "pref": "福岡県",
+  "muni": "飯塚市"
+ },
+ {
+  "url": "https://www.city.iizuka.lg.jp/soshiki/9/19292.html",
+  "title": "安全・安心まちづくり団体支援事業補助金",
+  "max": 50000,
+  "rate": "",
+  "deadline": "令和8年6月19日",
+  "dept": "総務部",
+  "excerpt": "対象団体 市民が自主的に組織する団体(ボランティア団体、自治会、PTA、NPO法人等を含む)であって、地域の安全・安心まちづくりの推進に係る活動を行うもの。",
+  "biz_body": false,
+  "pref": "福岡県",
+  "muni": "飯塚市"
+ },
+ {
   "url": "https://www.city.iizuka.lg.jp/site/bousai/1488.html",
   "title": "止水板設置費補助制度",
   "max": 300000,
@@ -7063,6 +7039,42 @@
   "deadline": "",
   "dept": "総務部",
   "excerpt": "市内における家屋等の浸水被害の防止または軽減を図るため、住宅等の出入口などに止水板の設置及びこれに伴う関連工事を行う場合に、その費用の一部を補助金交付します。",
+  "biz_body": false,
+  "pref": "福岡県",
+  "muni": "飯塚市"
+ },
+ {
+  "url": "https://www.city.iizuka.lg.jp/site/kosodate/1716.html",
+  "title": "産前・産後生活支援事業",
+  "max": 0,
+  "rate": "",
+  "deadline": "",
+  "dept": "こども未来部",
+  "excerpt": "妊娠中は、つわりや貧血、息苦しいなど体調不良がみられたり、出産後は睡眠不足や育児に対する不安や疲れなどで体調を崩すことがあります。",
+  "biz_body": false,
+  "pref": "福岡県",
+  "muni": "飯塚市"
+ },
+ {
+  "url": "https://www.city.iizuka.lg.jp/soshiki/26/2318.html",
+  "title": "ごみネット等購入費補助金制度",
+  "max": 3000,
+  "rate": "",
+  "deadline": "",
+  "dept": "市民環境部",
+  "excerpt": "対象となるごみネット等 以下の項目を満たすごみネット等は補助金の交付対象となります。",
+  "biz_body": false,
+  "pref": "福岡県",
+  "muni": "飯塚市"
+ },
+ {
+  "url": "https://www.city.iizuka.lg.jp/soshiki/15/2048.html",
+  "title": "協働のまちづくり応援補助金",
+  "max": 0,
+  "rate": "",
+  "deadline": "令和8年9月30日",
+  "dept": "",
+  "excerpt": "「チャレンジing事業」は、市民活動団体及び地域活動団体が実施する不特定かつ多数のものの利益となる先駆的なまちづくり事業に要する経費について、市民活動の活性化及び市民自身の手による地域に密着した公共サービスの充実を図るこ",
   "biz_body": false,
   "pref": "福岡県",
   "muni": "飯塚市"
@@ -16884,6 +16896,18 @@
   "muni": "五島市"
  },
  {
+  "url": "https://www.city.goto.nagasaki.jp/s038/020/010/010/010/020/20190306154635.html",
+  "title": "生ごみ処理機購入への補助金",
+  "max": 50000,
+  "rate": "2分の1",
+  "deadline": "",
+  "dept": "市民生活部",
+  "excerpt": "対象となるのは、1世帯につき1基ですが、バケツ式の処理機はバケツ2個で1基です。",
+  "biz_body": true,
+  "pref": "長崎県",
+  "muni": "五島市"
+ },
+ {
   "url": "https://www.city.goto.nagasaki.jp/s051/010/20260115101856.html",
   "title": "宝くじの助成金で整備しました",
   "max": 0,
@@ -17136,42 +17160,6 @@
   "muni": "雲仙市"
  },
  {
-  "url": "https://www.city.unzen.nagasaki.jp/kiji0031223/index.html",
-  "title": "公共土木事業補助金",
-  "max": 0,
-  "rate": "10分の10",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "対象および要件 事業の種類および要件は以下のとおりです。",
-  "biz_body": false,
-  "pref": "長崎県",
-  "muni": "雲仙市"
- },
- {
-  "url": "https://www.city.unzen.nagasaki.jp/kiji0036452/index.html",
-  "title": "木材利用に関する補助事業",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "",
-  "biz_body": false,
-  "pref": "長崎県",
-  "muni": "雲仙市"
- },
- {
-  "url": "https://www.city.unzen.nagasaki.jp/kiji0038310/index.html",
-  "title": "特産品販売促進事業補助金",
-  "max": 200000,
-  "rate": "3分の2",
-  "deadline": "",
-  "dept": "雲仙市観光物産課",
-  "excerpt": "対象となる「事業者」 〇特産品を生産・製造する市内事業者 2．補助対象となる「特産品」 次のいずれかに該当するものが対象となります。",
-  "biz_body": false,
-  "pref": "長崎県",
-  "muni": "雲仙市"
- },
- {
   "url": "https://www.city.unzen.nagasaki.jp/kiji0038798/index.html",
   "title": "スポーツ・文化活動支援事業費補助金",
   "max": 2000,
@@ -17196,6 +17184,30 @@
   "muni": "雲仙市"
  },
  {
+  "url": "https://www.city.unzen.nagasaki.jp/kiji0031223/index.html",
+  "title": "公共土木事業補助金",
+  "max": 0,
+  "rate": "10分の10",
+  "deadline": "",
+  "dept": "",
+  "excerpt": "対象および要件 事業の種類および要件は以下のとおりです。",
+  "biz_body": false,
+  "pref": "長崎県",
+  "muni": "雲仙市"
+ },
+ {
+  "url": "https://www.city.unzen.nagasaki.jp/kiji0038310/index.html",
+  "title": "特産品販売促進事業補助金",
+  "max": 200000,
+  "rate": "3分の2",
+  "deadline": "",
+  "dept": "雲仙市観光物産課",
+  "excerpt": "対象となる「事業者」 〇特産品を生産・製造する市内事業者 2．補助対象となる「特産品」 次のいずれかに該当するものが対象となります。",
+  "biz_body": false,
+  "pref": "長崎県",
+  "muni": "雲仙市"
+ },
+ {
   "url": "https://www.city.unzen.nagasaki.jp/kiji0031110/index.html",
   "title": "スポーツ活動指導者支援事業補助金",
   "max": 7000,
@@ -17203,6 +17215,18 @@
   "deadline": "",
   "dept": "",
   "excerpt": "対象にするスポーツ活動を育成支援する団体で市長が認めた団体に対し、その団体を構成する会員の指導力の向上のために行う事業に要する経費の一部を支援し交付しています。",
+  "biz_body": false,
+  "pref": "長崎県",
+  "muni": "雲仙市"
+ },
+ {
+  "url": "https://www.city.unzen.nagasaki.jp/kiji0036452/index.html",
+  "title": "木材利用に関する補助事業",
+  "max": 0,
+  "rate": "",
+  "deadline": "",
+  "dept": "",
+  "excerpt": "",
   "biz_body": false,
   "pref": "長崎県",
   "muni": "雲仙市"
@@ -24816,30 +24840,6 @@
   "muni": "日田市"
  },
  {
-  "url": "https://www.city.hita.oita.jp/soshiki/21/15968.html",
-  "title": "省エネ家電購入費補助金",
-  "max": 50000,
-  "rate": "3分の1",
-  "deadline": "令和8年6月26日",
-  "dept": "環境課",
-  "excerpt": "対象外） 購入する家電は、国、地方公共団体等による他の補助金を受けていないこと※補助対象経費（家電本体価格）への「ひたpay」の利用はできません。",
-  "biz_body": false,
-  "pref": "大分県",
-  "muni": "日田市"
- },
- {
-  "url": "https://www.city.hita.oita.jp/soshiki/31/1885.html",
-  "title": "子の看護等休暇制度導入奨励金",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "商工労政課",
-  "excerpt": "目的とし、日田市内に本社又は事業所を有する事業主（常時雇用者数50人以下）が新たに有給休暇として「子の看護等休暇」を導入し、イクボス宣言をした事業主に一律5万円を支給するものです。",
-  "biz_body": true,
-  "pref": "大分県",
-  "muni": "日田市"
- },
- {
   "url": "https://www.city.hita.oita.jp/site/iju/2765.html",
   "title": "若年者就業支援事業（UIJターン推進事業）",
   "max": 0,
@@ -24896,6 +24896,42 @@
   "dept": "地域振興課",
   "excerpt": "目的に実施する事業（市のほかの補助対象となる事業を除く） 対象経費 対象事業を実施するために必要な経費 次の経費は補助の対象になりませんので、ご注意ください。",
   "biz_body": false,
+  "pref": "大分県",
+  "muni": "日田市"
+ },
+ {
+  "url": "https://www.city.hita.oita.jp/soshiki/21/2641.html",
+  "title": "町内で廃品回収をしたいのですが、補助金等はありますか？",
+  "max": 0,
+  "rate": "",
+  "deadline": "",
+  "dept": "環境課",
+  "excerpt": "対象となる資源物は、古紙類（新聞紙、雑誌、その他の紙、ダンボール）、古布、ビン類です。",
+  "biz_body": false,
+  "pref": "大分県",
+  "muni": "日田市"
+ },
+ {
+  "url": "https://www.city.hita.oita.jp/soshiki/21/15968.html",
+  "title": "省エネ家電購入費補助金",
+  "max": 50000,
+  "rate": "3分の1",
+  "deadline": "令和8年6月26日",
+  "dept": "環境課",
+  "excerpt": "対象外） 購入する家電は、国、地方公共団体等による他の補助金を受けていないこと※補助対象経費（家電本体価格）への「ひたpay」の利用はできません。",
+  "biz_body": false,
+  "pref": "大分県",
+  "muni": "日田市"
+ },
+ {
+  "url": "https://www.city.hita.oita.jp/soshiki/31/1885.html",
+  "title": "子の看護等休暇制度導入奨励金",
+  "max": 0,
+  "rate": "",
+  "deadline": "",
+  "dept": "商工労政課",
+  "excerpt": "目的とし、日田市内に本社又は事業所を有する事業主（常時雇用者数50人以下）が新たに有給休暇として「子の看護等休暇」を導入し、イクボス宣言をした事業主に一律5万円を支給するものです。",
+  "biz_body": true,
   "pref": "大分県",
   "muni": "日田市"
  },
@@ -29516,18 +29552,6 @@
   "dept": "鹿屋市産業交流部産業政策課",
   "excerpt": "対象外 補助率 補助対象経費の2分の1以内 補助金の額 250万円以内 補助金の交付決定 申請書の提出後、審査を行い補助金の交付の可否を行います。",
   "biz_body": false,
-  "pref": "鹿児島県",
-  "muni": "鹿屋市"
- },
- {
-  "url": "https://www.city.kanoya.lg.jp/syoukoushinkou/kourituka.html",
-  "title": "新商品開発等設備導入支援事業補助金",
-  "max": 1000000,
-  "rate": "2/3",
-  "deadline": "令和5年10月20日",
-  "dept": "鹿屋市産業交流部産業政策課",
-  "excerpt": "目的としていますので、必ず助言を受けてください。",
-  "biz_body": true,
   "pref": "鹿児島県",
   "muni": "鹿屋市"
  },
@@ -38580,6 +38604,18 @@
   "muni": "熊本県"
  },
  {
+  "url": "https://www.pref.kumamoto.jp/soshiki/53/242872.html",
+  "title": "サーキュラーエコノミー相談・マッチング支援制度",
+  "max": 0,
+  "rate": "",
+  "deadline": "",
+  "dept": "循環社会推進課",
+  "excerpt": "サーキュラーエコノミー相談・マッチング支援制度チラシ （PDFファイル：5.63MB）",
+  "biz_body": false,
+  "pref": "熊本県",
+  "muni": "熊本県"
+ },
+ {
   "url": "https://www.pref.kumamoto.jp/soshiki/117/82887.html",
   "title": "住宅再建支援事業（二重ローン対策）補助金のお知らせ（平成28年熊本地震）",
   "max": 500000,
@@ -38599,18 +38635,6 @@
   "deadline": "",
   "dept": "住宅課",
   "excerpt": "民間賃貸住宅では、いろいろなトラブルに対する不安から、高齢者世帯、障がい者世帯、外国人世帯、子育て世帯の入居を制限する住宅が依然として数多く存在しています。",
-  "biz_body": false,
-  "pref": "熊本県",
-  "muni": "熊本県"
- },
- {
-  "url": "https://www.pref.kumamoto.jp/soshiki/53/242872.html",
-  "title": "サーキュラーエコノミー相談・マッチング支援制度",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "循環社会推進課",
-  "excerpt": "サーキュラーエコノミー相談・マッチング支援制度チラシ （PDFファイル：5.63MB）",
   "biz_body": false,
   "pref": "熊本県",
   "muni": "熊本県"
