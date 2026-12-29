@@ -676,7 +676,7 @@ CTA = f"""<div class="cta"><div class="wrap narrow">
 <a href="{SHINDAN_URL}" target="_blank" rel="noopener">バックオフィスAI診断</a>で分かります。8問2分・登録不要。</p>
 </div></div>"""
 
-def shindan_sec(where, alt=True):
+def shindan_sec(where, alt=True, pslug=None, pname=None):
     """補助金ナビから診断サイトへ送る導線。県ページと市区町村ページの本文に置く。
 
     なぜ本文の中なのか（2026-12-26 に実測して決めた）:
@@ -695,7 +695,14 @@ def shindan_sec(where, alt=True):
     内部の行き来が参照元なしになり、この導線が効いたのかを後から確かめられない。
     campaign に置き場所を入れてあるので、県と市区町村のどちらが効いたかも分かる。
     """
-    url = (SHINDAN_URL + "?utm_source=hojokin&utm_medium=internal"
+    # ⚠️ 2026-12-29 行き先を県ごとのページに変えた。12/26に診断サイトへ足した
+    #    県別10ページが、Google から見て「URL is unknown」のまま残っていた。
+    #    サイトマップには載っているが最終読取が12/23で、以後読まれていない。
+    #    向こうのトップにも県別への内部リンクが無く、入口が塞がっていた。
+    #    こちらは毎日クロールされている（サイトマップ最終読取12/28）ので、
+    #    同じ県のページへ直接つなぐのがいちばん早く拾われる。
+    path = "pref/%s/" % pslug if pslug else ""
+    url = (SHINDAN_URL + path + "?utm_source=hojokin&utm_medium=internal"
            "&utm_campaign=" + where)
     head = sec_h(
         "BEFORE YOU APPLY",
@@ -705,12 +712,23 @@ def shindan_sec(where, alt=True):
         "自社のどこをAIに任せられるかを決めておくほうが、"
         "申請書に書く導入の目的もはっきりします。")
     _cls = ' class="alt"' if alt else ''
+    if pslug and pname:
+        # 着地先が県別ページなので、文言もそちらの見出しに合わせる。
+        _n = pname[:-1] if pname.endswith("県") else pname
+        body = (f'{_n}で経理の担当をひとり雇うといくらか、外に出すといくらか。'
+                f'{_n}の最低賃金と社会保険料率で並べています。'
+                f'そのうえで8つの質問に答えると、どの業務をいくらで'
+                f'任せられるかが出ます。<b>8問・2分、登録は要りません。</b>')
+        label = f'{_n}の数字を見る'
+    else:
+        body = ('8つの質問に答えると、いまのAI活用度と、'
+                'どの業務をいくらで任せられるかが出ます。'
+                '<b>8問・2分、登録は要りません。</b>')
+        label = 'バックオフィスAI診断を受ける'
     return (f'<section{_cls}><div class="wrap">{head}'
-            f'<div class="lead-cta"><p>8つの質問に答えると、いまのAI活用度と、'
-            f'どの業務をいくらで任せられるかが出ます。'
-            f'<b>8問・2分、登録は要りません。</b></p>'
+            f'<div class="lead-cta"><p>{body}</p>'
             f'<a class="more" href="{url}" target="_blank" rel="noopener">'
-            f'バックオフィスAI診断を受ける</a></div>'
+            f'{label}</a></div>'
             f'</div></section>')
 
 
@@ -1200,7 +1218,7 @@ def build_prefs():
 
 {_slot1}
 
-{shindan_sec("pref", alt=True)}
+{shindan_sec("pref", alt=True, pslug=s, pname=n)}
 
 <section class="alt"><div class="wrap">
  <div class="sec-h"><div><span class="en">JUST ADDED</span><h2>{n}の新着</h2>
@@ -2766,7 +2784,8 @@ def build_municipal():
                          + sec_h(_en, _h, _p, tag=_tag) + _c + '</div></section>')
             _n += 1
             if _i == 0:
-                sec_html += shindan_sec("muni", alt=bool(_n % 2))
+                sec_html += shindan_sec("muni", alt=bool(_n % 2),
+                                        pslug=PREF_BY_NAME[pref][0], pname=pref)
                 _n += 1
         # h1 から県名を外したぶん、県はパンくずで示す（県そのもののページでは
         # 「熊本県 / 熊本県」になるので置かない）。
