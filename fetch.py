@@ -32,8 +32,31 @@ for pref in PREFS:
     print(f"{pref} done, cumulative={len(index)}", flush=True)
 
 print("total unique:", len(index), flush=True)
-os.makedirs(os.path.join(os.path.dirname(os.path.abspath(__file__)),"data"),exist_ok=True)
-out = os.path.join(os.path.dirname(os.path.abspath(__file__)),"data","index.json")
+DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)),"data")
+os.makedirs(DATA, exist_ok=True)
+out = os.path.join(DATA,"index.json")
+
+# 取れなかったときに、前回ぶんを空で上書きしない。
+#
+# 2026-12-29、jGrants の API が TLS ごと落ちた（ポータル本体も503）。
+# 全リクエストが SSL エラーで、index は0件。それをそのまま書き出して
+# コミットしたため、build.py が「index.json が空です」で止まり、
+# 巡回の結果ごとサイトが公開できなくなった（deploy が2回連続で失敗）。
+#
+# 向こうが落ちているのはこちらでは直せないが、巻き添えで古いデータまで
+# 消す必要はない。0件、または前回の半分未満しか取れなかったときは、
+# 書かずに終わる。前回ぶんがそのまま残り、サイトは公開され続ける。
+prev = 0
+if os.path.exists(out):
+    try:
+        prev = len(json.load(open(out, encoding="utf-8")))
+    except Exception:
+        prev = 0
+if prev and len(index) < max(1, prev // 2):
+    print(f"WARN jGrantsから{len(index)}件しか取れなかった（前回{prev}件）。"
+          f"書き込みを見送り、前回ぶんを残す。", file=sys.stderr, flush=True)
+    sys.exit(0)
+
 json.dump(index, open(out,"w",encoding="utf-8"), ensure_ascii=False, separators=(",",":"))
 
 KEEP = ("id","name","title","subsidy_catch_phrase","detail","use_purpose","industry",
