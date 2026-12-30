@@ -2412,18 +2412,6 @@
   "muni": "大分県"
  },
  {
-  "url": "https://www.pref.oita.jp/site/shukuhakuzei/syukuhakuhojolp2026.html",
-  "title": "宿泊事業者向け補助金の特設サイト",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "観光政策課",
-  "excerpt": "宿泊事業者向け補助金「 大分県宿泊税対応システム改修事業費補助金 」、「 大分県宿泊DX推進事業費補助金 」の申請に関する特設サイトがオープンしました。",
-  "biz_body": false,
-  "pref": "大分県",
-  "muni": "大分県"
- },
- {
   "url": "https://www.pref.oita.jp/site/shukuhakuzei/list22574-29836.html",
   "title": "システム改修等の補助金",
   "max": 0,
@@ -2760,18 +2748,6 @@
   "muni": "大分県"
  },
  {
-  "url": "https://www.pref.oita.jp/site/140/zaigakutyuno-hituyou-keihi-30.html",
-  "title": "学費・必要経費・各種助成金等",
-  "max": 1500000,
-  "rate": "",
-  "deadline": "",
-  "dept": "県各振興局",
-  "excerpt": "概要、事務取扱要領、ならびに農林水産省ホームページにてご確認ください。",
-  "biz_body": false,
-  "pref": "大分県",
-  "muni": "大分県"
- },
- {
   "url": "https://www.pref.oita.jp/soshiki/13900/seikatsueieseieigyo-hojokin.html",
   "title": "生活衛生関係営業の振興事業費補助金",
   "max": 50000,
@@ -2779,6 +2755,18 @@
   "deadline": "",
   "dept": "生活衛生課",
   "excerpt": "県民生活と密接な関係のある生活関係営業者に対して、県民の公衆衛生の向上及び生活の安定を図るため、営業者が更なる衛生水準の向上や地域課題の解決に取り組むために要した経費を補助します。",
+  "biz_body": false,
+  "pref": "大分県",
+  "muni": "大分県"
+ },
+ {
+  "url": "https://www.pref.oita.jp/site/140/zaigakutyuno-hituyou-keihi-30.html",
+  "title": "学費・必要経費・各種助成金等",
+  "max": 1500000,
+  "rate": "",
+  "deadline": "",
+  "dept": "県各振興局",
+  "excerpt": "概要、事務取扱要領、ならびに農林水産省ホームページにてご確認ください。",
   "biz_body": false,
   "pref": "大分県",
   "muni": "大分県"
@@ -12427,7 +12415,7 @@
   "deadline": "",
   "dept": "産業課",
   "excerpt": "対象に設備資金の一部を補助します！ 補助対象者 町内で新たに創業する方で、次の要件 すべて に該当する方 町内の空き家等（空き家・空き地・空き店舗等をいう。",
-  "biz_body": true,
+  "biz_body": false,
   "pref": "福岡県",
   "muni": "築上町"
  },
@@ -13152,18 +13140,6 @@
   "muni": "鹿島市"
  },
  {
-  "url": "https://www.city.saga-kashima.lg.jp/main/27785.html",
-  "title": "地域生活支援事業",
-  "max": 100000,
-  "rate": "",
-  "deadline": "",
-  "dept": "市民部",
-  "excerpt": "目的として、自動車運転免許取得費の一部を助成します。",
-  "biz_body": true,
-  "pref": "佐賀県",
-  "muni": "鹿島市"
- },
- {
   "url": "https://www.city.saga-kashima.lg.jp/main/38541.html",
   "title": "【鹿島市内医療機関あて】鹿島市物価高騰に係る医療・福祉事業者等支援金の申請",
   "max": 500000,
@@ -13272,18 +13248,6 @@
   "muni": "小城市"
  },
  {
-  "url": "https://www.city.ogi.lg.jp/main/49277.html",
-  "title": "太陽光発電設備・蓄電池設置補助金を開始",
-  "max": 470000,
-  "rate": "1/3",
-  "deadline": "令和8年5月7日",
-  "dept": "",
-  "excerpt": "目的として、家庭用の自家消費型太陽光発電設備及び蓄電池の設置に対しての補助制度を開始します。",
-  "biz_body": false,
-  "pref": "佐賀県",
-  "muni": "小城市"
- },
- {
   "url": "http://www.city.ogi.lg.jp/main/20851.html",
   "title": "子育て支援制度",
   "max": 0,
@@ -13291,6 +13255,18 @@
   "deadline": "",
   "dept": "",
   "excerpt": "下記のページで小城市の子育てや教育に関する取組や支援制度を紹介しています。",
+  "biz_body": false,
+  "pref": "佐賀県",
+  "muni": "小城市"
+ },
+ {
+  "url": "https://www.city.ogi.lg.jp/main/49277.html",
+  "title": "太陽光発電設備・蓄電池設置補助金を開始",
+  "max": 470000,
+  "rate": "1/3",
+  "deadline": "令和8年5月7日",
+  "dept": "",
+  "excerpt": "目的として、家庭用の自家消費型太陽光発電設備及び蓄電池の設置に対しての補助制度を開始します。",
   "biz_body": false,
   "pref": "佐賀県",
   "muni": "小城市"
@@ -21828,18 +21804,6 @@
   "muni": "長洲町"
  },
  {
-  "url": "https://www.town.nagasu.lg.jp/soshiki/soumu/mirai/17766807551016396/",
-  "title": "町の事業者を応援します！ ～長洲町事業者整備等支援事業補助金～",
-  "max": 300000,
-  "rate": "4/5",
-  "deadline": "",
-  "dept": "総務課",
-  "excerpt": "目的とした施設整備や売上向上に向けた販路開拓など、新たな取り組みに必要となる経費の一部を補助します。",
-  "biz_body": true,
-  "pref": "熊本県",
-  "muni": "長洲町"
- },
- {
   "url": "https://www.town.nagasu.lg.jp/soshiki/kosodate/kosodate_shien/kiji0037384/",
   "title": "パパの育児休業を応援します～長洲町男性の育児休業取得促進奨励金事業～",
   "max": 100000,
@@ -25385,7 +25349,7 @@
   "max": 500000,
   "rate": "1/3",
   "deadline": "",
-  "dept": "",
+  "dept": "観光課",
   "excerpt": "概要については、下記をご覧ください。",
   "biz_body": false,
   "pref": "大分県",
@@ -25397,7 +25361,7 @@
   "max": 0,
   "rate": "",
   "deadline": "",
-  "dept": "",
+  "dept": "観光課",
   "excerpt": "対象となる制度をこのページにまとめておりますので、該当の方はぜひご確認ください。",
   "biz_body": false,
   "pref": "大分県",
@@ -25433,7 +25397,7 @@
   "max": 0,
   "rate": "",
   "deadline": "",
-  "dept": "経営政策課",
+  "dept": "企画課",
   "excerpt": "政府では、地方創生2.0の推進に向け、国の職員が、これまでの経験等を活かして、自らの仕事を行いつつ、地方創生に携わり、課題を抱える中小規模の自治体に寄り添った伴走支援を実施する、「地方創生伴走支援制度」に取り組んでいます",
   "biz_body": false,
   "pref": "大分県",
@@ -25457,7 +25421,7 @@
   "max": 0,
   "rate": "",
   "deadline": "",
-  "dept": "生涯学習課",
+  "dept": "社会教育課",
   "excerpt": "地区集会所の指定管理者及び自治公民館の管理者 補助の対象となる整備の内容 新築、改築、購入、増築、改修、修繕 ※次に掲げるものを除く。",
   "biz_body": false,
   "pref": "大分県",
@@ -25534,18 +25498,6 @@
   "biz_body": false,
   "pref": "大分県",
   "muni": "竹田市"
- },
- {
-  "url": "https://www.city.bungotakada.oita.jp/soshiki/5/17069.html",
-  "title": "空き家DIY奨励金事業",
-  "max": 100000,
-  "rate": "",
-  "deadline": "",
-  "dept": "地域活力創造課",
-  "excerpt": "空き家バンクの利用者ご自身が、物件の機能向上のために行う改修等に必要な原材料費（木材に限る）に対して奨励金を交付します。",
-  "biz_body": true,
-  "pref": "大分県",
-  "muni": "豊後高田市"
  },
  {
   "url": "https://www.city.bungotakada.oita.jp/soshiki/23/2941.html",
@@ -28390,18 +28342,6 @@
   "biz_body": false,
   "pref": "宮崎県",
   "muni": "国富町"
- },
- {
-  "url": "https://www.town.aya.miyazaki.jp/soshiki/hukusihokenka/7196.html",
-  "title": "介護人材確保定住促進支援金",
-  "max": 100000,
-  "rate": "",
-  "deadline": "",
-  "dept": "福祉保健課",
-  "excerpt": "対象に、引越費用や赴任するための交通費の一部を補助します。",
-  "biz_body": true,
-  "pref": "宮崎県",
-  "muni": "綾町"
  },
  {
   "url": "https://www.town.aya.miyazaki.jp/soshiki/hukusihokenka/7199.html",
