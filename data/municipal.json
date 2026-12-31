@@ -564,18 +564,6 @@
   "muni": "佐賀県"
  },
  {
-  "url": "https://www.pref.saga.lg.jp/kiji003118125/index.html",
-  "title": "医療・福祉・保育施設等物価高騰対応支援金の追加給付",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和7年12月31日",
-  "dept": "",
-  "excerpt": "対象となる業種区分 ※対象施設区分ごとの留意点については、各対象施設のページをご確認ください。",
-  "biz_body": false,
-  "pref": "佐賀県",
-  "muni": "佐賀県"
- },
- {
   "url": "https://www.pref.saga.lg.jp/kiji003110601/index.html",
   "title": "障害児安全安心対策事業費補助金",
   "max": 0,
@@ -804,18 +792,6 @@
   "muni": "佐賀県"
  },
  {
-  "url": "https://www.pref.saga.lg.jp/kiji003118631/index.html",
-  "title": "令和8年度県民グループ企画支援事業助成金の募集",
-  "max": 200000,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "対象に、助成金を交付します。",
-  "biz_body": false,
-  "pref": "佐賀県",
-  "muni": "佐賀県"
- },
- {
   "url": "https://www.pref.saga.lg.jp/kiji00382603/index.html",
   "title": "企業版ふるさと納税活用型CSO地域課題解決支援事業",
   "max": 0,
@@ -883,18 +859,6 @@
   "deadline": "",
   "dept": "",
   "excerpt": "対象経費とした場合は、人件費を補助申請している期間において、必ず同行訪問を行い、診療報酬・介護報酬を得ないようにすること。",
-  "biz_body": false,
-  "pref": "佐賀県",
-  "muni": "佐賀県"
- },
- {
-  "url": "https://www.pref.saga.lg.jp/kiji003118927/index.html",
-  "title": "介護施設等に対する事業費補助金",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和8年5月31日",
-  "dept": "",
-  "excerpt": "対象となる施設・事業所におかれましては、以下により申請書類のご提出をお願いします。",
   "biz_body": false,
   "pref": "佐賀県",
   "muni": "佐賀県"
@@ -18828,14 +18792,14 @@
   "muni": "八代市"
  },
  {
-  "url": "https://www.city.yatsushiro.lg.jp/kiji00327430/index.html",
-  "title": "【お知らせ】八代市住宅向けＬＥＤ照明設備買換え支援補助金",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和9年1月15日",
+  "url": "https://www.city.yatsushiro.lg.jp/kiji00327174/index.html",
+  "title": "令和8年熊本地震に係る「くまもと事業者再出発支援補助金」※現地サポートセンターも開設されております※",
+  "max": 300000000,
+  "rate": "3/4",
+  "deadline": "",
   "dept": "",
-  "excerpt": "対象となるのは、令和８年４月１日から １２月３１日まで に 購入・設置 したＬＥＤ照明設備です。",
-  "biz_body": false,
+  "excerpt": "熊本県では、令和8年熊本地震により被災した事業者の事業再建を支援するため、令和8年10月19日（月曜日）から、「現地サポートセンター」を開設します。現地サポートセンターでは、「くまもと事業者再出発支援補助金」をはじめ、中",
+  "biz_body": true,
   "pref": "熊本県",
   "muni": "八代市"
  },
@@ -18920,18 +18884,6 @@
   "dept": "",
   "excerpt": "令和８年熊本地震で被災した小規模事業者等が事業再建のため、商工会・商工会議所の支援を受けて自らが経営計画を策定して実施する、機械装置等の復旧や販路開拓等に向けた取組等に要する経費の一部を補助します。",
   "biz_body": false,
-  "pref": "熊本県",
-  "muni": "八代市"
- },
- {
-  "url": "https://www.city.yatsushiro.lg.jp/kiji00327174/index.html",
-  "title": "令和8年熊本地震に係る「くまもと事業者再出発支援補助金」※現地サポートセンターも開設されております※",
-  "max": 300000000,
-  "rate": "3/4",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "熊本県では、令和8年熊本地震により被災した事業者の事業再建を支援するため、令和8年10月19日（月曜日）から、「現地サポートセンター」を開設します。現地サポートセンターでは、「くまもと事業者再出発支援補助金」をはじめ、中",
-  "biz_body": true,
   "pref": "熊本県",
   "muni": "八代市"
  },
@@ -35064,6 +35016,18 @@
   "muni": "浦添市"
  },
  {
+  "url": "https://www.city.urasoe.lg.jp/doc/64f02bd6e1ffac0826a2efc9/",
+  "title": "令和４年度浦添市漁業再生支援事業",
+  "max": 2084000,
+  "rate": "",
+  "deadline": "",
+  "dept": "経済文化局",
+  "excerpt": "沿岸海域の漁獲を維持し、操業の効率化を図るため、宜野湾漁港沖の周辺海域において、好漁場を整備するために、沈設型の魚礁を２基設置しました。",
+  "biz_body": false,
+  "pref": "沖縄県",
+  "muni": "浦添市"
+ },
+ {
   "url": "https://www.city.urasoe.lg.jp/doc/6397ca1102d21b5de7635315/",
   "title": "28＞うらそえ物価高対策支援金【一律支援型】",
   "max": 100000,
@@ -35096,18 +35060,6 @@
   "dept": "内閣府沖縄総合事務局",
   "excerpt": "対象となる事業を実施する事業者を公募し、これと併せて公募説明会を開催いたします。",
   "biz_body": true,
-  "pref": "沖縄県",
-  "muni": "浦添市"
- },
- {
-  "url": "https://www.city.urasoe.lg.jp/doc/64f02bd6e1ffac0826a2efc9/",
-  "title": "令和４年度浦添市漁業再生支援事業",
-  "max": 2084000,
-  "rate": "",
-  "deadline": "",
-  "dept": "経済文化局",
-  "excerpt": "沿岸海域の漁獲を維持し、操業の効率化を図るため、宜野湾漁港沖の周辺海域において、好漁場を整備するために、沈設型の魚礁を２基設置しました。",
-  "biz_body": false,
   "pref": "沖縄県",
   "muni": "浦添市"
  },
@@ -35647,18 +35599,6 @@
   "deadline": "",
   "dept": "こどものまち推進部",
   "excerpt": "家庭教育ユイマール推進事業で立ち上げた「子育て広場」が、2年目からは自主サークル 「子育てサークル」 に移行し、継続的に活動しています。詳細につきましては、以下をご確認ください。",
-  "biz_body": false,
-  "pref": "沖縄県",
-  "muni": "沖縄市"
- },
- {
-  "url": "https://www.city.okinawa.okinawa.jp/k031/contents/p00024.html",
-  "title": "新商品開発等支援事業 参加者募集中！",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和8年5月22日",
-  "dept": "経済文化部",
-  "excerpt": "対象に、商品（新商品・既存商品）の開発や販路開拓、PRを支援する事業が始まります。",
   "biz_body": false,
   "pref": "沖縄県",
   "muni": "沖縄市"
