@@ -1524,6 +1524,30 @@
   "muni": "長崎県"
  },
  {
+  "url": "https://www.pref.nagasaki.jp/doc/50357.html",
+  "title": "【募集期間終了】令和8年度長崎県海業で稼ぐ漁村の活力創出事業費補助金",
+  "max": 1000000,
+  "rate": "定額",
+  "deadline": "令和8年9月30日",
+  "dept": "漁政課",
+  "excerpt": "目的として、海業の地域浸透を図るための地元イベント等との連携や地域内PR等の取組に対して支援を行います。",
+  "biz_body": false,
+  "pref": "長崎県",
+  "muni": "長崎県"
+ },
+ {
+  "url": "https://www.pref.nagasaki.jp/doc/56664.html",
+  "title": "【受付開始】＜第2回＞長崎県介護事業所等に対するサービス継続支援事業費補助金（設備備品等）",
+  "max": 0,
+  "rate": "100分の110",
+  "deadline": "令和8年5月15日",
+  "dept": "長崎県長寿社会課",
+  "excerpt": "対象経費・交付時期 要件 補助金の申請時点で指定等を受けている長崎県内に所在する介護事業所等であって、休止中の介護事業所等でないものとします。",
+  "biz_body": false,
+  "pref": "長崎県",
+  "muni": "長崎県"
+ },
+ {
   "url": "https://www.pref.nagasaki.jp/bunrui/shigoto-sangyo/sangyoshien/sangyoshien/kaiyouenergy/zinzaihojokin/body.html",
   "title": "洋上作業員向け訓練受講支援補助金本文",
   "max": 0,
@@ -1592,18 +1616,6 @@
   "dept": "漁政課",
   "excerpt": "1次、2次公募で交付決定を受けた者＋新規申請者） ※予算額上限に達した場合は、期間の途中でも終了します。",
   "biz_body": true,
-  "pref": "長崎県",
-  "muni": "長崎県"
- },
- {
-  "url": "https://www.pref.nagasaki.jp/doc/50357.html",
-  "title": "【募集期間終了】令和8年度長崎県海業で稼ぐ漁村の活力創出事業費補助金",
-  "max": 1000000,
-  "rate": "定額",
-  "deadline": "令和8年9月30日",
-  "dept": "漁政課",
-  "excerpt": "目的として、海業の地域浸透を図るための地元イベント等との連携や地域内PR等の取組に対して支援を行います。",
-  "biz_body": false,
   "pref": "長崎県",
   "muni": "長崎県"
  },
@@ -6576,30 +6588,6 @@
   "muni": "久留米市"
  },
  {
-  "url": "https://www.city.nogata.fukuoka.jp/kurashi/_15345/_9954/_14425/_17261.html",
-  "title": "令和8年度二酸化炭素排出抑制対策事業費等補助金（建築物等のZEB化・省CO2化普及加速事業）",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "環境政策課",
-  "excerpt": "目的に、地方公共団体等が所有する施設及び民間の業務用建築物のZEB化や省CO2化に資する設備の導入等を支援しています。",
-  "biz_body": false,
-  "pref": "福岡県",
-  "muni": "直方市"
- },
- {
-  "url": "https://www.city.nogata.fukuoka.jp/kurashi/_15345/_9954/_14425/_14323.html",
-  "title": "省エネルギー設備導入費等補助金",
-  "max": 1000000,
-  "rate": "全額",
-  "deadline": "令和8年12月25日",
-  "dept": "環境政策課",
-  "excerpt": "1.補助対象者 補助を受けようとする方は、次の要件をすべて満たす必要があります。",
-  "biz_body": false,
-  "pref": "福岡県",
-  "muni": "直方市"
- },
- {
   "url": "https://www.city.nogata.fukuoka.jp/sangyo/_1229/_13332.html",
   "title": "副業・兼業人材活用支援補助金",
   "max": 200000,
@@ -6679,6 +6667,30 @@
   "deadline": "令和9年3月31日",
   "dept": "障がい支援課",
   "excerpt": "補助対象事業 補助の対象となる事業は、次の要件を全て満たす事業です。",
+  "biz_body": false,
+  "pref": "福岡県",
+  "muni": "直方市"
+ },
+ {
+  "url": "https://www.city.nogata.fukuoka.jp/kurashi/_15345/_9954/_14425/_14323.html",
+  "title": "省エネルギー設備導入費等補助金",
+  "max": 1000000,
+  "rate": "全額",
+  "deadline": "令和8年12月25日",
+  "dept": "環境政策課",
+  "excerpt": "1.補助対象者 補助を受けようとする方は、次の要件をすべて満たす必要があります。",
+  "biz_body": false,
+  "pref": "福岡県",
+  "muni": "直方市"
+ },
+ {
+  "url": "https://www.city.nogata.fukuoka.jp/kurashi/_15345/_9954/_14425/_17261.html",
+  "title": "令和8年度二酸化炭素排出抑制対策事業費等補助金（建築物等のZEB化・省CO2化普及加速事業）",
+  "max": 0,
+  "rate": "",
+  "deadline": "",
+  "dept": "環境政策課",
+  "excerpt": "目的に、地方公共団体等が所有する施設及び民間の業務用建築物のZEB化や省CO2化に資する設備の導入等を支援しています。",
   "biz_body": false,
   "pref": "福岡県",
   "muni": "直方市"
@@ -15672,18 +15684,6 @@
   "muni": "大村市"
  },
  {
-  "url": "https://www.city.omura.nagasaki.jp/choujukyuufu/kenko/nenkin/kaigohoken/bukkakototaisaku.html",
-  "title": "【物価高対策】介護サービス事業所などへ支援金を給付",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和8年9月30日",
-  "dept": "福祉保健部長寿介護課",
-  "excerpt": "対象事業所（施設）には、本市から申請書類を郵送しています。",
-  "biz_body": false,
-  "pref": "長崎県",
-  "muni": "大村市"
- },
- {
   "url": "https://www.city.omura.nagasaki.jp/kankou/kanko/joho/other/shugakuryokohojokin.html",
   "title": "修学旅行誘致事業費補助金",
   "max": 0,
@@ -15799,6 +15799,18 @@
   "deadline": "",
   "dept": "都市整備部建築課",
   "excerpt": "補助対象建築物の所有者などで、市税を滞納していないこと。",
+  "biz_body": false,
+  "pref": "長崎県",
+  "muni": "大村市"
+ },
+ {
+  "url": "https://www.city.omura.nagasaki.jp/choujukyuufu/kenko/nenkin/kaigohoken/bukkakototaisaku.html",
+  "title": "【物価高対策】介護サービス事業所などへ支援金を給付",
+  "max": 0,
+  "rate": "",
+  "deadline": "令和8年9月30日",
+  "dept": "福祉保健部長寿介護課",
+  "excerpt": "対象事業所（施設）には、本市から申請書類を郵送しています。",
   "biz_body": false,
   "pref": "長崎県",
   "muni": "大村市"
@@ -18696,18 +18708,6 @@
   "muni": "熊本市"
  },
  {
-  "url": "https://www.city.yatsushiro.lg.jp/kiji00327606/index.html",
-  "title": "令和８年度利子補給補助金 （新型コロナウイルス関連分）",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和9年2月26日",
-  "dept": "",
-  "excerpt": "内 容 利子補給対象融資制度による事業資金の融資を受けた人が支払う利子について、5年間全額、市が補給する。",
-  "biz_body": false,
-  "pref": "熊本県",
-  "muni": "八代市"
- },
- {
   "url": "https://www.city.yatsushiro.lg.jp/kiji00327607/index.html",
   "title": "令和８年度利子補給補助金 （令和７年８月大雨関連分）",
   "max": 0,
@@ -18775,6 +18775,18 @@
   "deadline": "",
   "dept": "な点は八代市役所商工政策課",
   "excerpt": "八代市内に事業所のある企業や店舗の人事担当者様 製造業、建設業や飲食業、小売業など業種関係なくご回答ください。",
+  "biz_body": false,
+  "pref": "熊本県",
+  "muni": "八代市"
+ },
+ {
+  "url": "https://www.city.yatsushiro.lg.jp/kiji00327606/index.html",
+  "title": "令和８年度利子補給補助金 （新型コロナウイルス関連分）",
+  "max": 0,
+  "rate": "",
+  "deadline": "令和9年2月26日",
+  "dept": "",
+  "excerpt": "内 容 利子補給対象融資制度による事業資金の融資を受けた人が支払う利子について、5年間全額、市が補給する。",
   "biz_body": false,
   "pref": "熊本県",
   "muni": "八代市"
@@ -20448,6 +20460,42 @@
   "muni": "宇土市"
  },
  {
+  "url": "https://www.city.kamiamakusa.kumamoto.jp/q/aview/128/17767.html",
+  "title": "省エネ家電買換え等促進補助金",
+  "max": 41246000,
+  "rate": "",
+  "deadline": "令和9年1月29日",
+  "dept": "",
+  "excerpt": "対象製品を新たに購入する場合 に、予算の範囲内で上天草市省エネ家電買換え等促進補助金交付要綱に基づき、購入費用の一部を補助します。",
+  "biz_body": false,
+  "pref": "熊本県",
+  "muni": "上天草市"
+ },
+ {
+  "url": "https://www.city.kamiamakusa.kumamoto.jp/q/aview/18/23001.html",
+  "title": "スポーツ合宿等誘致推進助成金",
+  "max": 200000,
+  "rate": "20%",
+  "deadline": "",
+  "dept": "上天草市教育委員会事務局",
+  "excerpt": "対象団体 小学校、中学校、高等学校、大学、高等専門学校及び専修学校の児童、生徒又は学生で構成される運動系および文化系の団体。",
+  "biz_body": false,
+  "pref": "熊本県",
+  "muni": "上天草市"
+ },
+ {
+  "url": "https://www.city.kamiamakusa.kumamoto.jp/q/aview/52/23456.html",
+  "title": "令和8年熊本地震利子補給",
+  "max": 0,
+  "rate": "",
+  "deadline": "令和9年3月31日",
+  "dept": "",
+  "excerpt": "対象とする融資に係る利子の全額を補助します。",
+  "biz_body": true,
+  "pref": "熊本県",
+  "muni": "上天草市"
+ },
+ {
   "url": "https://www.city.kamiamakusa.kumamoto.jp/q/aview/141/23658.html",
   "title": "令和8年熊本地震に係る「くまもと事業者再出発支援補助金」の交付申請手続き",
   "max": 0,
@@ -20479,42 +20527,6 @@
   "deadline": "",
   "dept": "",
   "excerpt": "市では中小企業及び商工業の事業所が積極的に事業展開される場合の設備投資及び設備貸与のための事業資金に対する利子補給を行っています。",
-  "biz_body": false,
-  "pref": "熊本県",
-  "muni": "上天草市"
- },
- {
-  "url": "https://www.city.kamiamakusa.kumamoto.jp/q/aview/52/23456.html",
-  "title": "令和8年熊本地震利子補給",
-  "max": 0,
-  "rate": "",
-  "deadline": "令和9年3月31日",
-  "dept": "",
-  "excerpt": "対象とする融資に係る利子の全額を補助します。",
-  "biz_body": true,
-  "pref": "熊本県",
-  "muni": "上天草市"
- },
- {
-  "url": "https://www.city.kamiamakusa.kumamoto.jp/q/aview/128/17767.html",
-  "title": "省エネ家電買換え等促進補助金",
-  "max": 41246000,
-  "rate": "",
-  "deadline": "令和9年1月29日",
-  "dept": "",
-  "excerpt": "対象製品を新たに購入する場合 に、予算の範囲内で上天草市省エネ家電買換え等促進補助金交付要綱に基づき、購入費用の一部を補助します。",
-  "biz_body": false,
-  "pref": "熊本県",
-  "muni": "上天草市"
- },
- {
-  "url": "https://www.city.kamiamakusa.kumamoto.jp/q/aview/18/23001.html",
-  "title": "スポーツ合宿等誘致推進助成金",
-  "max": 200000,
-  "rate": "20%",
-  "deadline": "",
-  "dept": "上天草市教育委員会事務局",
-  "excerpt": "対象団体 小学校、中学校、高等学校、大学、高等専門学校及び専修学校の児童、生徒又は学生で構成される運動系および文化系の団体。",
   "biz_body": false,
   "pref": "熊本県",
   "muni": "上天草市"
@@ -20616,18 +20628,6 @@
   "muni": "上天草市"
  },
  {
-  "url": "https://www.city.kamiamakusa.kumamoto.jp/q/aview/369/22794.html",
-  "title": "令和7年豪雨災害で被災した農地等の災害復旧補助金について(農地等小規模災害復旧事業補助金)",
-  "max": 800000,
-  "rate": "10分の8",
-  "deadline": "令和8年11月30日",
-  "dept": "",
-  "excerpt": "対象とした、農地等小規模災害復旧事業補助金制度を設けます。",
-  "biz_body": false,
-  "pref": "熊本県",
-  "muni": "上天草市"
- },
- {
   "url": "https://www.city.kamiamakusa.kumamoto.jp/q/aview/141/21641.html",
   "title": "大雨災害に伴う事業者様向けの補助・支援制度について(随時更新)",
   "max": 0,
@@ -20648,6 +20648,18 @@
   "dept": "",
   "excerpt": "目的に、上天草市産の農林水産物を活用し商品開発および販売促進に取り組む市内事業者に対して、6次産業の推進にかかる経費の一部を補助します。",
   "biz_body": true,
+  "pref": "熊本県",
+  "muni": "上天草市"
+ },
+ {
+  "url": "https://www.city.kamiamakusa.kumamoto.jp/q/aview/369/22794.html",
+  "title": "令和7年豪雨災害で被災した農地等の災害復旧補助金について(農地等小規模災害復旧事業補助金)",
+  "max": 800000,
+  "rate": "10分の8",
+  "deadline": "令和8年11月30日",
+  "dept": "",
+  "excerpt": "対象とした、農地等小規模災害復旧事業補助金制度を設けます。",
+  "biz_body": false,
   "pref": "熊本県",
   "muni": "上天草市"
  },
@@ -26592,18 +26604,6 @@
   "muni": "都城市"
  },
  {
-  "url": "https://www.city.miyakonojo.miyazaki.jp/soshiki/110/64330.html",
-  "title": "指定介護予防支援事業者の指定申請を受け付けます",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "いきいき長寿課",
-  "excerpt": "令和6年4月1日から施行された介護保険法の一部改正により、指定居宅介護支援事業所による指定介護予防支援事業所の指定を受けることが可能となります。",
-  "biz_body": false,
-  "pref": "宮崎県",
-  "muni": "都城市"
- },
- {
   "url": "https://www.city.miyakonojo.miyazaki.jp/soshiki/77/63866.html",
   "title": "外国人留学生等採用・就職支援事業（宮崎県）",
   "max": 0,
@@ -26827,6 +26827,18 @@
   "deadline": "",
   "dept": "こども政策課",
   "excerpt": "都城市では、こどもの誕生前から幼児期、学童期・思春期、青年期、子育て期までの各ライフステージに応じて、様々な支援事業を展開しております。また、子育て情報やイベント情報等を公式サイトにて発信しておりますので、この機会にぜひ",
+  "biz_body": false,
+  "pref": "宮崎県",
+  "muni": "都城市"
+ },
+ {
+  "url": "https://www.city.miyakonojo.miyazaki.jp/soshiki/110/64330.html",
+  "title": "指定介護予防支援事業者の指定申請を受け付けます",
+  "max": 0,
+  "rate": "",
+  "deadline": "",
+  "dept": "いきいき長寿課",
+  "excerpt": "令和6年4月1日から施行された介護保険法の一部改正により、指定居宅介護支援事業所による指定介護予防支援事業所の指定を受けることが可能となります。",
   "biz_body": false,
   "pref": "宮崎県",
   "muni": "都城市"
@@ -35304,6 +35316,30 @@
   "muni": "糸満市"
  },
  {
+  "url": "https://www.city.itoman.lg.jp/soshiki/15/1084.html",
+  "title": "【介護予防支援事業者向け】指定（更新）",
+  "max": 0,
+  "rate": "",
+  "deadline": "",
+  "dept": "福祉部",
+  "excerpt": "介護予防支援事業所としてサービス提供を行うには、糸満市の指定を受ける必要があります。",
+  "biz_body": false,
+  "pref": "沖縄県",
+  "muni": "糸満市"
+ },
+ {
+  "url": "https://www.city.itoman.lg.jp/site/itobunsub/19500.html",
+  "title": "文化芸術の助成金情報は「しまかる」で検索",
+  "max": 0,
+  "rate": "",
+  "deadline": "",
+  "dept": "",
+  "excerpt": "対象分野を入力・選択すると、あなたに合った助成金をご紹介します。",
+  "biz_body": false,
+  "pref": "沖縄県",
+  "muni": "糸満市"
+ },
+ {
   "url": "https://www.city.itoman.lg.jp/soshiki/20/37334.html",
   "title": "令和8年度女性の就職総合支援事業",
   "max": 0,
@@ -35388,18 +35424,6 @@
   "muni": "糸満市"
  },
  {
-  "url": "https://www.city.itoman.lg.jp/soshiki/15/1084.html",
-  "title": "【介護予防支援事業者向け】指定（更新）",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "福祉部",
-  "excerpt": "介護予防支援事業所としてサービス提供を行うには、糸満市の指定を受ける必要があります。",
-  "biz_body": false,
-  "pref": "沖縄県",
-  "muni": "糸満市"
- },
- {
   "url": "https://www.city.itoman.lg.jp/soshiki/18/18056.html",
   "title": "新規畑人資金支援事業（経営開始資金）（旧 農業次世代人材投資資金）",
   "max": 0,
@@ -35455,18 +35479,6 @@
   "deadline": "",
   "dept": "",
   "excerpt": "糸満市の小学生または中学生が運動競技・文化活動参加のため県内離島または県外等へ派遣される場合において、派遣に要する経費に対し、補助金を交付することを目的としています。",
-  "biz_body": false,
-  "pref": "沖縄県",
-  "muni": "糸満市"
- },
- {
-  "url": "https://www.city.itoman.lg.jp/site/itobunsub/19500.html",
-  "title": "文化芸術の助成金情報は「しまかる」で検索",
-  "max": 0,
-  "rate": "",
-  "deadline": "",
-  "dept": "",
-  "excerpt": "対象分野を入力・選択すると、あなたに合った助成金をご紹介します。",
   "biz_body": false,
   "pref": "沖縄県",
   "muni": "糸満市"
@@ -35616,18 +35628,6 @@
   "muni": "沖縄市"
  },
  {
-  "url": "https://www.city.okinawa.okinawa.jp/k009-002/contents/p00008.html",
-  "title": "令和４年度モータースポーツ振興事業等支援補助金",
-  "max": 200000,
-  "rate": "3分の2",
-  "deadline": "",
-  "dept": "企画部",
-  "excerpt": "補助金の詳細な内容については、 「募集要領」（PDF：209KB） をご確認ください。",
-  "biz_body": false,
-  "pref": "沖縄県",
-  "muni": "沖縄市"
- },
- {
   "url": "https://www.city.okinawa.okinawa.jp/k058-001/kurashi/jougesuidou/gesuidou/287/290.html",
   "title": "下水道に関する貸付・補助制度",
   "max": 50000,
@@ -35695,6 +35695,18 @@
   "deadline": "令和9年3月5日",
   "dept": "健康福祉部",
   "excerpt": "市内の介護サービス提供事業所の従業者に係る介護職員初任者研修又は介護福祉士実務者研修の受講費用の一部を助成する。",
+  "biz_body": false,
+  "pref": "沖縄県",
+  "muni": "沖縄市"
+ },
+ {
+  "url": "https://www.city.okinawa.okinawa.jp/k009-002/contents/p00008.html",
+  "title": "令和４年度モータースポーツ振興事業等支援補助金",
+  "max": 200000,
+  "rate": "3分の2",
+  "deadline": "",
+  "dept": "企画部",
+  "excerpt": "補助金の詳細な内容については、 「募集要領」（PDF：209KB） をご確認ください。",
   "biz_body": false,
   "pref": "沖縄県",
   "muni": "沖縄市"
@@ -36724,7 +36736,7 @@
   "title": "地域づくり支援事業活用イベント『Kids Athletics of the World』参加者募集！",
   "max": 0,
   "rate": "",
-  "deadline": "令和10年3月31日",
+  "deadline": "令和8年12月25日",
   "dept": "",
   "excerpt": "",
   "biz_body": false,
